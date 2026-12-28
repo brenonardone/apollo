@@ -147,9 +147,9 @@
     "id": "duplo-biceps-frente",
     "nome": "Duplo bíceps de frente",
     "nome_en": "Front double biceps",
-    "grupos": ["bodybuilding", "classic-physique"],
+    "grupos": ["bodybuilding", "classic-physique", "feminino"],
     "nivel": "iniciante",
-    "categorias": ["bodybuilding", "212", "classic-physique"],
+    "categorias": ["bodybuilding", "212", "classic-physique", "womens-bodybuilding"],
     "resumo": "Mostra os braços, mas vale o corpo inteiro: ombros largos, cintura fina e coxas.",
     "passos": [
       "Afaste os pés na largura dos ombros, dobre levemente os joelhos e contraia as pernas.",
@@ -159,7 +159,7 @@
       "Leve os cotovelos um pouco à frente para abrir as dorsais."
     ],
     "erros": ["Esquecer as pernas.", "Achar que só o bíceps conta: a pose é julgada da cabeça aos pés."],
-    "regra": "É a 1ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Na Classic Physique, é a 1ª das 5.",
+    "regra": "É a 1ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Na Classic Physique, é a 1ª das 5. Também é uma das 7 obrigatórias do Women's Bodybuilding na IFBB Pro League.",
     "a_confirmar": [],
     "fontes": [
       "fv-guia-poses",
@@ -174,9 +174,9 @@
     "id": "dorsais-frente",
     "nome": "Expansão de dorsais de frente",
     "nome_en": "Front lat spread",
-    "grupos": ["bodybuilding"],
+    "grupos": ["bodybuilding", "feminino"],
     "nivel": "medio",
-    "categorias": ["bodybuilding", "212"],
+    "categorias": ["bodybuilding", "212", "womens-bodybuilding"],
     "resumo": "Mostra a largura das costas e dos ombros e o afunilamento até a cintura.",
     "passos": [
       "Afaste os pés na largura dos ombros, com as pontas um pouco para fora, e contraia as coxas.",
@@ -186,7 +186,7 @@
       "Mantenha a cintura recolhida."
     ],
     "erros": ["Encolher os ombros: reduz a largura.", "Esquecer a cintura enquanto ajusta braços e pernas."],
-    "regra": "É a 2ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Não é obrigatória na Classic Physique.",
+    "regra": "É a 2ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Não é obrigatória na Classic Physique. Também é uma das 7 obrigatórias do Women's Bodybuilding na IFBB Pro League.",
     "a_confirmar": [
       "Posição exata das mãos: varia entre as fontes (punho fechado, palma para baixo ou pinça na cintura) e com o corpo de cada um."
     ],
@@ -196,9 +196,9 @@
     "id": "peitoral-lado",
     "nome": "Peitoral de lado",
     "nome_en": "Side chest",
-    "grupos": ["bodybuilding", "classic-physique"],
+    "grupos": ["bodybuilding", "classic-physique", "feminino"],
     "nivel": "medio",
-    "categorias": ["bodybuilding", "212", "classic-physique"],
+    "categorias": ["bodybuilding", "212", "classic-physique", "womens-bodybuilding"],
     "resumo": "Mostra a espessura do peito, o braço, o ombro e a perna de perfil.",
     "passos": [
       "Fique de lado, com o seu melhor lado voltado para os jurados.",
@@ -208,7 +208,7 @@
       "Encha e suba o peito, gire o tronco e contraia tudo."
     ],
     "erros": ["Relaxar as pernas por pensar só no peito."],
-    "regra": "É a 3ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Na Classic Physique, é a 2ª das 5.",
+    "regra": "É a 3ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Na Classic Physique, é a 2ª das 5. Também é uma das 7 obrigatórias do Women's Bodybuilding na IFBB Pro League.",
     "a_confirmar": [],
     "fontes": [
       "fv-guia-poses",
@@ -224,9 +224,9 @@
     "id": "duplo-biceps-costas",
     "nome": "Duplo bíceps de costas",
     "nome_en": "Back double biceps",
-    "grupos": ["bodybuilding", "classic-physique"],
+    "grupos": ["bodybuilding", "classic-physique", "feminino"],
     "nivel": "medio",
-    "categorias": ["bodybuilding", "212", "classic-physique"],
+    "categorias": ["bodybuilding", "212", "classic-physique", "womens-bodybuilding"],
     "resumo": "Mostra costas, braços, glúteos, posteriores e panturrilha de uma vez.",
     "passos": [
       "De costas, leve um pé para trás, apoiado na ponta.",
@@ -236,7 +236,7 @@
       "Abra as dorsais e incline o tronco levemente para os jurados."
     ],
     "erros": ["Juntar as escápulas: tira a largura das costas."],
-    "regra": "É a 4ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Na Classic Physique, é a 3ª das 5.",
+    "regra": "É a 4ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Na Classic Physique, é a 3ª das 5. Também é uma das 7 obrigatórias do Women's Bodybuilding na IFBB Pro League.",
     "a_confirmar": [],
     "fontes": ["fv-guia-poses", "barbend-poses", "barbend-ruffin", "ifbbpro-regras", "npc-bodybuilding", "npc-classic"]
   },
@@ -244,9 +244,9 @@
     "id": "dorsais-costas",
     "nome": "Expansão de dorsais de costas",
     "nome_en": "Rear lat spread",
-    "grupos": ["bodybuilding"],
+    "grupos": ["bodybuilding", "feminino"],
     "nivel": "avancado",
-    "categorias": ["bodybuilding", "212"],
+    "categorias": ["bodybuilding", "212", "womens-bodybuilding"],
     "resumo": "Mostra a largura e a espessura das costas.",
     "passos": [
       "De costas, leve um pé para trás, suba o calcanhar e contraia a panturrilha.",
@@ -259,7 +259,7 @@
       "Dar um passo grande demais para trás: atrapalha a contração das pernas.",
       "Inclinar-se quando os jurados estão na mesma altura que você: só ajuda em palco elevado."
     ],
-    "regra": "É a 5ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Não é obrigatória na Classic Physique.",
+    "regra": "É a 5ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Não é obrigatória na Classic Physique. Também é uma das 7 obrigatórias do Women's Bodybuilding na IFBB Pro League.",
     "a_confirmar": [],
     "fontes": ["barbend-heath-lat", "barbend-lat", "fv-guia-lat", "fv-guia-poses", "ifbbpro-regras", "npc-bodybuilding"]
   },
@@ -267,9 +267,9 @@
     "id": "triceps-lado",
     "nome": "Tríceps de lado",
     "nome_en": "Side triceps",
-    "grupos": ["bodybuilding"],
+    "grupos": ["bodybuilding", "feminino"],
     "nivel": "medio",
-    "categorias": ["bodybuilding", "212"],
+    "categorias": ["bodybuilding", "212", "womens-bodybuilding"],
     "resumo": "Mostra o tríceps, o ombro, o peito e o abdômen de perfil.",
     "passos": [
       "Fique de lado e posicione as pernas como no peitoral de lado.",
@@ -282,7 +282,7 @@
       "Soltar o abdômen: aqui os braços não escondem a cintura.",
       "Posicionar mal as pernas e esconder o posterior da coxa."
     ],
-    "regra": "É a 6ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Não é obrigatória na Classic Physique.",
+    "regra": "É a 6ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Não é obrigatória na Classic Physique. Também é uma das 7 obrigatórias do Women's Bodybuilding na IFBB Pro League.",
     "a_confirmar": [],
     "fontes": [
       "fv-guia-poses",
@@ -297,9 +297,9 @@
     "id": "abdomen-coxas",
     "nome": "Abdômen e coxas",
     "nome_en": "Abdominals and thighs",
-    "grupos": ["bodybuilding", "classic-physique"],
+    "grupos": ["bodybuilding", "classic-physique", "feminino"],
     "nivel": "medio",
-    "categorias": ["bodybuilding", "212", "classic-physique"],
+    "categorias": ["bodybuilding", "212", "classic-physique", "womens-bodybuilding", "womens-physique"],
     "resumo": "Mostra a definição do abdômen e a separação das coxas.",
     "passos": [
       "Leve uma perna à frente e contraia coxa e panturrilha.",
@@ -308,9 +308,17 @@
       "Solte o ar e contraia o abdômen para baixo com força."
     ],
     "erros": ["No Bodybuilding, trocar por um vacuum: parte dos especialistas critica, porque esconde o abdômen."],
-    "regra": "É a 7ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Na Classic Physique, é a 4ª das 5.",
+    "regra": "É a 7ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Na Classic Physique, é a 4ª das 5. Também é uma das 7 obrigatórias do Women's Bodybuilding na IFBB Pro League. No Women's Physique, é uma das 5.",
     "a_confirmar": [],
-    "fontes": ["fv-guia-poses", "gi-obrigatorias", "barbend-poses", "ifbbpro-regras", "npc-bodybuilding", "npc-classic"]
+    "fontes": [
+      "fv-guia-poses",
+      "gi-obrigatorias",
+      "barbend-poses",
+      "ifbbpro-regras",
+      "npc-bodybuilding",
+      "npc-classic",
+      "npc-womens-physique"
+    ]
   },
   {
     "id": "most-muscular-caranguejo",
@@ -665,5 +673,207 @@
     "a_confirmar": ["Tudo: não achei fonte que descreva esta pose no fisiculturismo."],
     "fontes": [],
     "status": "a confirmar"
+  },
+  {
+    "id": "wp-duplo-biceps-frente",
+    "nome": "Duplo bíceps de frente, mãos abertas",
+    "nome_en": "Front double biceps, open hands",
+    "grupos": ["feminino"],
+    "nivel": "medio",
+    "categorias": ["womens-physique"],
+    "resumo": "A versão do Women's Physique, com mãos abertas e o corpo em leve torção.",
+    "passos": [
+      "Não fique de frente com os dois pés chapados no chão.",
+      "Torça levemente o corpo.",
+      "Suba os braços em duplo bíceps, com as mãos abertas."
+    ],
+    "erros": ["Fechar os punhos.", "Ficar totalmente de frente, com os pés chapados."],
+    "regra": "É uma das 5 obrigatórias do Women's Physique, na IFBB Pro League e na NPC.",
+    "a_confirmar": ["Quanto torcer: a regra da NPC também veta a \"front twisting pose\", sem dizer o limite."],
+    "fontes": ["ifbbpro-regras", "npc-womens-physique"]
+  },
+  {
+    "id": "wp-peitoral-lado",
+    "nome": "Peitoral de lado, braços estendidos",
+    "nome_en": "Side chest, arms extended",
+    "grupos": ["feminino"],
+    "nivel": "medio",
+    "categorias": ["womens-physique"],
+    "resumo": "O peitoral de lado do Women's Physique, com os dois braços estendidos.",
+    "passos": [
+      "Fique de lado para os jurados.",
+      "Estenda os dois braços.",
+      "Contraia o peito e a perna voltada para os jurados."
+    ],
+    "erros": ["Dobrar o braço, como no Bodybuilding."],
+    "regra": "É uma das 5 obrigatórias do Women's Physique, na IFBB Pro League e na NPC.",
+    "a_confirmar": ["Altura dos braços e posição das mãos: a regra não detalha."],
+    "fontes": ["ifbbpro-regras", "npc-womens-physique"]
+  },
+  {
+    "id": "wp-duplo-biceps-costas",
+    "nome": "Duplo bíceps de costas, mãos abertas",
+    "nome_en": "Back double biceps, open hands",
+    "grupos": ["feminino"],
+    "nivel": "medio",
+    "categorias": ["womens-physique"],
+    "resumo": "O duplo bíceps de costas com as mãos abertas.",
+    "passos": [
+      "Vire de costas para os jurados.",
+      "Suba os braços em duplo bíceps, com as mãos abertas.",
+      "Abra as costas e contraia as pernas."
+    ],
+    "erros": ["Fechar os punhos."],
+    "regra": "É uma das 5 obrigatórias do Women's Physique, na IFBB Pro League e na NPC.",
+    "a_confirmar": ["Posição dos pés: a regra não detalha."],
+    "fontes": ["ifbbpro-regras", "npc-womens-physique"]
+  },
+  {
+    "id": "wp-triceps-lado",
+    "nome": "Tríceps de lado, perna estendida",
+    "nome_en": "Side triceps, leg extended",
+    "grupos": ["feminino"],
+    "nivel": "medio",
+    "categorias": ["womens-physique"],
+    "resumo": "O tríceps de lado com uma perna estendida.",
+    "passos": [
+      "Fique de lado para os jurados.",
+      "Estenda uma perna.",
+      "Contraia o tríceps do braço voltado para os jurados."
+    ],
+    "erros": ["Manter as duas pernas dobradas."],
+    "regra": "É uma das 5 obrigatórias do Women's Physique, na IFBB Pro League e na NPC.",
+    "a_confirmar": ["Qual perna estender: a regra não detalha."],
+    "fontes": ["ifbbpro-regras", "npc-womens-physique"]
+  },
+  {
+    "id": "figure-quartos",
+    "nome": "Quartos de volta do Figure",
+    "nome_en": "Figure quarter turns",
+    "grupos": ["feminino"],
+    "nivel": "medio",
+    "categorias": ["figure"],
+    "resumo": "A categoria inteira é julgada em quatro quartos de volta, de biquíni de duas peças e salto alto.",
+    "passos": [
+      "Ande até o centro do palco.",
+      "Faça os quatro quartos de volta, parando em cada um.",
+      "Volte à linha diagonal."
+    ],
+    "erros": [],
+    "regra": "Pela IFBB Pro League, o Figure é comparado só nos quartos de volta. Não há rotina.",
+    "a_confirmar": ["Posição de braços, mãos e pés: não achei a página de regras do Figure da NPC no ar."],
+    "fontes": ["ifbbpro-regras"]
+  },
+  {
+    "id": "wellness-frente",
+    "nome": "Wellness de frente",
+    "nome_en": "Wellness front pose",
+    "grupos": ["feminino"],
+    "nivel": "iniciante",
+    "categorias": ["wellness"],
+    "resumo": "Uma mão na cintura e uma perna levemente estendida.",
+    "passos": [
+      "Fique de frente para os jurados.",
+      "Apoie uma mão na cintura e deixe o outro braço reto para baixo.",
+      "Estenda levemente uma perna."
+    ],
+    "erros": ["Deixar o braço afastado, com o cotovelo dobrado e o punho virado para cima."],
+    "regra": "Na IFBB Pro League, a comparação é em quartos de volta a partir da frente, mais o Model Walk.",
+    "a_confirmar": [
+      "O guia de poses é de 2019. A regra atual da NPC fala em voltas de frente e de costas e não repete esses detalhes."
+    ],
+    "fontes": ["npc-wellness-poses", "npc-wellness", "ifbbpro-regras"]
+  },
+  {
+    "id": "wellness-lado",
+    "nome": "Wellness de lado",
+    "nome_en": "Wellness side pose",
+    "grupos": ["feminino"],
+    "nivel": "medio",
+    "categorias": ["wellness"],
+    "resumo": "Uma pose lateral em torção, com o tronco voltado um pouco para os jurados.",
+    "passos": [
+      "Faça o quarto de volta à direita e vire um pouco para os jurados.",
+      "Mão direita na cintura e braço esquerdo reto para baixo.",
+      "Dobre o joelho direito.",
+      "Do outro lado, inverta: mão esquerda na cintura e joelho esquerdo dobrado."
+    ],
+    "erros": ["Deixar o braço afastado, com o cotovelo dobrado e o punho virado para cima."],
+    "regra": "Na IFBB Pro League, a comparação é em quartos de volta a partir da frente, mais o Model Walk.",
+    "a_confirmar": [
+      "O guia de poses é de 2019. A regra atual da NPC fala em voltas de frente e de costas e não repete esses detalhes."
+    ],
+    "fontes": ["npc-wellness-poses", "npc-wellness", "ifbbpro-regras"]
+  },
+  {
+    "id": "wellness-costas",
+    "nome": "Wellness de costas",
+    "nome_en": "Wellness back pose",
+    "grupos": ["feminino"],
+    "nivel": "medio",
+    "categorias": ["wellness"],
+    "resumo": "Destaca glúteos e posteriores.",
+    "passos": ["Vire de costas para os jurados.", "Arqueie a lombar.", "Leve os glúteos para trás."],
+    "erros": ["Deixar o braço afastado, com o cotovelo dobrado e o punho virado para cima."],
+    "regra": "Na IFBB Pro League, a comparação é em quartos de volta a partir da frente, mais o Model Walk.",
+    "a_confirmar": [
+      "O guia de poses é de 2019. A regra atual da NPC fala em voltas de frente e de costas e não repete esses detalhes."
+    ],
+    "fontes": ["npc-wellness-poses", "npc-wellness", "ifbbpro-regras"]
+  },
+  {
+    "id": "bikini-frente",
+    "nome": "Bikini de frente",
+    "nome_en": "Bikini front pose",
+    "grupos": ["feminino"],
+    "nivel": "iniciante",
+    "categorias": ["bikini"],
+    "resumo": "Mostra a silhueta de ampulheta, com cintura firme.",
+    "passos": [
+      "Fique de frente para os jurados.",
+      "Mantenha o abdômen firme, sem exagerar no vacuum.",
+      "Deixe as dorsais relaxadas."
+    ],
+    "erros": ["Abrir as dorsais: muda a silhueta.", "Exagerar no vacuum."],
+    "regra": "A categoria é julgada em poses de frente e de costas, mais o Model Walk.",
+    "a_confirmar": ["Posição de mãos e pés: as regras não detalham."],
+    "fontes": ["fv-manion-bikini", "npc-bikini", "ifbbpro-regras"]
+  },
+  {
+    "id": "bikini-costas",
+    "nome": "Bikini de costas",
+    "nome_en": "Bikini back pose",
+    "grupos": ["feminino"],
+    "nivel": "iniciante",
+    "categorias": ["bikini"],
+    "resumo": "Mostra os glúteos e a proporção do corpo.",
+    "passos": [
+      "Vire de costas para os jurados.",
+      "Destaque os glúteos.",
+      "Mantenha as pernas alinhadas, sem empurrar as coxas para fora."
+    ],
+    "erros": ["Tentar mostrar a lateral das coxas de costas."],
+    "regra": "A categoria é julgada em poses de frente e de costas, mais o Model Walk.",
+    "a_confirmar": ["Posição de mãos e pés: as regras não detalham."],
+    "fontes": ["fv-manion-bikini", "npc-bikini", "ifbbpro-regras"]
+  },
+  {
+    "id": "model-walk",
+    "nome": "Model Walk",
+    "nome_en": "Model Walk",
+    "grupos": ["feminino"],
+    "nivel": "medio",
+    "categorias": ["bikini", "wellness"],
+    "resumo": "A caminhada julgada do Bikini e do Wellness.",
+    "passos": [
+      "Comece na pose de frente.",
+      "Gire 180 graus para o fundo do palco e faça a pose de costas.",
+      "Ande até o fundo e pare.",
+      "Gire 180 graus e volte até a linha central."
+    ],
+    "erros": [],
+    "regra": "Faz parte da comparação do Bikini e do Wellness, na IFBB Pro League e na NPC.",
+    "a_confirmar": [],
+    "fontes": ["ifbbpro-regras", "npc-bikini", "npc-wellness"]
   }
 ]

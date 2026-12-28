@@ -574,5 +574,100 @@
     "dica": null,
     "fontes": ["fv-ficha-robby-robinson"],
     "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+  },
+  {
+    "id": "cydney-gillon",
+    "nome": "Cydney Gillon",
+    "pais": "Estados Unidos",
+    "epoca": "atuais",
+    "categoria": "figure",
+    "poses": [
+      {
+        "pose": "figure-quartos",
+        "tipo": "ensina",
+        "status": "confirmado",
+        "fonte": "npc-workshop-figure",
+        "obs": "Orientou poses de Figure em um workshop da NPC."
+      }
+    ],
+    "dica": "Peça para alguém corrigir suas poses: Gillon treina as poses de outras campeãs.",
+    "fontes": ["fv-ficha-cydney-gillon", "npc-workshop-figure", "barbend-gillon"]
+  },
+  {
+    "id": "rachel-mclish",
+    "nome": "Rachel McLish",
+    "pais": "Estados Unidos",
+    "epoca": "anos-80-90",
+    "categoria": "womens-bodybuilding",
+    "poses": [],
+    "dica": null,
+    "fontes": ["fv-ficha-rachel-mclish"],
+    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+  },
+  {
+    "id": "cory-everson",
+    "nome": "Cory Everson",
+    "pais": "Estados Unidos",
+    "epoca": "anos-80-90",
+    "categoria": "womens-bodybuilding",
+    "poses": [],
+    "dica": null,
+    "fontes": ["fv-ficha-cory-everson"],
+    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+  },
+  {
+    "id": "lenda-murray",
+    "nome": "Lenda Murray",
+    "pais": "Estados Unidos",
+    "epoca": "anos-80-90",
+    "categoria": "womens-bodybuilding",
+    "poses": [],
+    "dica": null,
+    "fontes": ["fv-ficha-lenda-murray"],
+    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+  },
+  {
+    "id": "iris-kyle",
+    "nome": "Iris Kyle",
+    "pais": "Estados Unidos",
+    "epoca": "anos-2000-2010",
+    "categoria": "womens-bodybuilding",
+    "poses": [],
+    "dica": null,
+    "fontes": ["fv-ficha-iris-kyle"],
+    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+  },
+  {
+    "id": "andrea-shaw",
+    "nome": "Andrea Shaw",
+    "pais": "Estados Unidos",
+    "epoca": "atuais",
+    "categoria": "womens-bodybuilding",
+    "poses": [],
+    "dica": null,
+    "fontes": ["fv-ficha-andrea-shaw"],
+    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+  },
+  {
+    "id": "francielle-mattos",
+    "nome": "Francielle Mattos",
+    "pais": "Brasil",
+    "epoca": "atuais",
+    "categoria": "wellness",
+    "poses": [],
+    "dica": null,
+    "fontes": ["fv-ficha-francielle-mattos"],
+    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+  },
+  {
+    "id": "isabelle-nunes",
+    "nome": "Isabelle Nunes",
+    "pais": "Brasil",
+    "epoca": "atuais",
+    "categoria": "wellness",
+    "poses": [],
+    "dica": null,
+    "fontes": ["fv-ficha-isabelle-nunes"],
+    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
   }
 ]
