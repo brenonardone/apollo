@@ -17,3 +17,9 @@ O nível é uma classificação editorial, sem fonte externa.
 ```bash
 node scripts/validar.mjs
 ```
+
+Para abrir a tela (`index.html`), sirva a pasta e acesse `http://localhost:8000`:
+
+```bash
+python3 -m http.server 8000
+```

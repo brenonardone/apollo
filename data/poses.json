@@ -689,7 +689,7 @@
     ],
     "erros": ["Fechar os punhos.", "Ficar totalmente de frente, com os pés chapados."],
     "regra": "É uma das 5 obrigatórias do Women's Physique, na IFBB Pro League e na NPC.",
-    "a_confirmar": ["Quanto torcer: a regra da NPC também veta a \"front twisting pose\", sem dizer o limite."],
+    "a_confirmar": ["A IFBB Pro League pede uma torção de frente, mas o texto da NPC parece vetá-la. Confira com a organização antes de competir."],
     "fontes": ["ifbbpro-regras", "npc-womens-physique"]
   },
   {
