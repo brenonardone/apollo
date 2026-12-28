@@ -1,0 +1,16 @@
+# Apollo
+
+Conteúdo de poses de fisiculturismo.
+
+- `data/poses.json`: poses, com passos, erros, situação na regra e fontes.
+- `data/atletas.json`: fichas. As ligações com as poses ficam só aqui, em `poses`.
+- `data/fontes.json`: fontes citadas por id. `data` é a última atualização informada pela página.
+
+"Quem fazia bem" sai de `atletas.filter(a => a.poses.some(v => v.pose === pose.id))`.
+O campo `tipo` separa quem é destaque na pose (`fazia_bem`) de quem a ensina em fonte publicada (`ensina`).
+Ligação sem fonte usa `"status": "a confirmar"`. O filtro Brasil é `pais === "Brasil"`.
+O nível é uma classificação editorial, sem fonte externa.
+
+```bash
+node scripts/validar.mjs
+```

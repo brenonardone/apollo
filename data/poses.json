@@ -1,0 +1,117 @@
+[
+  {
+    "id": "relaxada-frente", "nome": "Postura relaxada de frente", "nome_en": "Front relaxed",
+    "grupo": "fundamentos", "nivel": "iniciante",
+    "categorias": ["bodybuilding", "212", "classic-physique", "mens-physique"],
+    "resumo": "A primeira posição da comparação. Apesar do nome, o corpo todo fica contraído.",
+    "passos": [
+      "Afaste os pés na largura dos ombros e gire os tornozelos para fora, como se parafusasse os pés no chão.",
+      "Leve o quadril um pouco para trás.",
+      "Suba o peito e contraia-o.",
+      "Levante os braços até os cotovelos ficarem na linha dos mamilos."
+    ],
+    "erros": ["Abrir demais os braços e as dorsais: tira a sensação de espessura."],
+    "regra": "Base dos quartos de volta (Bodybuilding, 212 e Classic) e das voltas de frente e costas (Men's Physique).",
+    "a_confirmar": [],
+    "fontes": ["barbend-ruffin", "fv-wheeler", "barbend-historia", "ifbbpro-regras"]
+  },
+  {
+    "id": "relaxada-lado", "nome": "Postura relaxada de lado", "nome_en": "Side relaxed",
+    "grupo": "fundamentos", "nivel": "iniciante",
+    "categorias": ["bodybuilding", "212", "classic-physique"],
+    "resumo": "Mostra a espessura do corpo e o posterior da coxa. Treine os dois lados.",
+    "passos": [
+      "Junte os pés, com um deles um pouco à frente do outro.",
+      "Pressione uma coxa contra a outra para marcar o posterior da perna da frente.",
+      "Mantenha os ombros paralelos.",
+      "Contraia os oblíquos para afinar a cintura."
+    ],
+    "erros": ["Encolher demais os ombros.", "Cobrir o abdômen com os braços."],
+    "regra": "Faz parte dos quartos de volta. Em Men's Physique a regra atual cita só voltas de frente e de costas.",
+    "a_confirmar": [],
+    "fontes": ["barbend-ruffin", "ifbbpro-regras"]
+  },
+  {
+    "id": "relaxada-costas", "nome": "Postura relaxada de costas", "nome_en": "Rear relaxed",
+    "grupo": "fundamentos", "nivel": "iniciante",
+    "categorias": ["bodybuilding", "212", "classic-physique", "mens-physique"],
+    "resumo": "Mostra a lombar, os glúteos e os posteriores de coxa.",
+    "passos": [
+      "Firme os pés primeiro e só depois ajuste o tronco.",
+      "Contraia os posteriores de coxa.",
+      "Leve o quadril para trás até o detalhe da lombar aparecer.",
+      "Se você já tem estrias nos glúteos, encaixe-os levemente para mostrá-las."
+    ],
+    "erros": ["Estender demais o quadril: fica mais difícil contrair glúteos e posteriores."],
+    "regra": "Base dos quartos de volta (Bodybuilding, 212 e Classic) e das voltas de frente e costas (Men's Physique).",
+    "a_confirmar": [],
+    "fontes": ["barbend-ruffin", "ifbbpro-regras"]
+  },
+  {
+    "id": "quartos-de-volta", "nome": "Quartos de volta", "nome_en": "Quarter turns",
+    "grupo": "fundamentos", "nivel": "medio",
+    "categorias": ["bodybuilding", "212", "classic-physique"],
+    "resumo": "Quatro giros de 90 graus que mostram o corpo de frente, dos dois lados e de costas.",
+    "passos": [
+      "Comece na relaxada de frente.",
+      "Gire 90 graus e monte a relaxada de lado.",
+      "Gire de novo para a relaxada de costas, depois para o outro lado, e volte à frente.",
+      "Em cada parada, acerte primeiro os pés e as pernas, depois o tronco.",
+      "Contraia com força os músculos voltados para os jurados e continue em pose entre um giro e outro."
+    ],
+    "erros": ["Inclinar o corpo ou avançar na direção dos jurados: eles querem a visão reta."],
+    "regra": "Não está na lista de obrigatórias, mas é usada nas comparações das categorias Bodybuilding, 212 e Classic Physique.",
+    "a_confirmar": ["Sentido do giro (direita ou esquerda): as regras lidas não especificam para estas categorias."],
+    "fontes": ["ifbbpro-regras", "npc-bodybuilding", "npc-classic", "barbend-ruffin", "fv-guia-poses", "fv-wheeler"]
+  },
+  {
+    "id": "vacuum", "nome": "Vacuum", "nome_en": "Stomach vacuum",
+    "grupo": "fundamentos", "nivel": "avancado",
+    "categorias": ["classic-physique"],
+    "resumo": "Soltar todo o ar e puxar o umbigo em direção à coluna, para a cintura parecer menor.",
+    "passos": [
+      "Comece deitado de costas, que é a posição mais fácil.",
+      "Inspire fundo pelo nariz, enchendo a barriga.",
+      "Solte o ar pela boca até esvaziar por completo.",
+      "Puxe o umbigo em direção à coluna.",
+      "Quando dominar, passe para inclinado ou ajoelhado e, por fim, em pé."
+    ],
+    "erros": ["Esperar perder gordura com ele: é um efeito visual.", "Pular direto para a versão em pé."],
+    "regra": "Não consta entre as obrigatórias atuais da IFBB Pro League nem da NPC. A Classic pede uma \"pose clássica favorita\", à escolha do atleta (exceto most muscular).",
+    "a_confirmar": [
+      "Contraindicações de saúde: nenhuma das fontes lidas trata disso.",
+      "Respiração ao segurar: a Generation Iron diz para não prender o ar, e o BarBend ensina a segurar depois de esvaziar o pulmão."
+    ],
+    "fontes": ["barbend-vacuum", "gi-vacuum-zane", "ifbbpro-regras", "npc-classic"]
+  },
+  {
+    "id": "sorriso", "nome": "Sorriso e expressão", "nome_en": "Smile and stage presence",
+    "grupo": "fundamentos", "nivel": "iniciante",
+    "categorias": ["bodybuilding", "212", "classic-physique", "mens-physique"],
+    "resumo": "Uma expressão convidativa, mesmo com o corpo todo contraído.",
+    "passos": [
+      "Monte a pose e sorria de um jeito convidativo.",
+      "Mantenha a expressão entre as poses: cada intervalo também é hora de se mostrar.",
+      "Treine na frente do espelho, segurando a pose por mais tempo do que no palco."
+    ],
+    "erros": ["Desmontar a postura e a expressão entre uma pose e outra."],
+    "regra": "É conselho de treinador. As regras lidas não pontuam o sorriso nessas categorias.",
+    "a_confirmar": ["Atleta conhecido por sorrir bem no palco: nenhuma fonte encontrada."],
+    "fontes": ["fv-wheeler", "barbend-ruffin"]
+  },
+  {
+    "id": "respiracao", "nome": "Respiração nas poses", "nome_en": "Breathing",
+    "grupo": "fundamentos", "nivel": "iniciante",
+    "categorias": ["bodybuilding", "212", "classic-physique", "mens-physique"],
+    "resumo": "Continuar respirando durante a pose, sem perder o controle do abdômen.",
+    "passos": [
+      "Monte a pose sem prender o ar.",
+      "Continue respirando com o abdômen sob controle.",
+      "No treino, segure cada pose por mais tempo do que no palco para acostumar."
+    ],
+    "erros": ["Prender o ar: pode causar desmaio.", "Esquecer o abdômen quando o cansaço chega."],
+    "regra": "É conselho de treinador, não regra.",
+    "a_confirmar": ["Ritmo ideal da respiração: nenhuma fonte lida define."],
+    "fontes": ["fv-heath", "fv-sarcev", "barbend-ruffin"]
+  }
+]

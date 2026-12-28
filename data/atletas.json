@@ -1,0 +1,61 @@
+[
+  {
+    "id": "frank-zane", "nome": "Frank Zane", "pais": "Estados Unidos",
+    "epoca": "era-de-ouro", "categoria": "bodybuilding",
+    "poses": [
+      { "pose": "vacuum", "tipo": "fazia_bem", "status": "confirmado", "fonte": "barbend-vacuum" }
+    ],
+    "dica": "Aprenda o vacuum inclinado, com as mãos nas coxas. Depois faça em pé, com as mãos atrás da cabeça.",
+    "fontes": ["wiki-zane", "barbend-vacuum"]
+  },
+  {
+    "id": "lee-labrada", "nome": "Lee Labrada", "pais": "Estados Unidos", "nascido_em": "Cuba",
+    "epoca": "anos-80-90", "categoria": "bodybuilding",
+    "poses": [
+      { "pose": "relaxada-frente", "tipo": "ensina", "status": "confirmado", "fonte": "npc-labrada-quartos" },
+      { "pose": "relaxada-lado", "tipo": "ensina", "status": "confirmado", "fonte": "npc-labrada-quartos" },
+      { "pose": "relaxada-costas", "tipo": "ensina", "status": "confirmado", "fonte": "npc-labrada-quartos" },
+      { "pose": "quartos-de-volta", "tipo": "ensina", "status": "confirmado", "fonte": "npc-labrada-quartos" }
+    ],
+    "dica": "Cuide da postura desde o primeiro passo no palco, antes mesmo da primeira pose.",
+    "fontes": ["fv-labrada", "npc-labrada-quartos"]
+  },
+  {
+    "id": "flex-wheeler", "nome": "Flex Wheeler", "pais": "Estados Unidos",
+    "epoca": "anos-80-90", "categoria": "bodybuilding",
+    "poses": [
+      { "pose": "relaxada-frente", "tipo": "ensina", "status": "confirmado", "fonte": "fv-wheeler" },
+      { "pose": "sorriso", "tipo": "ensina", "status": "confirmado", "fonte": "fv-wheeler" }
+    ],
+    "dica": "Não exagere na abertura das dorsais: contraia o peito e os glúteos, fique altivo e sorria.",
+    "fontes": ["wiki-wheeler", "fv-wheeler"]
+  },
+  {
+    "id": "phil-heath", "nome": "Phil Heath", "pais": "Estados Unidos",
+    "epoca": "anos-2000-2010", "categoria": "bodybuilding",
+    "poses": [
+      { "pose": "relaxada-frente", "tipo": "ensina", "status": "confirmado", "fonte": "fv-heath" },
+      { "pose": "respiracao", "tipo": "ensina", "status": "confirmado", "fonte": "fv-heath" }
+    ],
+    "dica": "Na relaxada de frente, estufe o peito, gire um pouco o ombro e aperte o braço contra ele. Não prenda o ar.",
+    "fontes": ["wiki-heath", "fv-heath"]
+  },
+  {
+    "id": "chris-bumstead", "nome": "Chris Bumstead", "pais": "Canadá",
+    "epoca": "atuais", "categoria": "classic-physique",
+    "poses": [
+      { "pose": "vacuum", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-bumstead-vacuum" }
+    ],
+    "dica": "Aumente aos poucos o tempo de vacuum. Bumstead mostrou 30 segundos dias antes do Olympia de 2023.",
+    "fontes": ["wiki-bumstead", "gi-bumstead-vacuum"]
+  },
+  {
+    "id": "ramon-dino", "nome": "Ramon Dino", "pais": "Brasil",
+    "epoca": "atuais", "categoria": "classic-physique",
+    "poses": [
+      { "pose": "quartos-de-volta", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-dino" }
+    ],
+    "dica": "Gire com confiança e sem pressa, com o abdômen firme e uma posição ligada à outra.",
+    "fontes": ["wiki-dino", "fv-dino"]
+  }
+]
