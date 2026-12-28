@@ -179,7 +179,7 @@ li { margin: 4px 0; overflow-wrap: anywhere; }
 <header><h1>Apollo</h1><nav><a href="#/poses">Poses</a><a href="#/atletas">Atletas</a><a href="#/coreografia">Coreografia</a></nav></header>
 <main id="tela"><p>Carregando…</p></main>
 <script type="module">
-import { ETAPAS, etapasDe, figura, musculosDe, noCorpoFeminino, passagem } from './boneco/figuras.js';
+import { ETAPAS, etapasDe, figura, musculosDe, noOutroCorpo, passagem } from './boneco/figuras.js';
 
 const tela = document.getElementById('tela');
 const NOMES = {
@@ -359,16 +359,18 @@ const ESTATUAS = {
   bermuda: { nome: 'Masculina, de bermuda', roupa: 'bermuda' },
   mulher: { nome: 'Feminina', corpo: 'mulher' },
 };
-// Fichas de técnica ou de sequência, que não são uma pose para segurar.
-const SO_TREINO = ['quartos-de-volta', 'sorriso', 'respiracao', 'mp-transicoes', 'mp-caminhada', 'figure-quartos', 'model-walk', 'transicoes', 'rotina-60s'];
+// Fichas de técnica, que não são uma pose para segurar.
+const SO_TREINO = ['sorriso', 'respiracao', 'transicoes', 'rotina-60s'];
+// Fichas que a estátua apresenta em partes, dividindo o tempo entre elas; o número é quantas.
+const EM_PARTES = { 'quartos-de-volta': 4, 'mp-transicoes': 3, 'mp-caminhada': 4, 'figure-quartos': 3, 'model-walk': 4 };
 const ROTINA_60 = 'relaxada-frente:5,duplo-biceps-frente:8,arqueiro:7,peitoral-lado:8,tres-quartos-costas:10,duplo-biceps-costas:8,abdomen-coxas:7,most-muscular-caranguejo:7';
-const TEMPO = { min: 3, max: 20, padrao: 5, preparo: 3 };
+const TEMPO = { max: 20, preparo: 3, min: (p) => (EM_PARTES[p.id] ?? 1) * 2 + 1, padrao: (p) => (EM_PARTES[p.id] ? EM_PARTES[p.id] * 3 : 5) };
 const GUARDADA = 'apollo-coreografia';
-const cabe = (p, estatua) => poses3d.poses[p.id] && !SO_TREINO.includes(p.id) && (estatua === 'mulher' || poses3d.poses[p.id].corpo !== 'mulher');
-const lerSequencia = (texto, estatua) => (texto ?? '').split(',').flatMap((t) => {
+const cabe = (p) => poses3d.poses[p.id] && !SO_TREINO.includes(p.id);
+const lerSequencia = (texto) => (texto ?? '').split(',').flatMap((t) => {
   const [id, s] = t.split(':');
   const p = poses.find((x) => x.id === id);
-  return p && cabe(p, estatua) ? [{ p, s: Math.min(TEMPO.max, Math.max(TEMPO.min, Math.round(+s) || TEMPO.padrao)) }] : [];
+  return p && cabe(p) ? [{ p, s: Math.min(TEMPO.max, Math.max(TEMPO.min(p), Math.round(+s) || TEMPO.padrao(p))) }] : [];
 });
 const relogio = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
@@ -378,9 +380,9 @@ function telaCoreografia(params) {
   const origem = params.has('poses') || params.has('estatua') ? params : new URLSearchParams(guardada);
   const estatua = Object.hasOwn(ESTATUAS, origem.get('estatua')) ? origem.get('estatua') : 'sunga';
   const { corpo, roupa } = ESTATUAS[estatua];
-  let seq = lerSequencia(origem.get('poses'), estatua);
+  let seq = lerSequencia(origem.get('poses'));
   const relaxada = poses.find((p) => p.id === 'relaxada-frente');
-  const disponiveis = poses.filter((p) => cabe(p, estatua));
+  const disponiveis = poses.filter(cabe);
   tela.innerHTML = `<article><h2>Coreografia</h2><p>Escolha as poses, ajuste a ordem e o tempo de cada uma e toque em Começar.</p>
     <section class="palco" aria-label="Palco da coreografia"><div class="cena">${quadroHtml(relaxada, 0, '')}<canvas data-carregando tabindex="0" role="img" aria-label="Estátua 3D da coreografia. Arraste ou use as setas para girar."></canvas>
       <p class="agora"><b role="status"></b><span aria-hidden="true"></span></p><p class="aviso" role="status">Carregando o 3D…</p></div>
@@ -402,21 +404,22 @@ function telaCoreografia(params) {
   let relogioId;
   let trava;
   let naTela = null;
+  let partes = [];
   // tempo < 0 é a contagem de preparo; feito é o que já foi disparado.
   let tempo = -TEMPO.preparo;
   let atual = -1;
   let contraiu = false;
 
-  const figuraDe = (p) => {
-    const d = poses3d.poses[p.id];
-    const f = figura(poses3d, d.figura);
-    return corpo === 'mulher' && d.corpo !== 'mulher' ? noCorpoFeminino(f) : f;
-  };
+  const vestir = (p, f) => (poses3d.poses[p.id].corpo === corpo ? f : noOutroCorpo(f, corpo));
+  const figuraDe = (p) => vestir(p, figura(poses3d, poses3d.poses[p.id].figura));
+  // O que a estátua faz em cada item da sequência: a pose pronta ou as partes da ficha.
+  const partesDe = ({ p, s }, item) => (EM_PARTES[p.id]
+    ? etapasDe(poses3d, p.id, p.passos).slice(0, EM_PARTES[p.id]).map((e, _, l) => ({ p, item, s: s / l.length, f: vestir(p, e.pose) }))
+    : [{ p, item, s, f: figuraDe(p) }]);
   const total = () => seq.reduce((t, x) => t + x.s, 0);
   const tocando = () => relogioId !== undefined;
   const reservaSrc = (p) => { const img = $('.cena img'); if (img) img.outerHTML = quadroHtml(p, 0, `Estátua de bronze na pose ${p.nome}`); };
-  function mostrar(p, { ms = 900, palco } = {}) {
-    const f = figuraDe(p);
+  function mostrar(p, { ms = 900, palco, f = figuraDe(p) } = {}) {
     if (boneco) {
       boneco.contrair(0);
       boneco.pose(f, { ms, palco, meio: naTela && naTela !== f ? passagem(naTela, f) : undefined });
@@ -424,8 +427,8 @@ function telaCoreografia(params) {
     naTela = f;
   }
   // Giros grandes levam mais tempo, sem passar da metade da pose.
-  const duracao = (p, s) => {
-    const g = Math.abs((((figuraDe(p).giro ?? 0) - (naTela?.giro ?? 0) + 540) % 360) - 180);
+  const duracao = (f, s) => {
+    const g = Math.abs((((f.giro ?? 0) - (naTela?.giro ?? 0) + 540) % 360) - 180);
     return Math.min(s * 500, 1100 + g * 5);
   };
   const guardar = () => {
@@ -434,11 +437,12 @@ function telaCoreografia(params) {
     try { localStorage.setItem(GUARDADA, texto); } catch { /* idem */ }
   };
   const pintarPlacar = () => {
-    const nome = tempo >= 0 && atual >= 0 ? seq[atual]?.p.nome : tocando() ? 'Prepare-se' : '';
+    const item = partes[atual]?.item;
+    const nome = tempo >= 0 && atual >= 0 ? partes[atual]?.p.nome : tocando() ? 'Prepare-se' : '';
     if ($('.agora b').textContent !== (nome ?? '')) $('.agora b').textContent = nome ?? '';
     $('.agora span').textContent = !nome ? '' : tempo < 0 ? Math.ceil(-tempo) : `${relogio(tempo)} / ${relogio(total())}`;
     $('.barra div').style.width = `${total() ? Math.max(0, Math.min(1, tempo / total())) * 100 : 0}%`;
-    [...lista.children].forEach((li, i) => (i === atual && tempo >= 0 ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current')));
+    [...lista.children].forEach((li, i) => (i === item && tempo >= 0 ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current')));
   };
   const pintarBotoes = () => {
     const noMeio = tempo > -TEMPO.preparo;
@@ -459,24 +463,25 @@ function telaCoreografia(params) {
     }
     let inicio = 0;
     let i = 0;
-    while (tempo >= inicio + seq[i].s) inicio += seq[i++].s;
+    while (i < partes.length - 1 && tempo >= inicio + partes[i].s) inicio += partes[i++].s;
     if (tempo >= 0 && i !== atual) {
-      const { p, s } = seq[atual = i];
-      duracaoAtual = duracao(p, s) / 1000;
+      const { p, s, f } = partes[atual = i];
+      duracaoAtual = duracao(f, s) / 1000;
       contraiu = false;
-      mostrar(p, { ms: duracaoAtual * 1000, palco: seq.map((x) => figuraDe(x.p)) });
+      mostrar(p, { ms: duracaoAtual * 1000, palco: partes.map((x) => x.f), f });
     }
     // Já parada na pose, contrai os músculos dela.
     if (tempo >= inicio + duracaoAtual && atual >= 0 && !contraiu) {
       contraiu = true;
-      boneco?.musculos(musculosDe(poses3d, poses3d.poses[seq[atual].p.id].principais));
+      boneco?.musculos(musculosDe(poses3d, poses3d.poses[partes[atual].p.id].principais));
       boneco?.contrair(1);
     }
     pintarPlacar();
   }
   function tocar() {
     if (tempo <= -TEMPO.preparo) {
-      mostrar(relaxada, { palco: [relaxada, ...seq.map((x) => x.p)].map(figuraDe) });
+      partes = seq.flatMap(partesDe);
+      mostrar(relaxada, { palco: [figuraDe(relaxada), ...partes.map((x) => x.f)] });
       boneco?.vista('frente');
     }
     let antes = performance.now();
@@ -489,7 +494,7 @@ function telaCoreografia(params) {
   const irAoPalco = () => $('.palco').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   function pintarLista() {
     lista.innerHTML = seq.map(({ p, s }, i) => `<li>${quadroHtml(p, 0, '')}<div><strong>${esc(p.nome)}</strong>
-      <select data-tempo="${i}" aria-label="Tempo de ${esc(p.nome)}">${Array.from({ length: TEMPO.max - TEMPO.min + 1 }, (_, k) => k + TEMPO.min).map((k) => `<option value="${k}"${k === s ? ' selected' : ''}>${k} s</option>`).join('')}</select></div>
+      <select data-tempo="${i}" aria-label="Tempo de ${esc(p.nome)}">${Array.from({ length: TEMPO.max - TEMPO.min(p) + 1 }, (_, k) => k + TEMPO.min(p)).map((k) => `<option value="${k}"${k === s ? ' selected' : ''}>${k} s</option>`).join('')}</select></div>
       <div class="ordem"><button type="button" data-mover="${i},-1" aria-label="Subir ${esc(p.nome)}"${i ? '' : ' disabled'}>↑</button><button type="button" data-mover="${i},1" aria-label="Descer ${esc(p.nome)}"${i < seq.length - 1 ? '' : ' disabled'}>↓</button><button type="button" data-tirar="${i}" aria-label="Remover ${esc(p.nome)}">×</button></div></li>`).join('');
     $('.total').textContent = seq.length ? `${seq.length} ${seq.length === 1 ? 'pose' : 'poses'}, ${total()} segundos no total.` : 'Nenhuma pose ainda. Toque nas poses abaixo para adicionar.';
   }
@@ -497,10 +502,10 @@ function telaCoreografia(params) {
 
   comecar.addEventListener('click', () => { if (tocando()) pausar(); else { tocar(); irAoPalco(); } });
   parar.addEventListener('click', () => { zerar(); mostrar(relaxada); });
-  $('.modelo').addEventListener('click', () => { mudar(lerSequencia(ROTINA_60, estatua)); irAoPalco(); });
+  $('.modelo').addEventListener('click', () => { mudar(lerSequencia(ROTINA_60)); irAoPalco(); });
   for (const b of tela.querySelectorAll('[data-adicionar]')) b.addEventListener('click', () => {
     const p = poses.find((x) => x.id === b.dataset.adicionar);
-    mudar([...seq, { p, s: TEMPO.padrao }]);
+    mudar([...seq, { p, s: TEMPO.padrao(p) }]);
     mostrar(p);
     b.querySelector('span').textContent = `${p.nome} · adicionada`;
     setTimeout(() => { b.querySelector('span').textContent = p.nome; }, 1200);
@@ -519,11 +524,9 @@ function telaCoreografia(params) {
   });
   $('[name=estatua]').addEventListener('change', (e) => {
     const novo = e.target.value;
-    const fora = seq.filter((x) => !cabe(x.p, novo));
     history.replaceState(null, '', `#/coreografia?estatua=${novo}&poses=${seq.map((x) => `${x.p.id}:${x.s}`).join()}`);
     desenhar();
     tela.querySelector('[name=estatua]').focus();
-    if (fora.length) tela.querySelector('.total').textContent += ` Saíram as que só existem na estátua feminina: ${emLinha(fora.map((x) => x.p.nome))}.`;
   });
   pintarLista();
   if (origem.size) guardar();

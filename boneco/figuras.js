@@ -44,12 +44,13 @@ export function quadrosDe(dados, id, passos) {
 
 const lados = (f) => [f.braco_e ?? f.bracos, f.braco_d ?? f.bracos];
 
-// Figura feita para o corpo masculino, ajustada ao feminino: cintura mais estreita e nuca mais baixa.
-export function noCorpoFeminino(f) {
+// Adapta ao outro corpo uma figura feita para um deles: o feminino tem a cintura mais estreita e a nuca mais baixa.
+export function noOutroCorpo(f, corpo) {
+  const [largura, nuca] = corpo === 'mulher' ? [0.78, -0.07] : [1 / 0.78, 0.07];
   const braco = (b) => {
     if (!b?.m || b.em === 'mao') return b;
     const [x, y, z] = b.m;
-    return { ...b, m: b.em === 'head' ? [x, y - 0.07, z] : x > 0.14 ? [x * 0.78, y, z] : b.m };
+    return { ...b, m: b.em === 'head' ? [x, y + nuca, z] : x > 0.14 ? [x * largura, y, z] : b.m };
   };
   const novo = { ...f };
   for (const k of ['bracos', 'braco_e', 'braco_d']) if (f[k]) novo[k] = braco(f[k]);

@@ -660,6 +660,229 @@
     "fontes": ["gts-19-poses"]
   },
   {
+    "id": "crucifixo",
+    "nome": "Crucifixo",
+    "nome_en": "Crucifix pose",
+    "grupos": ["apresentacao"],
+    "nivel": "medio",
+    "categorias": ["classic-physique"],
+    "resumo": "Braços abertos na horizontal, para mostrar ombros e peito.",
+    "passos": [
+      "Fique de frente, com um pé um pouco à frente.",
+      "Contraia as pernas.",
+      "Suba o peito e recolha a cintura.",
+      "Estenda os dois braços para os lados, paralelos ao chão, e contraia ombros e peito.",
+      "Olhe para a frente, com o rosto relaxado."
+    ],
+    "erros": [],
+    "regra": "Não é obrigatória. Pode entrar como pose clássica favorita ou na rotina livre.",
+    "a_confirmar": ["Detalhes de pés, tronco e expressão: a fonte descreve a pose por alto, e o resto é orientação básica."],
+    "fontes": ["gts-19-poses"]
+  },
+  {
+    "id": "dorsal-biceps-frente",
+    "nome": "Dorsal e bíceps de frente",
+    "nome_en": "Front lat and bicep pose",
+    "grupos": ["apresentacao"],
+    "nivel": "medio",
+    "categorias": ["classic-physique"],
+    "resumo": "Junta a dorsal aberta de um lado com o bíceps contraído do outro.",
+    "passos": [
+      "Fique de frente, com os pés firmes.",
+      "Contraia as pernas.",
+      "Suba o peito e abra as dorsais.",
+      "Suba um braço e contraia o bíceps. Apoie a outra mão na cintura para abrir a dorsal.",
+      "Olhe para o lado do braço apoiado, com o rosto relaxado."
+    ],
+    "erros": [],
+    "regra": "Não é obrigatória. Pode entrar como pose clássica favorita ou na rotina livre.",
+    "a_confirmar": ["Detalhes de pés, tronco e expressão: a fonte descreve a pose por alto, e o resto é orientação básica."],
+    "fontes": ["gts-19-poses"]
+  },
+  {
+    "id": "dorsal-biceps-costas",
+    "nome": "Dorsal e bíceps de costas",
+    "nome_en": "Rear lat and biceps pose",
+    "grupos": ["apresentacao"],
+    "nivel": "medio",
+    "categorias": ["classic-physique"],
+    "resumo": "Mostra as costas com um braço contraído para cima e o outro para baixo.",
+    "passos": [
+      "De costas, leve um pé para trás, apoiado na ponta.",
+      "Contraia panturrilha, posteriores e glúteos.",
+      "Abra as dorsais e incline-se levemente para trás.",
+      "Suba um braço e contraia o bíceps. Deixe o outro para baixo, afastado do corpo.",
+      "Vire o rosto para o braço erguido."
+    ],
+    "erros": [],
+    "regra": "Não é obrigatória. Pode entrar como pose clássica favorita ou na rotina livre.",
+    "a_confirmar": ["Detalhes de pés, tronco e expressão: a fonte descreve a pose por alto, e o resto é orientação básica."],
+    "fontes": ["gts-19-poses"]
+  },
+  {
+    "id": "mantis",
+    "nome": "Mantis (louva-a-deus)",
+    "nome_en": "Mantis pose",
+    "grupos": ["apresentacao"],
+    "nivel": "avancado",
+    "categorias": ["classic-physique"],
+    "resumo": "Pose assimétrica, com um braço em bíceps e o outro cruzando o corpo.",
+    "passos": [
+      "Vire o corpo para o lado e apoie a ponta do pé da frente.",
+      "Contraia as pernas.",
+      "Gire o tronco para os jurados e recolha a cintura.",
+      "Dobre um braço e contraia o bíceps. Estenda o outro para baixo, cruzando à frente do corpo.",
+      "Relaxe o rosto, sem soltar a contração."
+    ],
+    "erros": [],
+    "regra": "Não é obrigatória. Pode entrar como pose clássica favorita ou na rotina livre.",
+    "a_confirmar": [
+      "O ângulo do corpo: as fontes descrevem a pose de jeitos diferentes.",
+      "Detalhes de pés, tronco e expressão: a fonte descreve a pose por alto, e o resto é orientação básica."
+    ],
+    "fontes": ["gts-19-poses", "strengthlog-poses", "sau-arnold-poses"]
+  },
+  {
+    "id": "abdominal-biceps",
+    "nome": "Abdômen e bíceps",
+    "nome_en": "Abdominal and bicep pose",
+    "grupos": ["apresentacao"],
+    "nivel": "medio",
+    "categorias": ["classic-physique"],
+    "resumo": "Contrai os bíceps e o abdômen ao mesmo tempo.",
+    "passos": [
+      "Leve uma perna à frente.",
+      "Contraia a coxa e a panturrilha.",
+      "Solte o ar e contraia o abdômen com força.",
+      "Suba os braços e contraia os dois bíceps.",
+      "Relaxe o rosto, sem soltar o abdômen."
+    ],
+    "erros": [],
+    "regra": "Não é obrigatória. Pode entrar como pose clássica favorita ou na rotina livre.",
+    "a_confirmar": ["Detalhes de pés, tronco e expressão: a fonte descreve a pose por alto, e o resto é orientação básica."],
+    "fontes": ["gts-19-poses"]
+  },
+  {
+    "id": "avanco-dorsais",
+    "nome": "Avanço lateral: dorsais",
+    "nome_en": "Side lunge lat spread",
+    "grupos": ["apresentacao"],
+    "nivel": "avancado",
+    "categorias": ["classic-physique"],
+    "resumo": "Expansão de dorsais em posição baixa, que destaca o formato em V.",
+    "passos": [
+      "Faça um avanço para o lado.",
+      "Firme as pernas.",
+      "Suba o peito e abra as dorsais.",
+      "Apoie as mãos na cintura e leve os cotovelos um pouco à frente.",
+      "Olhe para a frente, com o rosto relaxado."
+    ],
+    "erros": [],
+    "regra": "Não é obrigatória. Pode entrar como pose clássica favorita ou na rotina livre.",
+    "a_confirmar": ["Detalhes de pés, tronco e expressão: a fonte descreve a pose por alto, e o resto é orientação básica."],
+    "fontes": ["gts-19-poses"]
+  },
+  {
+    "id": "avanco-crucifixo",
+    "nome": "Avanço lateral: crucifixo",
+    "nome_en": "Side lunge crucifix pose",
+    "grupos": ["apresentacao"],
+    "nivel": "avancado",
+    "categorias": ["classic-physique"],
+    "resumo": "Avanço para o lado com os braços abertos, que mostra o corpo inteiro.",
+    "passos": [
+      "Faça um avanço para o lado.",
+      "Firme as pernas.",
+      "Mantenha o tronco alto e a cintura recolhida.",
+      "Estenda os dois braços para os lados.",
+      "Olhe para a frente, com o rosto relaxado."
+    ],
+    "erros": [],
+    "regra": "Não é obrigatória. Pode entrar como pose clássica favorita ou na rotina livre.",
+    "a_confirmar": ["Detalhes de pés, tronco e expressão: a fonte descreve a pose por alto, e o resto é orientação básica."],
+    "fontes": ["gts-19-poses"]
+  },
+  {
+    "id": "avanco-duplo-biceps",
+    "nome": "Avanço lateral: duplo bíceps",
+    "nome_en": "Side lunge front double biceps pose",
+    "grupos": ["apresentacao"],
+    "nivel": "avancado",
+    "categorias": ["classic-physique"],
+    "resumo": "Duplo bíceps de frente em um avanço para o lado.",
+    "passos": [
+      "Faça um avanço para o lado.",
+      "Firme as pernas.",
+      "Mantenha o tronco alto e a cintura recolhida.",
+      "Suba os braços e contraia os dois bíceps.",
+      "Relaxe o rosto, sem soltar a contração."
+    ],
+    "erros": [],
+    "regra": "Não é obrigatória. Pode entrar como pose clássica favorita ou na rotina livre.",
+    "a_confirmar": ["Detalhes de pés, tronco e expressão: a fonte descreve a pose por alto, e o resto é orientação básica."],
+    "fontes": ["gts-19-poses"]
+  },
+  {
+    "id": "avanco-crucifixo-costas",
+    "nome": "Avanço lateral: crucifixo de costas",
+    "nome_en": "Side lunge knelt over crucifix pose",
+    "grupos": ["apresentacao"],
+    "nivel": "avancado",
+    "categorias": ["classic-physique"],
+    "resumo": "Tronco inclinado e braços abertos, para alargar as costas.",
+    "passos": [
+      "De costas para os jurados, faça um avanço para o lado.",
+      "Firme as pernas.",
+      "Incline o tronco à frente, com as costas abertas.",
+      "Estenda os dois braços para os lados.",
+      "Mantenha a cabeça alinhada com as costas."
+    ],
+    "erros": [],
+    "regra": "Não é obrigatória. Pode entrar como pose clássica favorita ou na rotina livre.",
+    "a_confirmar": ["Detalhes de pés, tronco e expressão: a fonte descreve a pose por alto, e o resto é orientação básica."],
+    "fontes": ["gts-19-poses"]
+  },
+  {
+    "id": "ajoelhada-gargula",
+    "nome": "Ajoelhada: gárgula",
+    "nome_en": "Kneeling statue gargoyle pose",
+    "grupos": ["apresentacao"],
+    "nivel": "avancado",
+    "categorias": ["classic-physique"],
+    "resumo": "Um joelho no chão e os dois braços estendidos para os lados.",
+    "passos": [
+      "Leve um pé à frente e apoie o joelho de trás no chão.",
+      "Contraia a coxa da frente.",
+      "Mantenha o tronco alto e gire-o para os jurados.",
+      "Estenda os dois braços para os lados.",
+      "Olhe para os jurados, com o rosto relaxado."
+    ],
+    "erros": [],
+    "regra": "Não é obrigatória. Pode entrar como pose clássica favorita ou na rotina livre.",
+    "a_confirmar": ["Detalhes de pés, tronco e expressão: a fonte descreve a pose por alto, e o resto é orientação básica."],
+    "fontes": ["gts-19-poses"]
+  },
+  {
+    "id": "ajoelhada-atlas-costas",
+    "nome": "Ajoelhada: Atlas de costas",
+    "nome_en": "Kneeling back atlas pose",
+    "grupos": ["apresentacao"],
+    "nivel": "avancado",
+    "categorias": ["classic-physique"],
+    "resumo": "De joelhos e de costas, com os braços acima da cabeça.",
+    "passos": [
+      "De costas, leve um pé à frente e apoie o joelho de trás no chão.",
+      "Firme as pernas.",
+      "Mantenha o tronco alto e abra as dorsais.",
+      "Estenda os dois braços acima da cabeça.",
+      "Mantenha a cabeça alinhada, sem soltar a contração."
+    ],
+    "erros": [],
+    "regra": "Não é obrigatória. Pode entrar como pose clássica favorita ou na rotina livre.",
+    "a_confirmar": ["Detalhes de pés, tronco e expressão: a fonte descreve a pose por alto, e o resto é orientação básica."],
+    "fontes": ["gts-19-poses"]
+  },
+  {
     "id": "pensador",
     "nome": "O pensador",
     "nome_en": "The Thinker",

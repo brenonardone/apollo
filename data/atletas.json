@@ -107,6 +107,13 @@
         "status": "confirmado",
         "fonte": "gts-19-poses",
         "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
+      },
+      {
+        "pose": "dorsal-biceps-frente",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gts-19-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
       }
     ],
     "dica": "Aumente aos poucos o tempo de vacuum. Bumstead mostrou 30 segundos dias antes do Olympia de 2023.",
@@ -140,10 +147,17 @@
         "status": "confirmado",
         "fonte": "fv-manion-classic-2025",
         "obs": "Análise de Tyler Manion sobre o Olympia de 2025."
+      },
+      {
+        "pose": "crucifixo",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gts-19-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
       }
     ],
     "dica": "Gire com confiança e sem pressa, com o abdômen firme e uma posição ligada à outra.",
-    "fontes": ["wiki-dino", "fv-dino", "fv-manion-classic-2025"]
+    "fontes": ["wiki-dino", "fv-dino", "fv-manion-classic-2025", "gts-19-poses"]
   },
   {
     "id": "ronnie-coleman",
@@ -208,10 +222,24 @@
         "status": "confirmado",
         "fonte": "gts-19-poses",
         "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
+      },
+      {
+        "pose": "abdominal-biceps",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gts-19-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
+      },
+      {
+        "pose": "mantis",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "sau-arnold-poses",
+        "obs": "A fonte a cita entre as poses mais conhecidas dele."
       }
     ],
     "dica": "Termine o treino de peito posando: peitoral de lado dos dois lados, com as costelas bem abertas.",
-    "fontes": ["wiki-schwarzenegger", "fv-arnold-peito", "gi-iconicas", "gts-19-poses"]
+    "fontes": ["wiki-schwarzenegger", "fv-arnold-peito", "gi-iconicas", "gts-19-poses", "sau-arnold-poses"]
   },
   {
     "id": "franco-columbu",
@@ -340,9 +368,18 @@
     "pais": "Estados Unidos",
     "epoca": "atuais",
     "categoria": "classic-physique",
-    "poses": [{"pose": "vacuum", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-ansley-vacuum"}],
+    "poses": [
+      {"pose": "vacuum", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-ansley-vacuum"},
+      {
+        "pose": "abdominal-biceps",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gts-19-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
+      }
+    ],
     "dica": "Treine o tempo do vacuum aos poucos: Ansley já segurou o dele por 25 a 30 segundos.",
-    "fontes": ["fv-ficha-breon-ansley", "gi-ansley-vacuum"]
+    "fontes": ["fv-ficha-breon-ansley", "gi-ansley-vacuum", "gts-19-poses"]
   },
   {
     "id": "mike-sommerfeld",
@@ -489,7 +526,14 @@
         "fonte": "gts-19-poses",
         "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
       },
-      {"pose": "ritmo", "tipo": "fazia_bem", "status": "confirmado", "fonte": "barbend-posadores"}
+      {"pose": "ritmo", "tipo": "fazia_bem", "status": "confirmado", "fonte": "barbend-posadores"},
+      {
+        "pose": "ajoelhada-gargula",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gts-19-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
+      }
     ],
     "dica": "Pose com calma, sem tremer nem fazer careta.",
     "fontes": ["wiki-ray", "gts-19-poses", "barbend-posadores"]
@@ -527,10 +571,38 @@
         "status": "confirmado",
         "fonte": "mentzer-poses",
         "obs": "Conselhos dele reunidos por um site dedicado a Mentzer."
+      },
+      {
+        "pose": "crucifixo",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gts-19-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
+      },
+      {
+        "pose": "abdominal-biceps",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gts-19-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
+      },
+      {
+        "pose": "mantis",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "strengthlog-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
+      },
+      {
+        "pose": "arqueiro",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "strengthlog-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
       }
     ],
     "dica": "Mostre os quatro lados do corpo antes de incluir poses ajoelhadas ou torcidas.",
-    "fontes": ["wiki-mentzer", "gts-19-poses", "mentzer-poses"]
+    "fontes": ["wiki-mentzer", "gts-19-poses", "mentzer-poses", "strengthlog-poses"]
   },
   {
     "id": "samir-bannout",
@@ -545,6 +617,20 @@
         "status": "confirmado",
         "fonte": "gi-bannout-1984",
         "obs": "A fonte diz que a rotina de 1984 pode ter sido a melhor de todas."
+      },
+      {
+        "pose": "avanco-crucifixo",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gts-19-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
+      },
+      {
+        "pose": "avanco-duplo-biceps",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gts-19-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
       }
     ],
     "dica": "Mova-se junto com a música e valorize a lombar nas poses de costas.",
@@ -596,10 +682,17 @@
     "pais": "Estados Unidos",
     "epoca": "era-de-ouro",
     "categoria": "bodybuilding",
-    "poses": [],
-    "dica": null,
-    "fontes": ["wiki-draper", "strengthlog-poses"],
-    "a_confirmar": ["A fonte o mostra na pose \"mantis\", que está fora da lista."]
+    "poses": [
+      {
+        "pose": "mantis",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "strengthlog-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
+      }
+    ],
+    "dica": "Na mantis, dobre um braço em bíceps e cruze o outro à frente do corpo.",
+    "fontes": ["wiki-draper", "strengthlog-poses"]
   },
   {
     "id": "larry-scott",
@@ -883,10 +976,24 @@
         "status": "confirmado",
         "fonte": "gi-premios-2016",
         "obs": "Eleito a melhor rotina de 2016 em votação do público na Generation Iron."
+      },
+      {
+        "pose": "dorsal-biceps-frente",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gts-19-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
+      },
+      {
+        "pose": "avanco-crucifixo",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gts-19-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
       }
     ],
     "dica": "Pense na rotina como espetáculo: originalidade e contato com a plateia contam.",
-    "fontes": ["wiki-greene", "gi-premios-2016"]
+    "fontes": ["wiki-greene", "gi-premios-2016", "gts-19-poses"]
   },
   {
     "id": "big-ramy",
