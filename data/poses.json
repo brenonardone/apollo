@@ -875,5 +875,83 @@
     "regra": "Faz parte da comparação do Bikini e do Wellness, na IFBB Pro League e na NPC.",
     "a_confirmar": [],
     "fontes": ["ifbbpro-regras", "npc-bikini", "npc-wellness"]
+  },
+  {
+    "id": "transicoes",
+    "nome": "Transições",
+    "nome_en": "Transitions",
+    "grupos": ["rotina"],
+    "nivel": "medio",
+    "categorias": ["bodybuilding", "212", "classic-physique", "womens-bodybuilding", "womens-physique"],
+    "resumo": "O caminho entre uma pose e outra, que também é visto pelos jurados e fotografado.",
+    "passos": [
+      "Domine primeiro as obrigatórias.",
+      "Mova-se com fluidez e continue contraído entre as poses.",
+      "Escolha poses vizinhas que usam a mesma base de pés, como duplo bíceps de frente e arqueiro.",
+      "Relaxe o rosto."
+    ],
+    "erros": ["Desmontar a pose antes de começar a próxima.", "Contrair o rosto junto com o corpo."],
+    "regra": "As transições não são obrigatórias, mas fazem parte da rotina livre.",
+    "a_confirmar": [],
+    "fontes": ["fv-labrada-ruffin", "barbend-ruffin-transicoes", "fv-zane-conselho", "npc-labrada-serie"]
+  },
+  {
+    "id": "ritmo",
+    "nome": "Ritmo",
+    "nome_en": "Pacing",
+    "grupos": ["rotina"],
+    "nivel": "medio",
+    "categorias": ["bodybuilding", "212", "classic-physique", "womens-bodybuilding", "womens-physique"],
+    "resumo": "Quanto tempo segurar cada pose e quando acelerar.",
+    "passos": [
+      "Marque os pontos altos da música.",
+      "Coloque neles as suas poses mais fortes.",
+      "Preencha o resto da rotina a partir daí."
+    ],
+    "erros": ["Fazer tudo na mesma velocidade."],
+    "regra": "A regra só limita o tempo total da rotina.",
+    "a_confirmar": ["Segundos por pose: as fontes não dão um número."],
+    "fontes": ["npc-labrada-serie", "barbend-posadores"]
+  },
+  {
+    "id": "musica",
+    "nome": "Música",
+    "nome_en": "Posing music",
+    "grupos": ["rotina"],
+    "nivel": "iniciante",
+    "categorias": ["bodybuilding", "212", "classic-physique", "womens-bodybuilding", "womens-physique"],
+    "resumo": "A música conduz a rotina e precisa combinar com o seu jeito de se mover.",
+    "passos": [
+      "Escolha uma música que combine com o seu ritmo e a sua facilidade de movimento.",
+      "Monte a rotina seguindo os altos e baixos dela.",
+      "Tenha uma versão reserva da rotina."
+    ],
+    "erros": ["Usar letra com linguagem vulgar: a IFBB Pro League proíbe."],
+    "regra": "A rotina das finais usa música escolhida pelo atleta. Letras vulgares são proibidas na IFBB Pro League.",
+    "a_confirmar": [],
+    "fontes": ["gi-pose-perfeita", "fv-labrada-ruffin", "ifbbpro-regras"]
+  },
+  {
+    "id": "rotina-60s",
+    "nome": "Rotina livre: sequência de 60 segundos",
+    "nome_en": "60-second routine",
+    "grupos": ["rotina"],
+    "nivel": "avancado",
+    "categorias": ["bodybuilding", "212", "classic-physique", "womens-bodybuilding", "womens-physique"],
+    "resumo": "Uma sequência pronta para treinar, dentro do limite da NPC.",
+    "passos": [
+      "0 a 5 s: entre e monte a relaxada de frente.",
+      "5 a 13 s: duplo bíceps de frente.",
+      "13 a 20 s: arqueiro.",
+      "20 a 28 s: peitoral de lado.",
+      "28 a 38 s: três quartos de costas.",
+      "38 a 46 s: duplo bíceps de costas.",
+      "46 a 53 s: abdômen e coxas.",
+      "53 a 60 s: sua pose mais forte, no pico da música."
+    ],
+    "erros": ["Encaixar uma pose que não favorece você: troque por outra."],
+    "regra": "Na NPC, a rotina de Bodybuilding e Classic Physique tem até 60 segundos. Na IFBB Pro League, são até 3 minutos no Bodybuilding e 2 na Classic Physique e no Women's Physique.",
+    "a_confirmar": ["A ordem e os tempos são sugestão nossa, sem fonte. As fontes só dão o limite de tempo e os princípios."],
+    "fontes": ["npc-bodybuilding", "npc-classic", "ifbbpro-regras", "npc-labrada-serie"]
   }
 ]

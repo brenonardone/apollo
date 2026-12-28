@@ -14,10 +14,11 @@
         "status": "confirmado",
         "fonte": "gts-19-poses",
         "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
-      }
+      },
+      {"pose": "transicoes", "tipo": "ensina", "status": "confirmado", "fonte": "fv-zane-conselho"}
     ],
     "dica": "Aprenda o vacuum inclinado, com as mãos nas coxas. Depois faça em pé, com as mãos atrás da cabeça.",
-    "fontes": ["wiki-zane", "barbend-vacuum", "fv-zane-segredos", "gts-19-poses"]
+    "fontes": ["wiki-zane", "barbend-vacuum", "fv-zane-segredos", "gts-19-poses", "fv-zane-conselho"]
   },
   {
     "id": "lee-labrada",
@@ -30,10 +31,12 @@
       {"pose": "relaxada-frente", "tipo": "ensina", "status": "confirmado", "fonte": "npc-labrada-quartos"},
       {"pose": "relaxada-lado", "tipo": "ensina", "status": "confirmado", "fonte": "npc-labrada-quartos"},
       {"pose": "relaxada-costas", "tipo": "ensina", "status": "confirmado", "fonte": "npc-labrada-quartos"},
-      {"pose": "quartos-de-volta", "tipo": "ensina", "status": "confirmado", "fonte": "npc-labrada-quartos"}
+      {"pose": "quartos-de-volta", "tipo": "ensina", "status": "confirmado", "fonte": "npc-labrada-quartos"},
+      {"pose": "transicoes", "tipo": "fazia_bem", "status": "confirmado", "fonte": "barbend-posadores"},
+      {"pose": "rotina-60s", "tipo": "ensina", "status": "confirmado", "fonte": "npc-labrada-serie"}
     ],
     "dica": "Cuide da postura desde o primeiro passo no palco, antes mesmo da primeira pose.",
-    "fontes": ["fv-labrada", "npc-labrada-quartos"]
+    "fontes": ["fv-labrada", "npc-labrada-quartos", "barbend-posadores", "npc-labrada-serie"]
   },
   {
     "id": "flex-wheeler",
@@ -295,10 +298,17 @@
     "categoria": "bodybuilding",
     "poses": [
       {"pose": "peitoral-lado", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024"},
-      {"pose": "duplo-biceps-frente", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024"}
+      {"pose": "duplo-biceps-frente", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024"},
+      {
+        "pose": "rotina-60s",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-arnold-2024",
+        "obs": "Ganhou o prêmio de melhor poser no Arnold Classic 2024."
+      }
     ],
     "dica": "No peitoral de lado, encha o peito e arredonde ombro e braço sem soltar a cintura.",
-    "fontes": ["wiki-dauda", "fv-manion-2024"]
+    "fontes": ["wiki-dauda", "fv-manion-2024", "fv-arnold-2024"]
   },
   {
     "id": "rafael-brandao",
@@ -372,10 +382,17 @@
         "status": "confirmado",
         "fonte": "fv-kalecinski-2023",
         "obs": "Avaliação do próprio atleta."
+      },
+      {
+        "pose": "rotina-60s",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-arnold-2024",
+        "obs": "Ganhou o prêmio de melhor poser no Arnold Classic 2024."
       }
     ],
     "dica": "Descubra sua pose mais forte: a dele, segundo ele mesmo, é a expansão de dorsais de frente.",
-    "fontes": ["fv-ficha-urs-kalecinski", "fv-kalecinski-2023"]
+    "fontes": ["fv-ficha-urs-kalecinski", "fv-kalecinski-2023", "fv-arnold-2024"]
   },
   {
     "id": "ryan-terry",
@@ -469,10 +486,11 @@
         "status": "confirmado",
         "fonte": "gts-19-poses",
         "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
-      }
+      },
+      {"pose": "ritmo", "tipo": "fazia_bem", "status": "confirmado", "fonte": "barbend-posadores"}
     ],
     "dica": "Pose com calma, sem tremer nem fazer careta.",
-    "fontes": ["wiki-ray", "gts-19-poses"]
+    "fontes": ["wiki-ray", "gts-19-poses", "barbend-posadores"]
   },
   {
     "id": "tom-platz",
@@ -621,10 +639,17 @@
     "pais": "Estados Unidos",
     "epoca": "anos-80-90",
     "categoria": "womens-bodybuilding",
-    "poses": [],
-    "dica": null,
-    "fontes": ["fv-ficha-lenda-murray"],
-    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+    "poses": [
+      {
+        "pose": "rotina-60s",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "barbend-ms-olympia",
+        "obs": "Elogio às poses em geral, não a uma específica."
+      }
+    ],
+    "dica": "Treine a apresentação tanto quanto o físico: as poses dela eram elogiadas como as melhores.",
+    "fontes": ["fv-ficha-lenda-murray", "barbend-ms-olympia"]
   },
   {
     "id": "iris-kyle",
@@ -632,10 +657,17 @@
     "pais": "Estados Unidos",
     "epoca": "anos-2000-2010",
     "categoria": "womens-bodybuilding",
-    "poses": [],
-    "dica": null,
-    "fontes": ["fv-ficha-iris-kyle"],
-    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+    "poses": [
+      {
+        "pose": "rotina-60s",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "barbend-kyle",
+        "obs": "Elogio às poses em geral, não a uma específica."
+      }
+    ],
+    "dica": "Planeje cada detalhe, da entrada no palco à última pose.",
+    "fontes": ["fv-ficha-iris-kyle", "barbend-kyle"]
   },
   {
     "id": "andrea-shaw",
@@ -654,10 +686,17 @@
     "pais": "Brasil",
     "epoca": "atuais",
     "categoria": "wellness",
-    "poses": [],
-    "dica": null,
-    "fontes": ["fv-ficha-francielle-mattos"],
-    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+    "poses": [
+      {
+        "pose": "rotina-60s",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-wellness-2022",
+        "obs": "Destaque para a rotina na final do Olympia 2022. No Wellness, a rotina vai até 45 s."
+      }
+    ],
+    "dica": "Comece a rotina com segurança: foi assim que ela se impôs na final do Olympia 2022.",
+    "fontes": ["fv-ficha-francielle-mattos", "fv-wellness-2022"]
   },
   {
     "id": "isabelle-nunes",
@@ -665,9 +704,162 @@
     "pais": "Brasil",
     "epoca": "atuais",
     "categoria": "wellness",
+    "poses": [
+      {
+        "pose": "rotina-60s",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-wellness-2022",
+        "obs": "Uma das melhores rotinas do Olympia 2022. No Wellness, a rotina vai até 45 s."
+      }
+    ],
+    "dica": "Cuide da rotina individual: a dela foi uma das melhores do Olympia 2022.",
+    "fontes": ["fv-ficha-isabelle-nunes", "fv-wellness-2022"]
+  },
+  {
+    "id": "eugen-sandow",
+    "nome": "Eugen Sandow",
+    "pais": "Prússia (atual Alemanha)",
+    "epoca": "pioneiros",
+    "categoria": "bodybuilding",
+    "poses": [
+      {
+        "pose": "rotina-60s",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "barbend-sandow",
+        "obs": "Criou rotinas de poses que influenciam as atuais."
+      }
+    ],
+    "dica": "Estude estátuas gregas: elas eram a referência dele para o corpo ideal.",
+    "fontes": ["wiki-sandow", "barbend-sandow"]
+  },
+  {
+    "id": "john-grimek",
+    "nome": "John Grimek",
+    "pais": "Estados Unidos",
+    "epoca": "pioneiros",
+    "categoria": "bodybuilding",
+    "poses": [
+      {
+        "pose": "rotina-60s",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "barbend-grimek",
+        "obs": "Elogiado pela criatividade nas poses."
+      }
+    ],
+    "dica": "Inclua uma pose incomum na rotina: a criatividade era a marca dele.",
+    "fontes": ["wiki-grimek", "barbend-grimek"]
+  },
+  {
+    "id": "steve-reeves",
+    "nome": "Steve Reeves",
+    "pais": "Estados Unidos",
+    "epoca": "pioneiros",
+    "categoria": "bodybuilding",
+    "poses": [
+      {
+        "pose": "rotina-60s",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-reeves",
+        "obs": "Rotina descrita como graciosa no Mr. America de 1947."
+      }
+    ],
+    "dica": "Prefira movimentos suaves entre as poses.",
+    "fontes": ["wiki-reeves", "fv-reeves"]
+  },
+  {
+    "id": "bill-pearl",
+    "nome": "Bill Pearl",
+    "pais": "Estados Unidos",
+    "epoca": "pioneiros",
+    "categoria": "bodybuilding",
+    "poses": [
+      {
+        "pose": "musica",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-pearl",
+        "obs": "A fonte o aponta como o primeiro a posar com música."
+      }
+    ],
+    "dica": "Ensaie sempre com música.",
+    "fontes": ["wiki-pearl", "fv-pearl"]
+  },
+  {
+    "id": "kevin-levrone",
+    "nome": "Kevin Levrone",
+    "pais": "Estados Unidos",
+    "epoca": "anos-80-90",
+    "categoria": "bodybuilding",
+    "poses": [
+      {
+        "pose": "musica",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gi-levrone",
+        "obs": "Improvisava a rotina e escolhia a música na hora."
+      }
+    ],
+    "dica": "Depois de dominar as poses, treine improvisar com músicas diferentes.",
+    "fontes": ["wiki-levrone", "gi-levrone"]
+  },
+  {
+    "id": "dexter-jackson",
+    "nome": "Dexter Jackson",
+    "pais": "Estados Unidos",
+    "epoca": "anos-2000-2010",
+    "categoria": "bodybuilding",
+    "poses": [
+      {"pose": "ritmo", "tipo": "fazia_bem", "status": "confirmado", "fonte": "barbend-posadores"},
+      {"pose": "abdomen-coxas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-cutler-quad"}
+    ],
+    "dica": "Alterne trechos lentos e rápidos dentro da mesma rotina.",
+    "fontes": ["wiki-jackson", "barbend-posadores", "fv-cutler-quad"]
+  },
+  {
+    "id": "kai-greene",
+    "nome": "Kai Greene",
+    "pais": "Estados Unidos",
+    "epoca": "anos-2000-2010",
+    "categoria": "bodybuilding",
+    "poses": [
+      {
+        "pose": "rotina-60s",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gi-premios-2016",
+        "obs": "Eleito a melhor rotina de 2016 em votação do público na Generation Iron."
+      }
+    ],
+    "dica": "Pense na rotina como espetáculo: originalidade e contato com a plateia contam.",
+    "fontes": ["wiki-greene", "gi-premios-2016"]
+  },
+  {
+    "id": "big-ramy",
+    "nome": "Mamdouh \"Big Ramy\" Elssbiay",
+    "pais": "Egito",
+    "epoca": "atuais",
+    "categoria": "bodybuilding",
     "poses": [],
     "dica": null,
-    "fontes": ["fv-ficha-isabelle-nunes"],
+    "fontes": ["wiki-ramy"],
     "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+  },
+  {
+    "id": "eduardo-correa",
+    "nome": "Eduardo Corrêa",
+    "pais": "Brasil",
+    "epoca": "atuais",
+    "categoria": "212",
+    "poses": [],
+    "dica": null,
+    "fontes": ["fv-ficha-eduardo-correa"],
+    "a_confirmar": [
+      "País: Brasil veio da lista enviada; a ficha lida indica Estados Unidos.",
+      "Nenhuma pose marcante com fonte ainda."
+    ]
   }
 ]
