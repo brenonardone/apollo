@@ -13,6 +13,7 @@ const CATEGORIAS = ['bodybuilding', '212', 'classic-physique', 'mens-physique',
   'womens-bodybuilding', 'womens-physique', 'figure', 'wellness', 'bikini'];
 const STATUS = ['confirmado', 'a confirmar'];
 const DICA_MAX = 120; // cerca de duas linhas no celular
+const BIOGRAFIA_MAX = 350;
 
 const erros = [];
 const exigir = (ok, msg) => { if (!ok) erros.push(msg); };
@@ -51,6 +52,8 @@ for (const a of atletas) {
   exigir(a.nome && a.pais, `${onde}: incompleto`);
   exigir(CATEGORIAS.includes(a.categoria), `${onde}: categoria inválida`);
   exigir(EPOCAS.includes(a.epoca), `${onde}: época inválida`);
+  exigir(a.biografia?.texto && a.biografia.texto.length <= BIOGRAFIA_MAX, `${onde}: biografia vazia ou acima de ${BIOGRAFIA_MAX} caracteres`);
+  fontesValidas(a.biografia?.fontes, `${onde}, biografia`);
   // Sem pose com fonte, a ficha fica sem dica e diz o que falta confirmar.
   if (a.poses.length) {
     exigir(a.dica && a.dica.length <= DICA_MAX, `${onde}: dica vazia ou acima de ${DICA_MAX} caracteres`);

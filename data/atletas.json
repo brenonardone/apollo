@@ -5,6 +5,10 @@
     "pais": "Estados Unidos",
     "epoca": "era-de-ouro",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1942, nos Estados Unidos, e ficou conhecido como \"o Químico\". Venceu o Mr. Olympia três vezes seguidas, de 1977 a 1979. Antes disso, foi Mr. America e cinco vezes Mr. Universe. Costumava competir com menos de 90 kg e, mesmo assim, ficava à frente de atletas bem maiores.",
+      "fontes": ["wiki-zane"]
+    },
     "poses": [
       {"pose": "vacuum", "tipo": "fazia_bem", "status": "confirmado", "fonte": "barbend-vacuum"},
       {"pose": "abdominal-zane", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-zane-segredos"},
@@ -27,6 +31,10 @@
     "nascido_em": "Cuba",
     "epoca": "anos-80-90",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em Havana, Cuba, em 1960, e estreou nos palcos em 1978, nos Estados Unidos. Ficou entre os quatro primeiros nas sete vezes em que disputou o Mr. Olympia e foi vice em 1989 e 1990. Em 1995, fundou a Labrada Nutrition, empresa de suplementos.",
+      "fontes": ["fv-labrada"]
+    },
     "poses": [
       {"pose": "relaxada-frente", "tipo": "ensina", "status": "confirmado", "fonte": "npc-labrada-quartos"},
       {"pose": "relaxada-lado", "tipo": "ensina", "status": "confirmado", "fonte": "npc-labrada-quartos"},
@@ -44,6 +52,10 @@
     "pais": "Estados Unidos",
     "epoca": "anos-80-90",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1965 e cresceu em Fresno, na Califórnia. Começou pelas artes marciais e foi policial por pouco tempo, antes de se dedicar ao fisiculturismo. Venceu o Arnold Classic quatro vezes e foi vice do Mr. Olympia em 1993. Ronnie Coleman já disse que ele foi o melhor adversário que enfrentou.",
+      "fontes": ["wiki-wheeler"]
+    },
     "poses": [
       {"pose": "relaxada-frente", "tipo": "ensina", "status": "confirmado", "fonte": "fv-wheeler"},
       {"pose": "sorriso", "tipo": "ensina", "status": "confirmado", "fonte": "fv-wheeler"},
@@ -64,6 +76,10 @@
     "pais": "Estados Unidos",
     "epoca": "anos-2000-2010",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em Seattle, em 1979, e jogou basquete pela Universidade de Denver. Entrou no fisiculturismo em 2002 e virou profissional em 2005. Conhecido como \"The Gift\", venceu o Mr. Olympia sete vezes seguidas, de 2011 a 2017. A rivalidade com Kai Greene marcou essa fase.",
+      "fontes": ["wiki-heath"]
+    },
     "poses": [
       {"pose": "relaxada-frente", "tipo": "ensina", "status": "confirmado", "fonte": "fv-heath"},
       {"pose": "respiracao", "tipo": "ensina", "status": "confirmado", "fonte": "fv-heath"},
@@ -78,6 +94,10 @@
     "pais": "Canadá",
     "epoca": "atuais",
     "categoria": "classic-physique",
+    "biografia": {
+      "texto": "Nasceu em 1995, em Ottawa, no Canadá, e é conhecido como CBum. Estreou em 2014 e virou profissional em 2016. Foi vice do Olympia na Classic Physique em 2017 e 2018 e depois venceu seis vezes seguidas, de 2019 a 2024. Já se aposentou das competições.",
+      "fontes": ["wiki-bumstead"]
+    },
     "poses": [
       {"pose": "vacuum", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-bumstead-vacuum"},
       {
@@ -125,6 +145,10 @@
     "pais": "Brasil",
     "epoca": "atuais",
     "categoria": "classic-physique",
+    "biografia": {
+      "texto": "Ramon Rocha Queiroz nasceu em 1995 e é chamado de \"O Dinossauro do Acre\". Virou profissional em 2018 e venceu o Arnold Classic Ohio em 2023. Foi vice do Olympia na Classic Physique em 2022 e 2023. Em 2025, conquistou o título e se tornou o primeiro homem brasileiro campeão do Mr. Olympia.",
+      "fontes": ["wiki-dino"]
+    },
     "poses": [
       {"pose": "quartos-de-volta", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-dino"},
       {
@@ -165,6 +189,10 @@
     "pais": "Estados Unidos",
     "epoca": "anos-2000-2010",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1964, em Monroe, na Louisiana. Formou-se em contabilidade, jogou futebol americano na universidade e foi policial em Arlington, no Texas. Venceu o Mr. Olympia oito vezes seguidas, recorde que divide com Lee Haney. Somou 26 títulos profissionais e ficou famoso pelos treinos muito pesados.",
+      "fontes": ["wiki-coleman"]
+    },
     "poses": [
       {"pose": "duplo-biceps-frente", "tipo": "fazia_bem", "status": "confirmado", "fonte": "wiki-coleman"},
       {"pose": "duplo-biceps-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "wiki-coleman"},
@@ -186,6 +214,10 @@
     "pais": "Reino Unido",
     "epoca": "anos-80-90",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1962, na Inglaterra, e começou a treinar a sério em 1983, em Birmingham. Venceu o Mr. Olympia seis vezes seguidas, de 1992 a 1997. O jeito discreto fora dos palcos lhe rendeu o apelido \"The Shadow\". Ajudou a popularizar o treino de alta intensidade nos anos 90.",
+      "fontes": ["wiki-yates"]
+    },
     "poses": [
       {"pose": "dorsais-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-coleman-yates"},
       {
@@ -205,6 +237,10 @@
     "pais": "Áustria",
     "epoca": "era-de-ouro",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1947, em Thal, na Áustria, e começou a treinar aos 15 anos. Foi Mr. Universe aos 20 e venceu o Mr. Olympia sete vezes. Apareceu no documentário \"Pumping Iron\", de 1977, e depois virou astro de filmes de ação. Foi governador da Califórnia de 2003 a 2011.",
+      "fontes": ["wiki-schwarzenegger"]
+    },
     "poses": [
       {"pose": "peitoral-lado", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-arnold-peito"},
       {"pose": "vacuum", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-iconicas"},
@@ -247,6 +283,10 @@
     "pais": "Itália",
     "epoca": "era-de-ouro",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1941, em Ollolai, na Sardenha, em uma família de pastores. Foi boxeador antes de passar para o fisiculturismo. Venceu o Mr. Olympia em 1976 e 1981 e ficou em quinto no primeiro World's Strongest Man, em 1977. Foi amigo e parceiro de treino de Arnold Schwarzenegger. Morreu em 2019.",
+      "fontes": ["wiki-columbu"]
+    },
     "poses": [{"pose": "dorsais-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "barbend-lat"}],
     "dica": "Apoie as mãos na cintura e abra as costas aos poucos, até as dorsais preencherem o espaço dos braços.",
     "fontes": ["wiki-columbu", "barbend-lat"]
@@ -257,6 +297,10 @@
     "pais": "Estados Unidos",
     "epoca": "anos-80-90",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1959 e cresceu em Spartanburg, na Carolina do Sul. Venceu o Mr. Olympia oito vezes seguidas, recorde que divide com Ronnie Coleman. De 1999 a 2002, presidiu o conselho de esportes e condicionamento físico da presidência dos Estados Unidos. É dele a frase \"treine para estimular, não para aniquilar\".",
+      "fontes": ["wiki-haney"]
+    },
     "poses": [
       {"pose": "dorsais-frente", "tipo": "fazia_bem", "status": "confirmado", "fonte": "barbend-lat"},
       {
@@ -276,6 +320,10 @@
     "pais": "Estados Unidos",
     "epoca": "anos-2000-2010",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1973, em Massachusetts, e começou a treinar aos 18 anos. Venceu o Arnold Classic de 2002 a 2004 e o Mr. Olympia em 2006, 2007, 2009 e 2010. Foi a primeira pessoa a recuperar o título do Olympia depois de perdê-lo. Na vitória de 2009, fez o famoso \"quad stomp\".",
+      "fontes": ["wiki-cutler"]
+    },
     "poses": [
       {
         "pose": "abdomen-coxas",
@@ -294,6 +342,10 @@
     "pais": "Irã",
     "epoca": "atuais",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1987, na província de Fars, no Irã, e trabalhou desde cedo como vendedor ambulante e na construção. Conhecido como \"The Persian Wolf\", estreou no Mr. Olympia em 2019, com o terceiro lugar. Em 2022, tornou-se o primeiro iraniano campeão da prova. Venceu o Arnold Classic em 2024.",
+      "fontes": ["wiki-choopan"]
+    },
     "poses": [
       {"pose": "abdomen-coxas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024"},
       {"pose": "triceps-lado", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024"},
@@ -308,6 +360,10 @@
     "pais": "Estados Unidos",
     "epoca": "atuais",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1993, em Petersburg, Indiana, e praticou futebol e luta na escola. Virou profissional em 2017. Venceu o 212 Olympia em 2021 e o Mr. Olympia em 2023 e 2025. Foi o primeiro atleta a ganhar o Olympia em duas divisões.",
+      "fontes": ["wiki-lunsford"]
+    },
     "poses": [
       {"pose": "duplo-biceps-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2023"},
       {"pose": "dorsais-frente", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-manion-2026"},
@@ -324,6 +380,10 @@
     "nascido_em": "Nigéria",
     "epoca": "atuais",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1986, em Kaduna, na Nigéria, e se mudou para o Reino Unido na adolescência. Jogava rúgbi, e os colegas de time o incentivaram a competir. Estreou em 2014 e virou profissional em 2017. Venceu o Arnold Classic em 2023 e o Mr. Olympia em 2024.",
+      "fontes": ["wiki-dauda"]
+    },
     "poses": [
       {"pose": "peitoral-lado", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024"},
       {"pose": "duplo-biceps-frente", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024"},
@@ -344,6 +404,10 @@
     "pais": "Brasil",
     "epoca": "atuais",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Atleta brasileiro da divisão Open, conhecido pela cintura fina e pela linha do físico. Venceu o Arnold Classic South America em 2022 e em 2024. Ficou em 10º na estreia no Mr. Olympia e em terceiro no Arnold Classic Ohio de 2024.",
+      "fontes": ["fv-brandao-2024", "fv-arnold-sul-2024"]
+    },
     "poses": [
       {
         "pose": "duplo-biceps-costas",
@@ -368,6 +432,10 @@
     "pais": "Estados Unidos",
     "epoca": "atuais",
     "categoria": "classic-physique",
+    "biografia": {
+      "texto": "Nasceu em 1979, nos Estados Unidos, e compete como profissional desde 2014. Venceu o Olympia da Classic Physique duas vezes e tem dois títulos do Arnold Classic. Em 2026, disputou o 212 Olympia e ficou em 13º.",
+      "fontes": ["fv-ficha-breon-ansley"]
+    },
     "poses": [
       {"pose": "vacuum", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-ansley-vacuum"},
       {
@@ -387,6 +455,10 @@
     "pais": "Alemanha",
     "epoca": "atuais",
     "categoria": "classic-physique",
+    "biografia": {
+      "texto": "Nasceu em 1994 e compete pela Alemanha na Classic Physique, como profissional desde 2019. Venceu o Arnold Classic em 2025. Foi vice do Olympia em 2024, 2025 e 2026; em 2025, perdeu para Ramon Dino por um ponto.",
+      "fontes": ["fv-ficha-mike-sommerfeld", "fv-manion-classic-2025"]
+    },
     "poses": [
       {
         "pose": "duplo-biceps-frente",
@@ -412,6 +484,10 @@
     "pais": "Alemanha",
     "epoca": "atuais",
     "categoria": "classic-physique",
+    "biografia": {
+      "texto": "Nasceu em 1998 e compete pela Alemanha, como profissional desde 2021. Ficou em terceiro no Olympia da Classic Physique em 2022, 2023 e 2024. Em 2025, disputou o Mr. Olympia, na divisão Open, e terminou em 13º.",
+      "fontes": ["fv-ficha-urs-kalecinski"]
+    },
     "poses": [
       {
         "pose": "dorsais-frente",
@@ -437,6 +513,10 @@
     "pais": "Reino Unido",
     "epoca": "atuais",
     "categoria": "mens-physique",
+    "biografia": {
+      "texto": "Nasceu em 1988 e compete pelo Reino Unido, como profissional desde 2014. Venceu o Olympia da Men's Physique quatro vezes e o Arnold Classic de 2017. Até 2026, somava dez vitórias em 21 provas profissionais.",
+      "fontes": ["fv-ficha-ryan-terry"]
+    },
     "poses": [
       {
         "pose": "mp-frente",
@@ -456,6 +536,10 @@
     "pais": "Estados Unidos",
     "epoca": "atuais",
     "categoria": "mens-physique",
+    "biografia": {
+      "texto": "Atleta dos Estados Unidos que estreou como profissional em 2021 e foi vice já no primeiro Olympia. No ano seguinte, venceu a Men's Physique. Também ganhou o Arnold Classic em 2022 e 2023. Ficou entre os quatro primeiros em todos os Olympias de 2021 a 2026.",
+      "fontes": ["fv-ficha-erin-banks"]
+    },
     "poses": [
       {
         "pose": "mp-costas",
@@ -474,6 +558,10 @@
     "pais": "Estados Unidos",
     "epoca": "atuais",
     "categoria": "mens-physique",
+    "biografia": {
+      "texto": "Nasceu em 1987, nos Estados Unidos, e compete como profissional desde 2014. Venceu o Olympia da Men's Physique em 2018, 2020 e 2021. Também tem dois títulos do Arnold Classic.",
+      "fontes": ["fv-ficha-brandon-hendrickson", "barbend-hendrickson"]
+    },
     "poses": [],
     "dica": null,
     "fontes": ["fv-ficha-brandon-hendrickson", "barbend-hendrickson"],
@@ -487,6 +575,10 @@
     "pais": "Estados Unidos",
     "epoca": "anos-2000-2010",
     "categoria": "mens-physique",
+    "biografia": {
+      "texto": "Nasceu em 1990, em Roseville, na Califórnia, e jogou futebol americano na escola. Começou a competir aos 17 anos e virou profissional em 2013, ano em que foi vice do Olympia. Depois venceu a Men's Physique quatro vezes seguidas, de 2014 a 2017.",
+      "fontes": ["fv-ficha-jeremy-buendia", "wiki-buendia"]
+    },
     "poses": [],
     "dica": null,
     "fontes": ["fv-ficha-jeremy-buendia", "wiki-buendia"],
@@ -498,6 +590,10 @@
     "pais": "Cuba",
     "epoca": "era-de-ouro",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1941, em Guantánamo, Cuba, e representou o país no levantamento de peso. Em 1962, durante uma competição na Jamaica, pediu asilo aos Estados Unidos. Conhecido como \"The Myth\", venceu o Mr. Olympia de 1967 a 1969; no último, derrotou Arnold Schwarzenegger. Morreu em 2012.",
+      "fontes": ["wiki-oliva"]
+    },
     "poses": [{"pose": "victory", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-iconicas"}],
     "dica": "Na victory, contraia tudo: ela mostra dorsais, braços, abdômen e pernas ao mesmo tempo.",
     "fontes": ["wiki-oliva", "gi-iconicas"]
@@ -508,6 +604,10 @@
     "pais": "Reino Unido",
     "epoca": "pioneiros",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1928, em Leeds, na Inglaterra, e jogou nas reservas do Leeds United. Foi Mr. Britain em 1949 e Mr. Universe em 1951, 1958 e 1965. Fez cinco filmes, e vê-lo no papel de Hércules inspirou Arnold Schwarzenegger, de quem virou mentor. Morreu em 2007.",
+      "fontes": ["wiki-park"]
+    },
     "poses": [{"pose": "peitoral-lado", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-arnold-peito"}],
     "dica": "Capriche no peitoral de lado: o dele inspirou Arnold.",
     "fontes": ["wiki-park", "fv-arnold-peito"]
@@ -518,6 +618,10 @@
     "pais": "Estados Unidos",
     "epoca": "anos-80-90",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1965, nos Estados Unidos, e competiu como profissional de 1988 a 2001. Venceu o Arnold Classic em 1991. Foi vice do Mr. Olympia em 1994 e 1996 e ficou entre os cinco primeiros em todas as edições de 1990 a 2001. Depois trabalhou como comentarista, autor e promotor de eventos.",
+      "fontes": ["wiki-ray"]
+    },
     "poses": [
       {
         "pose": "ajoelhada",
@@ -544,6 +648,10 @@
     "pais": "Estados Unidos",
     "epoca": "era-de-ouro",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1955, nos Estados Unidos, e decidiu ser fisiculturista aos 11 anos. Em 1977, mudou-se para a Califórnia para treinar na Gold's Gym e venceu sua categoria no Mr. Universe. O tamanho das pernas lhe rendeu o apelido \"The Quadfather\". Em 1992, fez 23 agachamentos com 238 kg em um desafio.",
+      "fontes": ["wiki-platz"]
+    },
     "poses": [],
     "dica": null,
     "fontes": ["wiki-platz", "barbend-moon"],
@@ -557,6 +665,10 @@
     "pais": "Estados Unidos",
     "epoca": "era-de-ouro",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1951, na Filadélfia, e começou a treinar aos 11 anos. Foi Mr. America em 1976 e venceu a categoria pesada do Mr. Universe em 1978 e do Mr. Olympia em 1979. Criou o método Heavy Duty, de alta intensidade e pouco volume, que influenciou Dorian Yates. Morreu em 2001.",
+      "fontes": ["wiki-mentzer"]
+    },
     "poses": [
       {
         "pose": "transicoes",
@@ -610,6 +722,10 @@
     "pais": "Líbano",
     "epoca": "anos-80-90",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1955, no Líbano, e emigrou para os Estados Unidos. Virou profissional em 1979. Conhecido como \"O Leão do Líbano\", venceu o Mr. Olympia de 1983 e foi o primeiro campeão do Oriente Médio. É lembrado pelo equilíbrio do físico e pelas costas.",
+      "fontes": ["wiki-bannout"]
+    },
     "poses": [
       {
         "pose": "rotina-60s",
@@ -642,6 +758,10 @@
     "pais": "Estônia",
     "epoca": "pioneiros",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1877, em Tartu, na Estônia, então parte do Império Russo. Foi atleta de força, lutador e escritor, e é reconhecido como o primeiro campeão mundial peso-pesado da luta livre profissional. A imprensa o chamava de \"O Leão Russo\". Ajudou a popularizar o agachamento hack. Morreu em 1968.",
+      "fontes": ["wiki-hackenschmidt"]
+    },
     "poses": [],
     "dica": null,
     "fontes": ["wiki-hackenschmidt"],
@@ -653,6 +773,10 @@
     "pais": "Estados Unidos",
     "epoca": "pioneiros",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Clarence Ross nasceu em 1923, em Oakland, na Califórnia, e começou a treinar aos 17 anos. Venceu o Mr. America de 1945 e, no mesmo ano, abriu uma academia em Alameda. Em 1948, ganhou o Mr. USA à frente de Steve Reeves. Morreu em 2008.",
+      "fontes": ["wiki-ross"]
+    },
     "poses": [],
     "dica": null,
     "fontes": ["wiki-ross"],
@@ -664,6 +788,10 @@
     "pais": "Guadalupe (França)",
     "epoca": "era-de-ouro",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1938, em Anse-Bertrand, Guadalupe, e era chamado de \"A Pantera Negra\". Venceu o Mr. Universe da NABBA em 1976. Dirigiu as federações francesa e europeia da IFBB e, em 1975, fundou a WABBA. Também foi ator e aparece no documentário \"Pumping Iron\". Morreu em 2011.",
+      "fontes": ["wiki-nubret"]
+    },
     "poses": [
       {
         "pose": "relaxada-frente",
@@ -682,6 +810,10 @@
     "pais": "Estados Unidos",
     "epoca": "era-de-ouro",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1942, em Nova Jersey, e se mudou para Santa Monica depois de vencer o Mr. New Jersey. As revistas de Joe Weider fizeram dele um símbolo da cultura de praia da Califórnia. Venceu o Mr. America da IFBB em 1965 e atuou em filmes e séries. Morreu em 2021.",
+      "fontes": ["wiki-draper"]
+    },
     "poses": [
       {
         "pose": "mantis",
@@ -700,6 +832,10 @@
     "pais": "Estados Unidos",
     "epoca": "era-de-ouro",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1938, em Blackfoot, Idaho, e começou a treinar aos 16 anos. Venceu o Mr. America em 1962 e o Mr. Universe em 1964. Ganhou o primeiro Mr. Olympia da história, em 1965, e repetiu o título em 1966. Ficou conhecido pelos braços, principalmente pelos bíceps longos. Morreu em 2014.",
+      "fontes": ["wiki-scott"]
+    },
     "poses": [],
     "dica": null,
     "fontes": ["wiki-scott"],
@@ -711,6 +847,10 @@
     "pais": "Estados Unidos",
     "epoca": "era-de-ouro",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1946, nos Estados Unidos, e é conhecido como \"The Black Prince\". Foi vice do Mr. Olympia em 1977 e 1978, quando venceu sua categoria de peso. Mais tarde, ganhou o Masters Olympia em 1994, 1997 e 2000. Disputou 58 provas profissionais até 2001.",
+      "fontes": ["fv-ficha-robby-robinson", "gts-robinson"]
+    },
     "poses": [
       {
         "pose": "duplo-biceps-frente",
@@ -736,6 +876,10 @@
     "pais": "Estados Unidos",
     "epoca": "atuais",
     "categoria": "figure",
+    "biografia": {
+      "texto": "Nasceu em 1992, na Geórgia, Estados Unidos. Formou-se em psicologia e competiu no atletismo pela Universidade da Pensilvânia. Virou profissional em 2012 e venceu o Figure Olympia oito vezes. Também participou do programa de TV \"Survivor\", exibido em 2016.",
+      "fontes": ["fv-ficha-cydney-gillon", "barbend-gillon"]
+    },
     "poses": [
       {
         "pose": "figure-quartos",
@@ -754,6 +898,10 @@
     "pais": "Estados Unidos",
     "epoca": "anos-80-90",
     "categoria": "womens-bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1955, nos Estados Unidos. Em 1980, venceu a primeira edição do Ms. Olympia, título que ganhou duas vezes. Ficou entre as três primeiras em todas as sete provas profissionais que disputou, até 1984.",
+      "fontes": ["fv-ficha-rachel-mclish", "boxlife-1980"]
+    },
     "poses": [],
     "dica": null,
     "fontes": ["fv-ficha-rachel-mclish", "boxlife-1980"],
@@ -765,6 +913,10 @@
     "pais": "Estados Unidos",
     "epoca": "anos-80-90",
     "categoria": "womens-bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1958, nos Estados Unidos, e praticou ginástica e pentatlo. Venceu o Ms. Olympia seis vezes seguidas, de 1984 a 1989, sem nunca perder a prova. Depois escreveu livros sobre treino e trabalhou como atriz. Entrou para o Hall da Fama da IFBB em 1999.",
+      "fontes": ["fv-ficha-cory-everson", "kfk-everson"]
+    },
     "poses": [
       {
         "pose": "rotina-60s",
@@ -783,6 +935,10 @@
     "pais": "Estados Unidos",
     "epoca": "anos-80-90",
     "categoria": "womens-bodybuilding",
+    "biografia": {
+      "texto": "É de Detroit, onde praticou atletismo e foi líder de torcida. Começou a treinar com pesos em 1984 e virou profissional em 1989. Venceu o Ms. Olympia oito vezes: de 1990 a 1995 e, depois de anos sem competir, em 2002 e 2003.",
+      "fontes": ["fv-ficha-lenda-murray"]
+    },
     "poses": [
       {
         "pose": "rotina-60s",
@@ -801,6 +957,10 @@
     "pais": "Estados Unidos",
     "epoca": "anos-2000-2010",
     "categoria": "womens-bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1974, em Benton Harbor, Michigan, e jogou softbol e basquete na escola. Começou no fisiculturismo depois de se mudar para a Califórnia. Venceu o Ms. Olympia dez vezes, recorde da prova, e o Ms. International sete vezes. Sua última prova profissional registrada é de 2014.",
+      "fontes": ["fv-ficha-iris-kyle", "barbend-kyle"]
+    },
     "poses": [
       {
         "pose": "rotina-60s",
@@ -819,6 +979,10 @@
     "pais": "Estados Unidos",
     "epoca": "atuais",
     "categoria": "womens-bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1983, nos Estados Unidos, e compete como profissional desde 2019. Venceu o Ms. Olympia nas sete vezes em que participou. Até 2026, somava 14 vitórias em 18 provas profissionais.",
+      "fontes": ["fv-ficha-andrea-shaw"]
+    },
     "poses": [],
     "dica": null,
     "fontes": ["fv-ficha-andrea-shaw", "fv-shaw-2024"],
@@ -830,6 +994,10 @@
     "pais": "Brasil",
     "epoca": "atuais",
     "categoria": "wellness",
+    "biografia": {
+      "texto": "É de Toledo, no Paraná, e foi ginasta e jogadora de futebol. Venceu as três primeiras edições do Wellness Olympia, de 2021 a 2023. Em 2024, ganhou o Arnold Classic e foi vice do Olympia. Não compete desde então e disse que planeja voltar em 2027.",
+      "fontes": ["fv-ficha-francielle-mattos"]
+    },
     "poses": [
       {
         "pose": "rotina-60s",
@@ -848,6 +1016,10 @@
     "pais": "Brasil",
     "epoca": "atuais",
     "categoria": "wellness",
+    "biografia": {
+      "texto": "Atleta brasileira que compete como profissional desde 2021. Venceu o Arnold Classic em 2022 e o Wellness Olympia em 2024. Subiu ao pódio do Olympia em todos os anos, de 2021 a 2026.",
+      "fontes": ["fv-ficha-isabelle-nunes"]
+    },
     "poses": [
       {
         "pose": "rotina-60s",
@@ -866,6 +1038,10 @@
     "pais": "Prússia (atual Alemanha)",
     "epoca": "pioneiros",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1867, em Königsberg, na Prússia, com o nome de Friedrich Wilhelm Müller. Trabalhou em circo e fez carreira em provas de força. Em 1901, organizou em Londres o que se acredita ser a primeira grande competição de fisiculturismo. É chamado de pai do fisiculturismo moderno. Morreu em 1925.",
+      "fontes": ["wiki-sandow"]
+    },
     "poses": [
       {
         "pose": "rotina-60s",
@@ -884,6 +1060,10 @@
     "pais": "Estados Unidos",
     "epoca": "pioneiros",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1910, em Nova Jersey, filho de imigrantes eslovacos. Competiu no levantamento de peso nos Jogos Olímpicos de 1936, em Berlim. Foi Mr. America em 1940 e 1941 e Mr. Universe em 1948. Encerrou a carreira sem derrotas no fisiculturismo. Morreu em 1998.",
+      "fontes": ["wiki-grimek"]
+    },
     "poses": [
       {
         "pose": "rotina-60s",
@@ -902,6 +1082,10 @@
     "pais": "Estados Unidos",
     "epoca": "pioneiros",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1926, em Glasgow, Montana, e se mudou para a Califórnia aos 10 anos. Foi Mr. America em 1947, Mr. World em 1948 e Mr. Universe em 1950. Depois virou ator e ficou famoso no papel de Hércules, em filmes italianos. No auge, era o ator mais bem pago da Europa. Morreu em 2000.",
+      "fontes": ["wiki-reeves"]
+    },
     "poses": [
       {
         "pose": "rotina-60s",
@@ -920,6 +1104,10 @@
     "pais": "Estados Unidos",
     "epoca": "pioneiros",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1930, no Oregon, e treinou com Leo Stern quando servia na Marinha, em San Diego. Em 1953, venceu o Mr. America e o Mr. Universe, título que ganhou cinco vezes; o último foi em 1971. Depois se tornou treinador e autor de livros. Morreu em 2022.",
+      "fontes": ["wiki-pearl"]
+    },
     "poses": [
       {
         "pose": "musica",
@@ -938,6 +1126,10 @@
     "pais": "Estados Unidos",
     "epoca": "anos-80-90",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1964, em Baltimore, e virou profissional em 1991. Foi vice do Mr. Olympia em 1992, na estreia. Em 1993, rompeu o peitoral no supino, passou por duas cirurgias e voltou a competir. Venceu o Arnold Classic em 1994 e 1996.",
+      "fontes": ["wiki-levrone"]
+    },
     "poses": [
       {
         "pose": "musica",
@@ -956,6 +1148,10 @@
     "pais": "Estados Unidos",
     "epoca": "anos-2000-2010",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1969 e é de Jacksonville, na Flórida. Conhecido como \"The Blade\", venceu o Mr. Olympia de 2008 e o Arnold Classic cinco vezes, um recorde. Com 29 vitórias, é o homem com mais títulos profissionais. Aposentou-se depois do Mr. Olympia de 2020.",
+      "fontes": ["wiki-jackson"]
+    },
     "poses": [
       {"pose": "ritmo", "tipo": "fazia_bem", "status": "confirmado", "fonte": "barbend-posadores"},
       {"pose": "abdomen-coxas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-cutler-quad"}
@@ -969,6 +1165,10 @@
     "pais": "Estados Unidos",
     "epoca": "anos-2000-2010",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1975, no Brooklyn, em Nova York, e começou a competir na adolescência. Foi vice do Mr. Olympia em 2012, 2013 e 2014 e venceu o Arnold Classic em 2009, 2010 e 2016. É conhecido pelas rotinas de pose artísticas. Também é ator e artista.",
+      "fontes": ["wiki-greene"]
+    },
     "poses": [
       {
         "pose": "rotina-60s",
@@ -1001,6 +1201,10 @@
     "pais": "Egito",
     "epoca": "atuais",
     "categoria": "bodybuilding",
+    "biografia": {
+      "texto": "Nasceu em 1984, em Kafr El Sheikh, no Egito, e foi pescador antes de se mudar para o Kuwait. Começou a treinar a sério em 2009 e venceu a estreia profissional, no New York Pro de 2013. Ganhou o Mr. Olympia em 2020 e 2021 e foi o primeiro egípcio campeão. Já se aposentou.",
+      "fontes": ["wiki-ramy"]
+    },
     "poses": [
       {
         "pose": "dorsais-costas",
@@ -1033,6 +1237,10 @@
     "pais": "Brasil",
     "epoca": "atuais",
     "categoria": "212",
+    "biografia": {
+      "texto": "Nasceu em 1981, em Florianópolis, e competiu pela primeira vez aos 19 anos. Foi campeão mundial amador em 2007 e estreou como profissional em 2009. Disputou nove vezes o Olympia na categoria 212 e foi vice em 2014.",
+      "fontes": ["fv-ficha-eduardo-correa", "wiki-correa"]
+    },
     "poses": [],
     "dica": null,
     "fontes": ["fv-ficha-eduardo-correa", "wiki-correa"],

@@ -561,6 +561,7 @@ function telaCoreografia(params) {
 function telaAtleta(a) {
   tela.innerHTML = `<article><p><a class="botao voltar" href="#/atletas">Todos os atletas</a></p><h2>${esc(a.nome)}</h2>
     <p class="suave">${esc(a.pais)}${a.nascido_em ? ` (nasceu em ${esc(a.nascido_em)})` : ''} · ${NOMES[a.epoca]} · ${NOMES[a.categoria]}</p>
+    ${bloco('Biografia', `<p>${esc(a.biografia.texto)}</p><p class="suave">Fonte: ${a.biografia.fontes.map((id) => `<a href="${esc(fontes[id].url)}">${esc(fontes[id].veiculo)}</a>`).join(', ')}.</p>`)}
     ${bloco('Para copiar o estilo', a.dica && `<p>${esc(a.dica)}</p>`)}
     ${bloco('Poses marcantes', a.poses.length
       ? `<ul>${a.poses.map((v) => ligacao(`#/pose/${v.pose}`, poses.find((p) => p.id === v.pose).nome, v)).join('')}</ul><p><a class="botao principal" href="#/poses?atleta=${a.id}">Treinar as poses dele(a)</a></p>`
