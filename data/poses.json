@@ -113,5 +113,196 @@
     "regra": "É conselho de treinador, não regra.",
     "a_confirmar": ["Ritmo ideal da respiração: nenhuma fonte lida define."],
     "fontes": ["fv-heath", "fv-sarcev", "barbend-ruffin"]
+  },
+  {
+    "id": "duplo-biceps-frente", "nome": "Duplo bíceps de frente", "nome_en": "Front double biceps",
+    "grupo": "bodybuilding", "nivel": "iniciante",
+    "categorias": ["bodybuilding", "212", "classic-physique"],
+    "resumo": "Mostra os braços, mas vale o corpo inteiro: ombros largos, cintura fina e coxas.",
+    "passos": [
+      "Afaste os pés na largura dos ombros, dobre levemente os joelhos e contraia as pernas.",
+      "Recolha o abdômen para elevar as costelas.",
+      "Suba os braços até ficarem paralelos ao chão.",
+      "Feche os punhos e contraia os bíceps.",
+      "Leve os cotovelos um pouco à frente para abrir as dorsais."
+    ],
+    "erros": [
+      "Esquecer as pernas.",
+      "Achar que só o bíceps conta: a pose é julgada da cabeça aos pés."
+    ],
+    "regra": "É a 1ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Na Classic Physique, é a 1ª das 5.",
+    "a_confirmar": [],
+    "fontes": ["fv-guia-poses", "gi-obrigatorias", "fv-yates-duplo", "ifbbpro-regras", "npc-bodybuilding", "npc-classic"]
+  },
+  {
+    "id": "dorsais-frente", "nome": "Expansão de dorsais de frente", "nome_en": "Front lat spread",
+    "grupo": "bodybuilding", "nivel": "medio",
+    "categorias": ["bodybuilding", "212"],
+    "resumo": "Mostra a largura das costas e dos ombros e o afunilamento até a cintura.",
+    "passos": [
+      "Afaste os pés na largura dos ombros, com as pontas um pouco para fora, e contraia as coxas.",
+      "Apoie as mãos nas laterais da cintura, com o polegar para trás.",
+      "Suba o peito e baixe os ombros.",
+      "Leve os cotovelos à frente para abrir as dorsais.",
+      "Mantenha a cintura recolhida."
+    ],
+    "erros": [
+      "Encolher os ombros: reduz a largura.",
+      "Esquecer a cintura enquanto ajusta braços e pernas."
+    ],
+    "regra": "É a 2ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Não é obrigatória na Classic Physique.",
+    "a_confirmar": [
+      "Posição exata das mãos: varia entre as fontes (punho fechado, palma para baixo ou pinça na cintura) e com o corpo de cada um."
+    ],
+    "fontes": ["fv-guia-poses", "fv-guia-lat", "barbend-lat", "barbend-poses", "ifbbpro-regras", "npc-bodybuilding"]
+  },
+  {
+    "id": "peitoral-lado", "nome": "Peitoral de lado", "nome_en": "Side chest",
+    "grupo": "bodybuilding", "nivel": "medio",
+    "categorias": ["bodybuilding", "212", "classic-physique"],
+    "resumo": "Mostra a espessura do peito, o braço, o ombro e a perna de perfil.",
+    "passos": [
+      "Fique de lado, com o seu melhor lado voltado para os jurados.",
+      "Apoie a ponta do pé da frente e suba o calcanhar para contrair a panturrilha.",
+      "Junte as pernas e aperte uma contra a outra.",
+      "Segure o punho do braço da frente com a outra mão, com o antebraço quase paralelo ao chão.",
+      "Encha e suba o peito, gire o tronco e contraia tudo."
+    ],
+    "erros": [
+      "Relaxar as pernas por pensar só no peito."
+    ],
+    "regra": "É a 3ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Na Classic Physique, é a 2ª das 5.",
+    "a_confirmar": [],
+    "fontes": ["fv-guia-poses", "barbend-poses", "barbend-ruffin", "gi-obrigatorias", "ifbbpro-regras", "npc-bodybuilding", "npc-classic"]
+  },
+  {
+    "id": "duplo-biceps-costas", "nome": "Duplo bíceps de costas", "nome_en": "Back double biceps",
+    "grupo": "bodybuilding", "nivel": "medio",
+    "categorias": ["bodybuilding", "212", "classic-physique"],
+    "resumo": "Mostra costas, braços, glúteos, posteriores e panturrilha de uma vez.",
+    "passos": [
+      "De costas, leve um pé para trás, apoiado na ponta.",
+      "Dobre um pouco os joelhos e contraia panturrilha, posteriores e glúteos.",
+      "Suba os braços e desça os cotovelos, como numa puxada imaginária.",
+      "Pare com os braços na altura dos ombros ou um pouco acima e contraia os bíceps.",
+      "Abra as dorsais e incline o tronco levemente para os jurados."
+    ],
+    "erros": [
+      "Juntar as escápulas: tira a largura das costas."
+    ],
+    "regra": "É a 4ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Na Classic Physique, é a 3ª das 5.",
+    "a_confirmar": [],
+    "fontes": ["fv-guia-poses", "barbend-poses", "barbend-ruffin", "ifbbpro-regras", "npc-bodybuilding", "npc-classic"]
+  },
+  {
+    "id": "dorsais-costas", "nome": "Expansão de dorsais de costas", "nome_en": "Rear lat spread",
+    "grupo": "bodybuilding", "nivel": "avancado",
+    "categorias": ["bodybuilding", "212"],
+    "resumo": "Mostra a largura e a espessura das costas.",
+    "passos": [
+      "De costas, leve um pé para trás, suba o calcanhar e contraia a panturrilha.",
+      "Apoie as mãos ou os punhos na cintura.",
+      "Leve o peito à frente e baixe os ombros.",
+      "Empurre as escápulas para fora e para a frente até abrir as dorsais.",
+      "Incline-se levemente para trás."
+    ],
+    "erros": [
+      "Dar um passo grande demais para trás: atrapalha a contração das pernas.",
+      "Inclinar-se quando os jurados estão na mesma altura que você: só ajuda em palco elevado."
+    ],
+    "regra": "É a 5ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Não é obrigatória na Classic Physique.",
+    "a_confirmar": [],
+    "fontes": ["barbend-heath-lat", "barbend-lat", "fv-guia-lat", "fv-guia-poses", "ifbbpro-regras", "npc-bodybuilding"]
+  },
+  {
+    "id": "triceps-lado", "nome": "Tríceps de lado", "nome_en": "Side triceps",
+    "grupo": "bodybuilding", "nivel": "medio",
+    "categorias": ["bodybuilding", "212"],
+    "resumo": "Mostra o tríceps, o ombro, o peito e o abdômen de perfil.",
+    "passos": [
+      "Fique de lado e posicione as pernas como no peitoral de lado.",
+      "Passe o braço de trás pelas costas e segure a mão ou o punho do outro braço.",
+      "Estenda o braço da frente e contraia o tríceps.",
+      "Puxe esse braço contra o tronco.",
+      "Mantenha o abdômen contraído."
+    ],
+    "erros": [
+      "Soltar o abdômen: aqui os braços não escondem a cintura.",
+      "Posicionar mal as pernas e esconder o posterior da coxa."
+    ],
+    "regra": "É a 6ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Não é obrigatória na Classic Physique.",
+    "a_confirmar": [],
+    "fontes": ["fv-guia-poses", "barbend-poses", "gi-obrigatorias", "fv-manion-2024", "ifbbpro-regras", "npc-bodybuilding"]
+  },
+  {
+    "id": "abdomen-coxas", "nome": "Abdômen e coxas", "nome_en": "Abdominals and thighs",
+    "grupo": "bodybuilding", "nivel": "medio",
+    "categorias": ["bodybuilding", "212", "classic-physique"],
+    "resumo": "Mostra a definição do abdômen e a separação das coxas.",
+    "passos": [
+      "Leve uma perna à frente e contraia coxa e panturrilha.",
+      "Coloque as mãos atrás da cabeça.",
+      "Abra as dorsais.",
+      "Solte o ar e contraia o abdômen para baixo com força."
+    ],
+    "erros": [
+      "No Bodybuilding, trocar por um vacuum: parte dos especialistas critica, porque esconde o abdômen."
+    ],
+    "regra": "É a 7ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Na Classic Physique, é a 4ª das 5.",
+    "a_confirmar": [],
+    "fontes": ["fv-guia-poses", "gi-obrigatorias", "barbend-poses", "ifbbpro-regras", "npc-bodybuilding", "npc-classic"]
+  },
+  {
+    "id": "most-muscular-caranguejo", "nome": "Most muscular: caranguejo", "nome_en": "Crab most muscular",
+    "grupo": "bodybuilding", "nivel": "iniciante",
+    "categorias": ["bodybuilding", "212"],
+    "resumo": "A variação mais comum: os braços fecham à frente do corpo e tudo contrai.",
+    "passos": [
+      "Fique de frente para o público.",
+      "Incline o tronco à frente.",
+      "Traga os punhos um em direção ao outro, à frente do tronco.",
+      "Contraia peito, ombros, trapézio, braços e pernas ao mesmo tempo."
+    ],
+    "erros": [
+      "Fazer sem intensidade: ela depende de presença e controle."
+    ],
+    "regra": "A most muscular é a 8ª e última obrigatória do Bodybuilding e do 212. A regra não define a variação. Na Classic Physique ela não vale nem como pose favorita.",
+    "a_confirmar": [],
+    "fontes": ["gi-obrigatorias", "fv-guia-poses", "barbend-poses", "wiki-most-muscular", "ifbbpro-regras", "npc-bodybuilding", "npc-classic"]
+  },
+  {
+    "id": "most-muscular-maos-unidas", "nome": "Most muscular: mãos unidas", "nome_en": "Hands-clasped most muscular",
+    "grupo": "bodybuilding", "nivel": "iniciante",
+    "categorias": ["bodybuilding", "212"],
+    "resumo": "Versão mais ereta, com as mãos juntas à frente da cintura.",
+    "passos": [
+      "Fique de frente, com o tronco mais ereto do que no caranguejo.",
+      "Junte as mãos embaixo, à frente da cintura.",
+      "Pressione uma mão contra a outra e contraia peito, ombros e braços.",
+      "Mantenha as pernas contraídas."
+    ],
+    "erros": [],
+    "regra": "A most muscular é a 8ª e última obrigatória do Bodybuilding e do 212. A regra não define a variação. Na Classic Physique ela não vale nem como pose favorita.",
+    "a_confirmar": [
+      "Atleta de referência nesta variação: nenhuma fonte encontrada."
+    ],
+    "fontes": ["barbend-poses", "wiki-most-muscular", "ifbbpro-regras", "npc-bodybuilding", "npc-classic"]
+  },
+  {
+    "id": "most-muscular-maos-cintura", "nome": "Most muscular: mãos na cintura", "nome_en": "Hands-on-hips most muscular",
+    "grupo": "bodybuilding", "nivel": "iniciante",
+    "categorias": ["bodybuilding", "212"],
+    "resumo": "Mãos apoiadas na cintura, com o corpo todo contraído.",
+    "passos": [
+      "Fique de frente para o público.",
+      "Apoie as duas mãos na cintura. Outra opção é apoiar uma e cruzar o outro braço sobre o abdômen.",
+      "Contraia tudo o que está voltado para os jurados com o máximo de força."
+    ],
+    "erros": [],
+    "regra": "A most muscular é a 8ª e última obrigatória do Bodybuilding e do 212. A regra não define a variação. Na Classic Physique ela não vale nem como pose favorita.",
+    "a_confirmar": [
+      "Atleta de referência nesta variação: nenhuma fonte encontrada para os atletas da lista."
+    ],
+    "fontes": ["fv-guia-poses", "wiki-most-muscular", "ifbbpro-regras", "npc-bodybuilding", "npc-classic"]
   }
 ]

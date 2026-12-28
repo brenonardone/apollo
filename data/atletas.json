@@ -35,10 +35,11 @@
     "epoca": "anos-2000-2010", "categoria": "bodybuilding",
     "poses": [
       { "pose": "relaxada-frente", "tipo": "ensina", "status": "confirmado", "fonte": "fv-heath" },
-      { "pose": "respiracao", "tipo": "ensina", "status": "confirmado", "fonte": "fv-heath" }
+      { "pose": "respiracao", "tipo": "ensina", "status": "confirmado", "fonte": "fv-heath" },
+      { "pose": "dorsais-costas", "tipo": "ensina", "status": "confirmado", "fonte": "barbend-heath-lat" }
     ],
     "dica": "Na relaxada de frente, estufe o peito, gire um pouco o ombro e aperte o braço contra ele. Não prenda o ar.",
-    "fontes": ["wiki-heath", "fv-heath"]
+    "fontes": ["wiki-heath", "fv-heath", "barbend-heath-lat"]
   },
   {
     "id": "chris-bumstead", "nome": "Chris Bumstead", "pais": "Canadá",
@@ -57,5 +58,107 @@
     ],
     "dica": "Gire com confiança e sem pressa, com o abdômen firme e uma posição ligada à outra.",
     "fontes": ["wiki-dino", "fv-dino"]
+  },
+  {
+    "id": "ronnie-coleman", "nome": "Ronnie Coleman", "pais": "Estados Unidos",
+    "epoca": "anos-2000-2010", "categoria": "bodybuilding",
+    "poses": [
+      { "pose": "duplo-biceps-frente", "tipo": "fazia_bem", "status": "confirmado", "fonte": "wiki-coleman" },
+      { "pose": "duplo-biceps-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "wiki-coleman" },
+      { "pose": "dorsais-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "wiki-coleman" },
+      { "pose": "most-muscular-caranguejo", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-coleman-poses", "obs": "Avaliação do próprio atleta." }
+    ],
+    "dica": "Capriche nas poses de costas e feche com o caranguejo, que ele considera sua melhor pose.",
+    "fontes": ["wiki-coleman", "fv-coleman-poses"]
+  },
+  {
+    "id": "dorian-yates", "nome": "Dorian Yates", "pais": "Reino Unido",
+    "epoca": "anos-80-90", "categoria": "bodybuilding",
+    "poses": [
+      { "pose": "dorsais-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-coleman-yates" },
+      { "pose": "duplo-biceps-frente", "tipo": "ensina", "status": "confirmado", "fonte": "fv-yates-duplo", "obs": "Ele diz que não era sua pose mais forte." }
+    ],
+    "dica": "No duplo bíceps, pense no corpo inteiro: pernas, cintura, peito e dorsais contam tanto quanto o braço.",
+    "fontes": ["wiki-yates", "fv-yates-duplo", "fv-coleman-yates"]
+  },
+  {
+    "id": "arnold-schwarzenegger", "nome": "Arnold Schwarzenegger", "pais": "Áustria",
+    "epoca": "era-de-ouro", "categoria": "bodybuilding",
+    "poses": [
+      { "pose": "peitoral-lado", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-arnold-peito" },
+      { "pose": "vacuum", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-iconicas" }
+    ],
+    "dica": "Termine o treino de peito posando: peitoral de lado dos dois lados, com as costelas bem abertas.",
+    "fontes": ["wiki-schwarzenegger", "fv-arnold-peito", "gi-iconicas"]
+  },
+  {
+    "id": "franco-columbu", "nome": "Franco Columbu", "pais": "Itália",
+    "epoca": "era-de-ouro", "categoria": "bodybuilding",
+    "poses": [
+      { "pose": "dorsais-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "barbend-lat" }
+    ],
+    "dica": "Apoie as mãos na cintura e abra as costas aos poucos, até as dorsais preencherem o espaço dos braços.",
+    "fontes": ["wiki-columbu", "barbend-lat"]
+  },
+  {
+    "id": "lee-haney", "nome": "Lee Haney", "pais": "Estados Unidos",
+    "epoca": "anos-80-90", "categoria": "bodybuilding",
+    "poses": [
+      { "pose": "dorsais-frente", "tipo": "fazia_bem", "status": "confirmado", "fonte": "barbend-lat" }
+    ],
+    "dica": "Na expansão de frente, suba bem o peito, alargue os ombros e só então abra as dorsais.",
+    "fontes": ["wiki-haney", "barbend-lat"]
+  },
+  {
+    "id": "jay-cutler", "nome": "Jay Cutler", "pais": "Estados Unidos",
+    "epoca": "anos-2000-2010", "categoria": "bodybuilding",
+    "poses": [
+      { "pose": "abdomen-coxas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-cutler-quad", "obs": "Pela variação \"quad stomp\", do Olympia de 2009." }
+    ],
+    "dica": "No quad stomp, balance a coxa, pise firme, contraia tudo e aponte para o quadríceps com as duas mãos.",
+    "fontes": ["wiki-cutler", "fv-cutler-quad"]
+  },
+  {
+    "id": "hadi-choopan", "nome": "Hadi Choopan", "pais": "Irã",
+    "epoca": "atuais", "categoria": "bodybuilding",
+    "poses": [
+      { "pose": "abdomen-coxas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024" },
+      { "pose": "triceps-lado", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024" },
+      { "pose": "dorsais-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024" }
+    ],
+    "dica": "Mantenha o abdômen contraído até nas poses de lado: o detalhe da cintura é o que o destaca.",
+    "fontes": ["wiki-choopan", "fv-manion-2024"]
+  },
+  {
+    "id": "derek-lunsford", "nome": "Derek Lunsford", "pais": "Estados Unidos",
+    "epoca": "atuais", "categoria": "bodybuilding",
+    "poses": [
+      { "pose": "duplo-biceps-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2023" },
+      { "pose": "dorsais-frente", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-manion-2026" },
+      { "pose": "dorsais-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-manion-2026" },
+      { "pose": "triceps-lado", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2023" }
+    ],
+    "dica": "Priorize as costas: abra bem as dorsais e deixe a cintura parecer ainda menor.",
+    "fontes": ["wiki-lunsford", "fv-manion-2023", "gi-manion-2026"]
+  },
+  {
+    "id": "samson-dauda", "nome": "Samson Dauda", "pais": "Reino Unido", "nascido_em": "Nigéria",
+    "epoca": "atuais", "categoria": "bodybuilding",
+    "poses": [
+      { "pose": "peitoral-lado", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024" },
+      { "pose": "duplo-biceps-frente", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024" }
+    ],
+    "dica": "No peitoral de lado, encha o peito e arredonde ombro e braço sem soltar a cintura.",
+    "fontes": ["wiki-dauda", "fv-manion-2024"]
+  },
+  {
+    "id": "rafael-brandao", "nome": "Rafael Brandão", "pais": "Brasil",
+    "epoca": "atuais", "categoria": "bodybuilding",
+    "poses": [
+      { "pose": "duplo-biceps-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-arnold-sul-2024" },
+      { "pose": "dorsais-frente", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-brandao-2024", "obs": "Avaliação do próprio atleta." }
+    ],
+    "dica": "Pose um pouco todos os dias, depois do cardio e do treino, com a cintura sempre recolhida.",
+    "fontes": ["fv-brandao-2024", "fv-arnold-sul-2024"]
   }
 ]
