@@ -24,7 +24,7 @@ Para abrir a tela (`index.html`), sirva a pasta e acesse `http://localhost:8000`
 python3 -m http.server 8000
 ```
 
-Para publicar, sirva a raiz do repositório em qualquer hospedagem de páginas estáticas, como o GitHub Pages.
+Cada mudança no branch `main` confere os dados e publica o app no GitHub Pages (`.github/workflows/pages.yml`).
 O `sw.js` busca a versão da rede primeiro e usa a cópia guardada quando não há conexão. Arquivo novo do app entra na lista `ARQUIVOS`.
 
 O visual fica no `<style>` do `index.html`: cores, tamanhos, raios e altura de controle saem das variáveis em `:root`.
