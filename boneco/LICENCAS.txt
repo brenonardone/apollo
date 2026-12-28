@@ -1,6 +1,6 @@
 Boneco 3D: origem e licenças
 
-Corpo (corpo.glb e texturas)
+Corpos (corpo.glb, mulher-corpo.glb e texturas)
   Derivado da malha base, dos ajustes, do esqueleto e dos pesos do MakeHuman/MPFB2,
   distribuídos sob CC0 1.0 (domínio público). A cabeça, os músculos, as texturas e
   as poses foram feitos para o Apollo. Nenhuma foto de atleta foi usada.

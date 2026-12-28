@@ -20,6 +20,7 @@ function base(eixo, apoio) {
 const levar = (e0, p0, e1, p1) => base(e1, p1).multiply(base(e0, p0).invert());
 
 // Traduz uma pose (direções fáceis de escrever) em rotações de ossos.
+// Braço: por direções (braco, antebraco) ou pelo pulso (m, no corpo em repouso; em = osso de referência ou "mao").
 function resolver(pose, rep) {
   const mundo = {};
   const pos = {};
@@ -31,24 +32,61 @@ function resolver(pose, rep) {
     pos[nome] = p ? P[nome].clone().sub(P[p]).applyQuaternion(mundo[p]).add(pos[p]) : P[nome].clone();
   };
   const local = (nome, e) => seguir(nome, mundo[pai[nome]].clone().multiply(girar(e)));
+  const lados = [['l', 1], ['r', -1]];
 
   seguir('Root');
   mundo.pelvis = girar(pose.quadril);
-  pos.pelvis = new Vector3(pose.x ?? 0, pose.altura, pose.z ?? 0);
+  // Pés primeiro: a altura do quadril sai do quanto as pernas esticam.
+  const pes = lados.map(([lado, s]) => {
+    const n = (nome) => `${nome}_${lado}`;
+    const pe = pose.pes ?? pose[lado === 'l' ? 'pe_e' : 'pe_d'];
+    const giroPe = girar([0, s * pe.ponta, 0]);
+    const qPe = giroPe.clone().multiply(girar([pe.calcanhar ?? 0, 0, 0]));
+    const bola = v3([s * pe.x, P[n('ball')].y - rep.chao + (pe.y ?? 0), pe.z]);
+    const alvo = P[n('foot')].clone().sub(P[n('ball')]).applyQuaternion(qPe).add(bola);
+    const [l1, l2] = [P[n('calf')].distanceTo(P[n('thigh')]), P[n('foot')].distanceTo(P[n('calf')])];
+    return { lado, s, n, pe, giroPe, qPe, alvo, l1, l2 };
+  });
+  const [px, pz] = [pose.x ?? 0, pose.z ?? 0];
+  const altura = pose.altura ?? Math.min(...pes.map(({ n, alvo, l1, l2 }) => {
+    const o = P[n('thigh')].clone().sub(P.pelvis).applyQuaternion(mundo.pelvis);
+    const r = (l1 + l2) * (pose.estica ?? 0.992);
+    return alvo.y + Math.sqrt(Math.max(0.01, r * r - (alvo.x - px - o.x) ** 2 - (alvo.z - pz - o.z) ** 2)) - o.y;
+  }));
+  pos.pelvis = new Vector3(px, altura, pz);
   const terco = (pose.tronco ?? [0, 0, 0]).map((g) => g / 3);
   for (const n of ['spine_01', 'spine_02', 'spine_03']) local(n, terco);
   const meia = (pose.cabeca ?? [0, 0, 0]).map((g) => g / 2);
   local('neck_01', meia);
   local('head', meia);
 
-  for (const [lado, s] of [['l', 1], ['r', -1]]) {
+  const braco = ([lado, s]) => {
     const n = (nome) => `${nome}_${lado}`;
-    const b = pose.bracos ?? pose[lado === 'l' ? 'braco_e' : 'braco_d'];
+    const b = pose[lado === 'l' ? 'braco_e' : 'braco_d'] ?? pose.bracos;
     const dir = (d) => v3([d[0] * s, d[1], d[2]]).normalize().applyQuaternion(mundo.spine_03);
     local(n('clavicle'), s > 0 ? b.escapula : espelho(b.escapula));
-    const u0 = P[n('lowerarm')].clone().sub(P[n('upperarm')]).normalize();
-    const f0 = P[n('hand')].clone().sub(P[n('lowerarm')]).normalize();
-    const [u1, f1] = [dir(b.braco), dir(b.antebraco)];
+    const u0 = P[n('lowerarm')].clone().sub(P[n('upperarm')]);
+    const f0 = P[n('hand')].clone().sub(P[n('lowerarm')]);
+    const [l1, l2] = [u0.length(), f0.length()];
+    u0.normalize();
+    f0.normalize();
+    let u1, f1;
+    if (b.m) {
+      const ombro = P[n('upperarm')].clone().sub(P[n('clavicle')]).applyQuaternion(mundo[n('clavicle')]).add(P[n('clavicle')].clone().sub(P.spine_03).applyQuaternion(mundo.spine_03).add(pos.spine_03));
+      const em = b.em === 'coxa' ? n('thigh') : b.em ?? 'pelvis';
+      const alvo = em === 'mao'
+        ? dir(b.m).multiplyScalar(v3(b.m).length()).add(pos[`hand_${lado === 'l' ? 'r' : 'l'}`])
+        : v3([b.m[0] * s, b.m[1], b.m[2]]).sub(P[em]).applyQuaternion(mundo[em]).add(pos[em]);
+      const reto = alvo.sub(ombro);
+      const d = Math.min(reto.length(), (l1 + l2) * 0.995);
+      reto.normalize();
+      const c = dir(b.cotovelo);
+      c.addScaledVector(reto, -c.dot(reto)).normalize();
+      const a = (d * d + l1 * l1 - l2 * l2) / (2 * d);
+      u1 = reto.clone().multiplyScalar(a).addScaledVector(c, Math.sqrt(Math.max(0, l1 * l1 - a * a)));
+      f1 = reto.multiplyScalar(d).sub(u1).normalize();
+      u1.normalize();
+    } else [u1, f1] = [dir(b.braco), dir(b.antebraco)];
     flexao += (0.35 - u1.dot(f1)) / 1.1 / 2;
     const cheio = levar(u0, f0, u1, f1);
     const clav = mundo[n('clavicle')];
@@ -57,12 +95,22 @@ function resolver(pose, rep) {
     seguir(n('upperarm_twist'), cheio);
     const ante = new Quaternion().setFromUnitVectors(f0.clone().applyQuaternion(cheio), f1).multiply(cheio);
     seguir(n('lowerarm'), ante);
-    seguir(n('lowerarm_twist'), new Quaternion().setFromAxisAngle(f1, (b.punho?.[0] ?? 0) * s * GRAU).multiply(ante));
-    const [, dobra = 0, desvio = 0] = b.punho ?? [];
     const palma = rep.palma[lado];
     const eixo = rep.nos[lado];
-    seguir(n('hand'), mundo[n('lowerarm_twist')].clone()
-      .multiply(new Quaternion().setFromAxisAngle(eixo, dobra * GRAU)).multiply(new Quaternion().setFromAxisAngle(palma, desvio * s * GRAU)));
+    if (b.dedos) {
+      // Mão com direção própria: o antebraço acompanha a torção.
+      const qMao = levar(rep.mao[lado].dedo, palma, dir(b.dedos), dir(b.palma));
+      const dif = qMao.clone().multiply(ante.clone().invert());
+      if (dif.w < 0) dif.set(-dif.x, -dif.y, -dif.z, -dif.w);
+      const torce = 2 * Math.atan2(dif.x * f1.x + dif.y * f1.y + dif.z * f1.z, dif.w);
+      seguir(n('lowerarm_twist'), new Quaternion().setFromAxisAngle(f1, torce * 0.85).multiply(ante));
+      seguir(n('hand'), qMao);
+    } else {
+      seguir(n('lowerarm_twist'), new Quaternion().setFromAxisAngle(f1, (b.punho?.[0] ?? 0) * s * GRAU).multiply(ante));
+      const [, dobra = 0, desvio = 0] = b.punho ?? [];
+      seguir(n('hand'), mundo[n('lowerarm_twist')].clone()
+        .multiply(new Quaternion().setFromAxisAngle(eixo, dobra * GRAU)).multiply(new Quaternion().setFromAxisAngle(palma, desvio * s * GRAU)));
+    }
     const fecha = b.mao ?? 0.25;
     for (const dedo of ['index', 'middle', 'ring', 'pinky']) {
       [74, 84, 40].forEach((g, i) => {
@@ -78,34 +126,41 @@ function resolver(pose, rep) {
       const q = new Quaternion().slerp(new Quaternion().setFromUnitVectors(rep.polegar[lado][i], alvoP), fecha);
       seguir(nome, mundo[n('hand')].clone().multiply(q));
     });
-
-    // Perna: o pé fica plantado e o joelho se ajusta.
-    const pe = pose.pes ?? pose[lado === 'l' ? 'pe_e' : 'pe_d'];
-    const giroPe = girar([0, s * pe.ponta, 0]);
-    const qPe = giroPe.clone().multiply(girar([pe.calcanhar ?? 0, 0, 0]));
-    const bola = v3([s * pe.x, P[n('ball')].y - rep.chao, pe.z]);
-    const alvo = P[n('foot')].clone().sub(P[n('ball')]).applyQuaternion(qPe).add(bola);
+  };
+  // Pernas: o pé fica plantado e o joelho se ajusta.
+  for (const { s, n, pe, giroPe, qPe, alvo, l1, l2 } of pes) {
     seguir(n('thigh'));
     const quadril = pos[n('thigh')];
-    const [l1, l2] = [P[n('calf')].distanceTo(P[n('thigh')]), P[n('foot')].distanceTo(P[n('calf')])];
     const reto = alvo.clone().sub(quadril);
     const dist = Math.min(reto.length(), (l1 + l2) * 0.9995);
     reto.normalize();
-    const frente = new Vector3(0, 0, 1).applyQuaternion(giroPe);
+    const frente = pe.joelho ? v3([pe.joelho[0] * s, pe.joelho[1], pe.joelho[2]]).normalize() : new Vector3(0, 0, 1).applyQuaternion(giroPe);
     const polo = frente.clone().addScaledVector(reto, -frente.dot(reto)).normalize();
     const a = (dist * dist + l1 * l1 - l2 * l2) / (2 * dist);
     const joelho = quadril.clone().addScaledVector(reto, a).addScaledVector(polo, Math.sqrt(Math.max(0, l1 * l1 - a * a)));
     const z = new Vector3(0, 0, 1);
     const coxa0 = P[n('calf')].clone().sub(P[n('thigh')]);
     const canela0 = P[n('foot')].clone().sub(P[n('calf')]);
-    seguir(n('thigh'), levar(coxa0, z, joelho.clone().sub(quadril), frente));
-    seguir(n('calf'), levar(canela0, z, alvo.clone().sub(joelho), frente));
+    seguir(n('thigh'), levar(coxa0, z, joelho.clone().sub(quadril), pe.joelho ? polo : frente));
+    seguir(n('calf'), levar(canela0, z, alvo.clone().sub(joelho), pe.joelho ? polo : frente));
     seguir(n('foot'), qPe);
     seguir(n('ball'), giroPe.clone().multiply(girar([(pe.calcanhar ?? 0) * 0.15, 0, 0])));
   }
+  // Quem se apoia na outra mão vem depois.
+  (pose.braco_e?.em === 'mao' ? [...lados].reverse() : lados).forEach(braco);
   const ossos = {};
   for (const nome of Object.keys(mundo)) ossos[nome] = pai[nome] ? mundo[pai[nome]].clone().invert().multiply(mundo[nome]) : mundo[nome];
-  return { ossos, flexao, pelve: pos.pelvis.clone().sub(pos.Root) };
+  // Giro do corpo inteiro no palco; "deitado" põe as costas no chão.
+  const vira = girar([0, pose.giro ?? 0, 0]);
+  if (pose.deitado) vira.multiply(girar([-90, 0, 0]));
+  ossos.pelvis = vira.clone().multiply(ossos.pelvis);
+  const sobe = new Vector3(0, pose.deitado ? 0.197 : 0, 0);
+  const centro = pose.deitado ? new Vector3(0, 0, altura).applyQuaternion(girar([0, pose.giro ?? 0, 0])) : new Vector3();
+  const noPalco = (p) => p.clone().applyQuaternion(vira).add(sobe).add(centro);
+  const pontos = ['head', 'hand_l', 'hand_r', 'middle_03_l', 'middle_03_r', 'foot_l', 'foot_r', 'calf_l', 'calf_r', 'lowerarm_l', 'lowerarm_r'].map((o) => [o, noPalco(pos[o])]);
+  const topo = Math.max(...pontos.map(([o, p]) => p.y + (o === 'head' ? (pose.deitado ? 0.1 : 0.2) : 0.05)));
+  const raio = Math.max(...pontos.map(([, p]) => Math.hypot(p.x, p.z))) + (pose.deitado ? 0.15 : 0);
+  return { ossos, flexao, topo, raio, pelve: noPalco(pos.pelvis).sub(pos.Root) };
 }
 
 function repouso(corpo) {
@@ -115,7 +170,9 @@ function repouso(corpo) {
     P[o.name] = o.getWorldPosition(new Vector3());
     pai[o.name] = o.parent?.isBone ? o.parent.name : null;
   }
-  const rep = { P, pai, palma: {}, nos: {}, polegar: {}, mao: {}, chao: -0.8186 };
+  const rep = { P, pai, palma: {}, nos: {}, polegar: {}, mao: {}, chao: Infinity };
+  const y = corpo.geometry.attributes.position;
+  for (let i = 0; i < y.count; i++) rep.chao = Math.min(rep.chao, y.getY(i));
   for (const [l, s] of [['l', 1], ['r', -1]]) {
     const dedo = P[`middle_02_${l}`].clone().sub(P[`middle_01_${l}`]).normalize();
     const nos = P[`index_01_${l}`].clone().sub(P[`pinky_01_${l}`]).normalize();
@@ -159,7 +216,7 @@ function bronze(texturas, uniformes) {
       .replace('#include <common>', `#include <common>
         uniform sampler2D mapa, musculos;
         uniform float destaque[64];
-        uniform float mostrar, contrair;
+        uniform float mostrar, contrair, bermuda;
         uniform vec3 corPrincipal, corConjunto, corSunga;
         vec2 marca(vec2 uv) {
           vec2 t = vec2(textureSize(musculos, 0)), p = uv * t - 0.5, f = fract(p), r = vec2(0.0);
@@ -178,7 +235,7 @@ function bronze(texturas, uniformes) {
         foco = marca(vNormalMapUv);
         sulco = smoothstep(0.5, 0.95, dadosPele.r);
         float crista = smoothstep(0.5, 0.2, dadosPele.r);
-        tecido = smoothstep(0.49, 0.53, dadosPele.g);
+        tecido = max(smoothstep(0.49, 0.53, dadosPele.g) * (1.0 - bermuda), smoothstep(0.49, 0.53, dadosPele.b) * bermuda);
         float tensao = contrair * foco.x;
         diffuseColor.rgb *= mix(1.0, 0.3, sulco * (1.0 + tensao * 0.3));
         diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.35, crista);
@@ -191,7 +248,7 @@ function bronze(texturas, uniformes) {
         float metalnessFactor = mix(mix(metalness, 0.35, max(foco.x, foco.y) * mostrar), 0.0, tecido);`)
       .replace('#include <normal_fragment_maps>', `
         vec3 mapN = texture2D(normalMap, vNormalMapUv).xyz * 2.0 - 1.0;
-        mapN.xy *= normalScale * (1.0 + contrair * foco.x * 0.9);
+        mapN.xy *= normalScale * (1.0 + contrair * foco.x * 0.9) * (1.0 - tecido * bermuda * 0.9);
         normal = normalize(tbn * mapN);`)
       .replace('#include <aomap_fragment>', `#include <aomap_fragment>
         float fecho = 1.0 - sulco * 0.75 * (1.0 - tecido);
@@ -214,7 +271,7 @@ async function lerCorpo(endereco) {
 const suave = (t) => t * t * (3 - 2 * t);
 const VISTAS = { frente: 0, lado: 90, costas: 180 };
 
-export async function criarBoneco(canvas, { aoMudarVista } = {}) {
+export async function criarBoneco(canvas, { corpo: tipo = 'homem', roupa = 'sunga', aoMudarVista } = {}) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -223,12 +280,13 @@ export async function criarBoneco(canvas, { aoMudarVista } = {}) {
 
   const url = (nome) => new URL(nome, import.meta.url).href;
   const carregador = new TextureLoader();
+  const prefixo = tipo === 'mulher' ? 'mulher-' : '';
   const textura = async (nome, ajuste = {}) => {
-    const t = await carregador.loadAsync(url(nome));
+    const t = await carregador.loadAsync(url(prefixo + nome));
     return Object.assign(t, { flipY: false, colorSpace: NoColorSpace, ...ajuste });
   };
   const [gltf, relevo, mapa, musculos] = await Promise.all([
-    lerCorpo(url('corpo.glb.gz')).then((b) => new GLTFLoader().parseAsync(b, '')), textura('relevo.webp', { anisotropy: 4 }), textura('mapa.webp'),
+    lerCorpo(url(`${prefixo}corpo.glb.gz`)).then((b) => new GLTFLoader().parseAsync(b, '')), textura('relevo.webp', { anisotropy: 4 }), textura('mapa.webp'),
     textura('musculos.png', { magFilter: NearestFilter, minFilter: NearestFilter, generateMipmaps: false }),
   ]);
 
@@ -244,7 +302,7 @@ export async function criarBoneco(canvas, { aoMudarVista } = {}) {
   raiz.traverse((o) => { if (o.isSkinnedMesh) corpo = o; });
   const rep = repouso(corpo);
   const uniformes = {
-    mapa: { value: mapa }, musculos: { value: musculos }, destaque: { value: new Float32Array(64) }, mostrar: { value: 0 }, contrair: { value: 0 },
+    mapa: { value: mapa }, musculos: { value: musculos }, destaque: { value: new Float32Array(64) }, mostrar: { value: 0 }, contrair: { value: 0 }, bermuda: { value: roupa === 'bermuda' ? 1 : 0 },
     corPrincipal: { value: new Color('#ff7a1f') }, corConjunto: { value: new Color('#ffc61a') }, corSunga: { value: new Color('#2a1216') },
   };
   corpo.material.dispose();
@@ -254,6 +312,9 @@ export async function criarBoneco(canvas, { aoMudarVista } = {}) {
   const copia = (a) => Float32Array.from({ length: a.count * 3 }, (_, i) => a.getComponent(Math.floor(i / 3), i % 3));
   const ganho = copia(corpo.geometry.morphAttributes.position[0]);
   const ganhoN = copia(corpo.geometry.morphAttributes.normal[0]);
+  const forma = corpo.morphTargetDictionary;
+  const influencia = corpo.morphTargetInfluences;
+  if (roupa === 'bermuda') influencia[forma.bermuda] = 1;
   const donos = corpo.geometry.attributes._musculo;
 
   const chave = new DirectionalLight('#fff0d8', 4.2);
@@ -292,6 +353,9 @@ export async function criarBoneco(canvas, { aoMudarVista } = {}) {
   canvas.parentElement.addEventListener('wheel', soComCtrl, { capture: true });
 
   let distancia = 5;
+  // Altura e largura que precisam caber na tela.
+  let quadroH = 2.2;
+  let quadroL = 1.5;
   let vivo = true;
   let quadro = 0;
   const animacoes = new Set();
@@ -334,15 +398,15 @@ export async function criarBoneco(canvas, { aoMudarVista } = {}) {
   };
   canvas.addEventListener('keydown', teclas);
 
+  const afastamento = () => Math.max(quadroH / 2, quadroL / 2 / camera.aspect) / Math.tan((camera.fov / 2) * GRAU) + 0.25;
   const medir = () => {
     const { clientWidth: l, clientHeight: h } = canvas;
     if (!l || !h) return;
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(l, h, false);
     camera.aspect = l / h;
-    // Cabe 1,95 m de altura e 1,45 m de largura.
-    const nova = Math.max(2.2 / 2, 1.5 / 2 / camera.aspect) / Math.tan((camera.fov / 2) * GRAU) + 0.25;
-    if (camera.position.lengthSq() === 0) camera.position.set(0, 1.0, nova);
+    const nova = afastamento();
+    if (camera.position.lengthSq() === 0) camera.position.set(0, controle.target.y + 0.05, nova);
     else camera.position.sub(controle.target).multiplyScalar(nova / distancia).add(controle.target);
     distancia = nova;
     camera.updateProjectionMatrix();
@@ -357,17 +421,30 @@ export async function criarBoneco(canvas, { aoMudarVista } = {}) {
   const pelve = corpo.skeleton.bones.find((o) => o.name === 'pelvis');
   const api = {
     corpo,
-    pose(pose, { ms = 900 } = {}) {
+    // "palco" é a pose usada no enquadramento; sem ela, vale a própria pose.
+    pose(pose, { ms = 900, palco: base = pose } = {}) {
       const { ossos, pelve: destino, flexao } = resolver(pose, rep);
+      const { topo, raio } = resolver(base, rep);
       const inicio = corpo.skeleton.bones.map((o) => o.quaternion.clone());
       const de = pelve.position.clone();
-      const f0 = corpo.morphTargetInfluences[1];
-      const f1 = Math.max(0, Math.min(1, flexao));
+      const alvos = { flexao: Math.max(0, Math.min(1, flexao)), vacuo: pose.vacuo ?? 0, dorsal: pose.dorsal ?? 0 };
+      const formas = Object.entries(alvos).map(([k, v]) => [forma[k], influencia[forma[k]], v]);
+      const [h0, l0, y0] = [quadroH, quadroL, controle.target.y];
+      const h1 = Math.max(1.5, topo + 0.12);
+      const l1 = Math.max(1.5, raio * 2 + 0.2);
       animacoes.delete(mexendo);
       mexendo = animar(ms, (t) => {
         corpo.skeleton.bones.forEach((o, i) => ossos[o.name] && o.quaternion.slerpQuaternions(inicio[i], ossos[o.name], t));
         pelve.position.lerpVectors(de, destino, t);
-        corpo.morphTargetInfluences[1] = f0 + (f1 - f0) * t;
+        for (const [i, a, b] of formas) influencia[i] = a + (b - a) * t;
+        const antes = controle.target.y;
+        controle.target.y = y0 + ((h1 - 0.22) / 2 - y0) * t;
+        camera.position.y += controle.target.y - antes;
+        quadroH = h0 + (h1 - h0) * t;
+        quadroL = l0 + (l1 - l0) * t;
+        const nova = afastamento();
+        camera.position.sub(controle.target).multiplyScalar(nova / distancia).add(controle.target);
+        distancia = nova;
       });
     },
     // principais e conjunto são nomes de músculos; o contrair só age nos principais.
@@ -385,7 +462,7 @@ export async function criarBoneco(canvas, { aoMudarVista } = {}) {
     },
     contrair(liga) {
       const de = uniformes.contrair.value;
-      animar(450, (t) => { uniformes.contrair.value = corpo.morphTargetInfluences[0] = de + (liga - de) * t; });
+      animar(450, (t) => { uniformes.contrair.value = influencia[0] = de + (liga - de) * t; });
     },
     destacar(liga) {
       const de = uniformes.mostrar.value;

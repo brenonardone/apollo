@@ -21,7 +21,7 @@ def construir(extra=()):
     ymax=V[L][:,1].max()
     cab|={i for i,f in enumerate(F) if min(V[v][1] for v in f)>ymax}
     corpoF=[i for i in range(len(F)) if i not in cab]
-    H=np.array([0,.845,.045]);hv=V[sorted(vis)].copy();hv[:,0]=np.clip(hv[:,0],-.071,.071);d=hv-H;r=np.linalg.norm(d,axis=1);D=d/r[:,None]
+    ihd=nomes.index('head');PHM=monta.PH[ihd] if MULHER else P[ihd];eh=.9 if MULHER else 1.;H=(np.array([0,.845,.045])-PHM)*eh+P[ihd];hv=V[sorted(vis)].copy();hv[:,0]=np.clip(hv[:,0],-.071,.071);d=hv-H;r=np.linalg.norm(d,axis=1);D=d/r[:,None]
     bins={}
     for k,(x,rr) in enumerate(zip(D,r)):
         b=tuple(np.round(x*5).astype(int));
@@ -30,7 +30,8 @@ def construir(extra=()):
     ex=[e for e in product(range(5),repeat=3) if sum(e)<=4 and e[0]%2==0]
     B=lambda D:np.stack([D[:,0]**a*D[:,1]**b*D[:,2]**c for a,b,c in ex],1)
     A=B(D[K]);coef=np.linalg.solve(A.T@A+2e-2*np.eye(len(ex)),A.T@r[K])
-    def sd(p):
+    def sd(p):return eh*sdm((p-P[ihd])/eh+PHM)
+    def sdm(p):
         def el(c,q):
             x=(p-np.array(c))/np.array(q);k=np.linalg.norm(x,axis=1);return (k-1)*min(q)
         a,b=el((0,.878,.03),(.0785,.09,.0985)),el((0,.797,.074),(.051,.07,.066));h=np.clip(.5+.5*(b-a)/.04,0,1);m=b*(1-h)+a*h-.04*h*(1-h)

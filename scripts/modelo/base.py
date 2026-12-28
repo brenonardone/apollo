@@ -17,7 +17,7 @@ def alvo(n):
     for l in gzip.open(M+'targets/'+n+'.target.gz','rt'):
         t=l.split()
         if len(t)==4 and t[0][0]!='#':I.append(int(t[0]));D.append([float(x) for x in t[1:]])
-    return np.array(I),np.array(D)*.1
+    return np.array(I,int),np.array(D,float).reshape(-1,3)*.1
 def aplica(V,n,k):
     I,D=alvo(n);V[I]+=D*k
 RIG=json.load(open(M+'rigs/standard/rig.game_engine.json'));PESOS=json.load(open(M+'rigs/standard/weights.game_engine.json'))['weights']

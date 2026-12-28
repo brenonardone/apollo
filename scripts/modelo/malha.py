@@ -8,6 +8,15 @@ MIX=[(MD+'universal-male-young-maxmuscle-averageweight',1),(MD+'caucasian-male-y
 for s in 'lr':
     MIX+=[(f'arms/{s}-upperarm-shoulder-muscle-incr',1.1),(f'arms/{s}-upperarm-muscle-incr',1.6),(f'arms/{s}-lowerarm-muscle-incr',1.1),
           (f'legs/{s}-upperleg-muscle-incr',1.2),(f'legs/{s}-lowerleg-muscle-incr',1.2)]
+import os
+MULHER=os.environ.get('CORPO')=='mulher'
+HOMEM=MIX
+if MULHER:
+    MIX=[(MD+'universal-female-young-maxmuscle-averageweight',.6),(MD+'universal-female-young-averagemuscle-averageweight',.4),(MD+'caucasian-female-young',.5),(MD+'african-female-young',.5),
+     (MD+'proportions/female-young-maxmuscle-averageweight-idealproportions',1),('torso/torso-vshape-incr',.3),('torso/torso-muscle-dorsi-incr',.35),('torso/measure-shoulder-dist-incr',.45),
+     ('torso/measure-waist-circ-decr',.7),('stomach/stomach-tone-incr',.5),('buttocks/buttocks-volume-incr',.5),('breast/breast-point-decr',1),('breast/breast-dist-decr',.5),('neck/neck-scale-horiz-incr',.3)]
+    for s in 'lr':
+        MIX+=[(f'arms/{s}-upperarm-shoulder-muscle-incr',.7),(f'arms/{s}-upperarm-muscle-incr',.7),(f'arms/{s}-lowerarm-muscle-incr',.4),(f'legs/{s}-upperleg-muscle-incr',.9),(f'legs/{s}-lowerleg-muscle-incr',.8)]
 def laco(F,V,a,b):
     # percorre o anel de arestas a-b por vértices de valência 4
     viz={};fe={}
@@ -22,8 +31,10 @@ def laco(F,V,a,b):
         if len(nx)!=1:return L,False
         L.append(nx[0])
     return L[:-1],True
-def monta(alt=None,extra=(),lim=.017,voltas=2):
-    V,UV,F,FT=corpo(MIX+list(extra));nomes,pais,P=juntas(V)
+def monta(alt=None,extra=(),lim=.017,voltas=2,mix=None):
+    if MULHER and mix is None:
+        *_,PH,c=monta(mix=HOMEM);monta.PH=PH;V,UV,F,FT=corpo(MIX);n,p,P=juntas(V);return V[:13380].copy(),UV,F,FT,n,p,P,c
+    V,UV,F,FT=corpo((mix or MIX)+list(extra));nomes,pais,P=juntas(V)
     V=V[:13380].copy()
     # pega o anel do pescoço na frente, x=0
     viz={}

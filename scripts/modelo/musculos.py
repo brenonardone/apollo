@@ -1,5 +1,17 @@
 # Atlas de músculos: curvas de origem a inserção sobre a pele, na postura de repouso (lado esquerdo, espelhado).
 from corpo import *
+# Leva medidas escritas no corpo masculino para o feminino, pelas articulações.
+class Mapa:
+    def __init__(s,nomes,PH,PF):
+        i=[nomes.index(n) for n in('ball_l','foot_l','calf_l','thigh_l','spine_01','spine_03','upperarm_l','clavicle_l','neck_01','head')]
+        s.h,s.f=PH[i,1],PF[i,1];r=lambda n:PF[nomes.index(n),0]/PH[nomes.index(n),0];s.r=[r('thigh_l'),r('upperarm_l')]
+    def rx(s,y):return np.interp(y,[.15,.5],s.r)
+    def y(s,y):return np.interp(y,s.h,s.f)
+    def volta(s,p):
+        q=np.array(p,float);q[:,1]=np.interp(q[:,1],s.f,s.h);q[:,0]/=s.rx(q[:,1]);return q
+class Neutro:
+    rx=staticmethod(lambda y:1.);y=staticmethod(lambda y:y);volta=staticmethod(lambda p:np.array(p,float))
+MP=Neutro()
 class Pele:
     def __init__(s,V,N,W,nomes,P):
         s.V=V;s.N=N;s.P=P;s.n=nomes;ix=lambda n:nomes.index(n+'_l')
@@ -8,12 +20,12 @@ class Pele:
         s.perna=soma([a+b for a in('thigh','calf','foot','ball') for b in('_l','_r')])
         s.lado=V[:,0]>-.002
     def tr(s,x,y,face,w=None):
-        z=1 if face=='f' else -1
+        z=1 if face=='f' else -1;x,y=x*MP.rx(y),MP.y(y)
         m=(s.N[:,2]*z>-.05)&(s.braco<.75)&(s.V[:,1]>-.05)
         d=(s.V[m,0]-x)**2+(s.V[m,1]-y)**2;k=np.argsort(d)[:4];w=1/(d[k]+1e-6);p=(s.V[m][k]*w[:,None]).sum(0)/w.sum();return np.array([x,y,p[2]])
     def cint(s,y,ang):
         # ang: 0 frente, 90 lado, 180 costas, em torno do eixo do tronco
-        m=(s.braco<.5)&s.lado&(np.abs(s.V[:,1]-y)<.03);A=np.degrees(np.arctan2(s.V[m,0]*.8,s.V[m,2]-.03));
+        y=MP.y(y);m=(s.braco<.5)&s.lado&(np.abs(s.V[:,1]-y)<.03);A=np.degrees(np.arctan2(s.V[m,0]*.8,s.V[m,2]-.03));
         d=((A-ang)*.0022)**2+(s.V[m,1]-y)**2;k=np.argsort(d)[:3];w=1/(d[k]+1e-6);return (s.V[m][k]*w[:,None]).sum(0)/w.sum()
     def memb(s,seg,t,ang):
         ix=lambda n:s.n.index(n+'_l');A,B={'b':('upperarm','lowerarm'),'a':('lowerarm','hand'),'c':('thigh','calf'),'p':('calf','foot')}[seg]
