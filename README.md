@@ -1,6 +1,6 @@
 # Apollo
 
-Conteúdo de poses de fisiculturismo.
+Guia de poses de fisiculturismo. É uma página estática, que pode ser instalada no celular e funciona offline depois da primeira visita.
 
 - `data/poses.json`: poses, com passos, erros, situação na regra e fontes.
 - `data/atletas.json`: fichas. As ligações com as poses ficam só aqui, em `poses`.
@@ -23,3 +23,6 @@ Para abrir a tela (`index.html`), sirva a pasta e acesse `http://localhost:8000`
 ```bash
 python3 -m http.server 8000
 ```
+
+Para publicar, sirva a raiz do repositório em qualquer hospedagem de páginas estáticas, como o GitHub Pages.
+O `sw.js` busca a versão da rede primeiro e usa a cópia guardada quando não há conexão. Arquivo novo do app entra na lista `ARQUIVOS`.
