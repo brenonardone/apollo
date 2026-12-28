@@ -439,19 +439,21 @@
     "categoria": "mens-physique",
     "poses": [],
     "dica": null,
-    "fontes": ["fv-ficha-brandon-hendrickson"],
-    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+    "fontes": ["fv-ficha-brandon-hendrickson", "barbend-hendrickson"],
+    "a_confirmar": [
+      "A fonte diz que a pose de costas dele melhorou com o treino das dorsais inferiores, mas não a aponta como destaque."
+    ]
   },
   {
     "id": "jeremy-buendia",
     "nome": "Jeremy Buendia",
-    "pais": "a confirmar",
+    "pais": "Estados Unidos",
     "epoca": "anos-2000-2010",
     "categoria": "mens-physique",
     "poses": [],
     "dica": null,
-    "fontes": ["fv-ficha-jeremy-buendia"],
-    "a_confirmar": ["País: a ficha lida não informa.", "Nenhuma pose marcante com fonte ainda."]
+    "fontes": ["fv-ficha-jeremy-buendia", "wiki-buendia"],
+    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
   },
   {
     "id": "sergio-oliva",
@@ -511,10 +513,24 @@
     "pais": "Estados Unidos",
     "epoca": "era-de-ouro",
     "categoria": "bodybuilding",
-    "poses": [],
-    "dica": null,
-    "fontes": ["wiki-mentzer", "gts-19-poses"],
-    "a_confirmar": ["A fonte o cita no crucifixo e no abdômen com bíceps, poses fora da lista."]
+    "poses": [
+      {
+        "pose": "transicoes",
+        "tipo": "ensina",
+        "status": "confirmado",
+        "fonte": "mentzer-poses",
+        "obs": "Conselhos dele reunidos por um site dedicado a Mentzer."
+      },
+      {
+        "pose": "rotina-60s",
+        "tipo": "ensina",
+        "status": "confirmado",
+        "fonte": "mentzer-poses",
+        "obs": "Conselhos dele reunidos por um site dedicado a Mentzer."
+      }
+    ],
+    "dica": "Mostre os quatro lados do corpo antes de incluir poses ajoelhadas ou torcidas.",
+    "fontes": ["wiki-mentzer", "gts-19-poses", "mentzer-poses"]
   },
   {
     "id": "samir-bannout",
@@ -522,10 +538,17 @@
     "pais": "Líbano",
     "epoca": "anos-80-90",
     "categoria": "bodybuilding",
-    "poses": [],
-    "dica": null,
-    "fontes": ["wiki-bannout", "gts-19-poses"],
-    "a_confirmar": ["A fonte o cita em avanços laterais (crucifixo e duplo bíceps), poses fora da lista."]
+    "poses": [
+      {
+        "pose": "rotina-60s",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gi-bannout-1984",
+        "obs": "A fonte diz que a rotina de 1984 pode ter sido a melhor de todas."
+      }
+    ],
+    "dica": "Mova-se junto com a música e valorize a lombar nas poses de costas.",
+    "fontes": ["wiki-bannout", "gts-19-poses", "gi-bannout-1984"]
   },
   {
     "id": "george-hackenschmidt",
@@ -555,10 +578,17 @@
     "pais": "Guadalupe (França)",
     "epoca": "era-de-ouro",
     "categoria": "bodybuilding",
-    "poses": [],
-    "dica": null,
-    "fontes": ["wiki-nubret"],
-    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+    "poses": [
+      {
+        "pose": "relaxada-frente",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "barbell-nubret",
+        "obs": "Elogio ao tronco relaxado de frente; a mesma fonte aponta pernas e costas como pontos fracos."
+      }
+    ],
+    "dica": "Na relaxada de frente, valorize peito, ombros e abdômen: era o ponto forte dele.",
+    "fontes": ["wiki-nubret", "barbell-nubret"]
   },
   {
     "id": "dave-draper",
@@ -568,8 +598,8 @@
     "categoria": "bodybuilding",
     "poses": [],
     "dica": null,
-    "fontes": ["wiki-draper"],
-    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+    "fontes": ["wiki-draper", "strengthlog-poses"],
+    "a_confirmar": ["A fonte o mostra na pose \"mantis\", que está fora da lista."]
   },
   {
     "id": "larry-scott",
@@ -588,10 +618,24 @@
     "pais": "Estados Unidos",
     "epoca": "era-de-ouro",
     "categoria": "bodybuilding",
-    "poses": [],
-    "dica": null,
-    "fontes": ["fv-ficha-robby-robinson"],
-    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+    "poses": [
+      {
+        "pose": "duplo-biceps-frente",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "strengthlog-poses",
+        "obs": "Escolha do autor do guia para a versão perfeita da pose."
+      },
+      {
+        "pose": "rotina-60s",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gts-robinson",
+        "obs": "Elogio às rotinas em geral."
+      }
+    ],
+    "dica": "Una movimentos graciosos e transições fluidas na rotina.",
+    "fontes": ["fv-ficha-robby-robinson", "strengthlog-poses", "gts-robinson"]
   },
   {
     "id": "cydney-gillon",
@@ -619,8 +663,8 @@
     "categoria": "womens-bodybuilding",
     "poses": [],
     "dica": null,
-    "fontes": ["fv-ficha-rachel-mclish"],
-    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+    "fontes": ["fv-ficha-rachel-mclish", "boxlife-1980"],
+    "a_confirmar": ["A única fonte sobre as poses dela diz que a rotina de 1980 teve menos brilho que a de uma rival."]
   },
   {
     "id": "cory-everson",
@@ -628,10 +672,17 @@
     "pais": "Estados Unidos",
     "epoca": "anos-80-90",
     "categoria": "womens-bodybuilding",
-    "poses": [],
-    "dica": null,
-    "fontes": ["fv-ficha-cory-everson"],
-    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+    "poses": [
+      {
+        "pose": "rotina-60s",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "kfk-everson",
+        "obs": "Elogio às rotinas em geral."
+      }
+    ],
+    "dica": "Monte uma rotina criativa e cheia de energia, que mostre bíceps, coxas e cintura.",
+    "fontes": ["fv-ficha-cory-everson", "kfk-everson"]
   },
   {
     "id": "lenda-murray",
@@ -677,8 +728,8 @@
     "categoria": "womens-bodybuilding",
     "poses": [],
     "dica": null,
-    "fontes": ["fv-ficha-andrea-shaw"],
-    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+    "fontes": ["fv-ficha-andrea-shaw", "fv-shaw-2024"],
+    "a_confirmar": ["A fonte só mostra que ela treinava para melhorar as poses, sem apontar um destaque."]
   },
   {
     "id": "francielle-mattos",
@@ -843,10 +894,31 @@
     "pais": "Egito",
     "epoca": "atuais",
     "categoria": "bodybuilding",
-    "poses": [],
-    "dica": null,
-    "fontes": ["wiki-ramy"],
-    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+    "poses": [
+      {
+        "pose": "dorsais-costas",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "barbell-olympia-2021",
+        "obs": "No Olympia 2021, segundo o autor da análise."
+      },
+      {
+        "pose": "duplo-biceps-costas",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "barbell-olympia-2021",
+        "obs": "No Olympia 2021, segundo o autor da análise."
+      },
+      {
+        "pose": "abdomen-coxas",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "ironmag-ramy",
+        "obs": "Comparação de 2016."
+      }
+    ],
+    "dica": "Capriche nas poses de costas: foram as mais fortes dele no Olympia 2021.",
+    "fontes": ["wiki-ramy", "barbell-olympia-2021", "ironmag-ramy"]
   },
   {
     "id": "eduardo-correa",
@@ -856,10 +928,7 @@
     "categoria": "212",
     "poses": [],
     "dica": null,
-    "fontes": ["fv-ficha-eduardo-correa"],
-    "a_confirmar": [
-      "País: Brasil veio da lista enviada; a ficha lida indica Estados Unidos.",
-      "Nenhuma pose marcante com fonte ainda."
-    ]
+    "fontes": ["fv-ficha-eduardo-correa", "wiki-correa"],
+    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
   }
 ]
