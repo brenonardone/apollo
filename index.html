@@ -5,16 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apollo</title>
 <style>
-:root { color-scheme: light dark; --fundo: light-dark(#f6f4ef, #171614); --cartao: light-dark(#fff, #22201d); --texto: light-dark(#23201b, #eeeae2); --suave: light-dark(#625c51, #b0a898); --borda: light-dark(#d9d3c6, #3a362f); --destaque: light-dark(#8a4b08, #e8a657); }
+:root {
+  color-scheme: light dark;
+  --dourado-brilhante: #ffc61a;
+  --laranja-flor: #ff7a1f;
+  --vermelho-frio: #b3123f;
+  --branco-egipcio: #f8f1de;
+  --tinta: #2a1216;
+  --fundo: light-dark(var(--branco-egipcio), #1c0f12);
+  --cartao: light-dark(#fffbf0, #2a181c);
+  --texto: light-dark(var(--tinta), var(--branco-egipcio));
+  --suave: light-dark(#6b4a45, #cdb9a6);
+  --borda: light-dark(#e3d3ae, #523038);
+  --destaque: light-dark(var(--vermelho-frio), var(--dourado-brilhante));
+}
 * { box-sizing: border-box; }
 body { margin: 0 auto; max-width: 960px; padding: 16px; background: var(--fundo); color: var(--texto); font: 16px/1.5 system-ui, sans-serif; }
-header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin: -16px -16px 16px; padding: 12px 16px; background: var(--vermelho-frio); color: var(--branco-egipcio); box-shadow: 0 0 0 100vmax var(--vermelho-frio); clip-path: inset(0 -100vmax); }
 h1 { margin: 0; font-size: 1.5rem; }
 h2 { margin: 0; font-size: 1.1rem; }
 h3 { margin: 16px 0 4px; font-size: 1rem; }
 a { color: var(--destaque); }
-nav a { display: inline-block; padding: 10px 12px; }
-nav a[aria-current] { font-weight: 700; text-decoration: none; border-bottom: 2px solid; }
+nav a { display: inline-block; padding: 10px 12px; color: inherit; }
+nav a[aria-current] { font-weight: 700; text-decoration: none; border-bottom: 3px solid var(--dourado-brilhante); }
 .filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
 label { font-size: .875rem; color: var(--suave); }
 select { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 0 8px; font: inherit; color: var(--texto); background: var(--cartao); border: 1px solid var(--borda); border-radius: 6px; }
@@ -22,6 +35,11 @@ select { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding
 .lista a { display: block; height: 100%; padding: 14px; color: inherit; text-decoration: none; background: var(--cartao); border: 1px solid var(--borda); border-radius: 8px; }
 .lista a:hover { border-color: var(--destaque); }
 .lista p { margin: 4px 0 0; }
+.nivel { display: inline-block; padding: 1px 8px; border-radius: 4px; font-size: .875rem; font-weight: 600; color: var(--tinta); }
+.iniciante { background: var(--dourado-brilhante); }
+.medio { background: var(--laranja-flor); }
+.avancado { background: var(--vermelho-frio); color: var(--branco-egipcio); }
+:focus-visible { outline: 3px solid var(--laranja-flor); outline-offset: 2px; }
 .suave { color: var(--suave); font-size: .875rem; }
 article { max-width: 68ch; }
 article h2 { font-size: 1.5rem; }
@@ -46,6 +64,7 @@ const NIVEIS = ['iniciante', 'medio', 'avancado'];
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const data = (d) => (d ? d.split('-').reverse().join('/') : 'sem data');
 const opcoes = (ids, nome = (id) => NOMES[id]) => ids.map((id) => [id, nome(id)]);
+const nivelHtml = (p) => `<span class="nivel ${p.nivel}">${NOMES[p.nivel]}</span>`;
 const itens = (lista) => lista.map((x) => `<li>${esc(x)}</li>`).join('');
 const bloco = (titulo, corpo) => (corpo ? `<h3>${titulo}</h3>${corpo}` : '');
 
@@ -83,7 +102,7 @@ function telaPoses(params) {
     { id: 'epoca', nome: 'Época', opcoes: opcoes(EPOCAS), passa: (p, v) => temAtleta(p, (a) => a.epoca === v) },
     { id: 'atleta', nome: 'Atleta', opcoes: comPose.map((a) => [a.id, a.nome]), passa: (p, v) => temAtleta(p, (a) => a.id === v) },
     { id: 'nivel', nome: 'Nível', opcoes: opcoes(NIVEIS), passa: (p, v) => p.nivel === v },
-  ], poses, (p) => `<li><a href="#/pose/${p.id}"><h2>${esc(p.nome)}</h2><p class="suave">${NOMES[p.nivel]}${p.status ? ' · a confirmar' : ''}</p><p>${esc(p.resumo)}</p></a></li>`);
+  ], poses, (p) => `<li><a href="#/pose/${p.id}"><h2>${esc(p.nome)}</h2><p class="suave">${nivelHtml(p)}${p.status ? ' · a confirmar' : ''}</p><p>${esc(p.resumo)}</p></a></li>`);
 }
 
 function telaAtletas(params) {
@@ -99,7 +118,7 @@ function telaPose(p) {
   const bem = quem('fazia_bem');
   const ensina = quem('ensina');
   tela.innerHTML = `<article><p><a href="#/poses">Todas as poses</a></p><h2>${esc(p.nome)}</h2>
-    <p class="suave">${esc(p.nome_en)} · ${NOMES[p.nivel]} · ${p.categorias.map((c) => NOMES[c]).join(', ')}${p.outros_nomes ? `<br>Também chamada de: ${esc(p.outros_nomes.join(', '))}` : ''}</p>
+    <p class="suave">${nivelHtml(p)} ${esc(p.nome_en)} · ${p.categorias.map((c) => NOMES[c]).join(', ')}${p.outros_nomes ? `<br>Também chamada de: ${esc(p.outros_nomes.join(', '))}` : ''}</p>
     <p>${esc(p.resumo)}</p>
     ${bloco('Como fazer', p.passos.length && `<ol>${itens(p.passos)}</ol>`)}
     ${bloco('Erros comuns', p.erros.length && `<ul>${itens(p.erros)}</ul>`)}
