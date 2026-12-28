@@ -478,5 +478,81 @@
       "Nenhuma fonte trata a torção como pose separada: aqui ela é um exercício de preparo para o três quartos de costas."
     ],
     "fontes": ["sau-arnold-poses"]
+  },
+  {
+    "id": "mp-frente",
+    "nome": "Men's Physique de frente",
+    "nome_en": "Men's Physique front pose",
+    "grupos": ["mens-physique"],
+    "nivel": "iniciante",
+    "categorias": ["mens-physique"],
+    "resumo": "Mostra a largura dos ombros e o afunilamento do tronco.",
+    "passos": [
+      "Apoie uma mão na cintura e deixe o outro braço estendido ao lado.",
+      "Gire o corpo levemente.",
+      "Passe a maior parte do peso para a perna da frente."
+    ],
+    "erros": [],
+    "regra": "A categoria é julgada em voltas de frente e de costas, na IFBB Pro League e na NPC.",
+    "a_confirmar": ["Mão no bolso: as regras lidas não tratam disso."],
+    "fontes": ["barbend-terry", "ifbbpro-regras", "npc-mens-physique"]
+  },
+  {
+    "id": "mp-costas",
+    "nome": "Men's Physique de costas",
+    "nome_en": "Men's Physique back pose",
+    "grupos": ["mens-physique"],
+    "nivel": "medio",
+    "categorias": ["mens-physique"],
+    "resumo": "Mostra a largura e o detalhe das costas para quem olha de baixo.",
+    "passos": [
+      "Vire de costas para os jurados.",
+      "Arqueie levemente as costas.",
+      "Incline o tronco um pouco para trás: os jurados olham de baixo para cima."
+    ],
+    "erros": [],
+    "regra": "A categoria é julgada em voltas de frente e de costas, na IFBB Pro League e na NPC.",
+    "a_confirmar": ["Posição das mãos de costas: as fontes não detalham."],
+    "fontes": ["barbend-terry", "ifbbpro-regras", "npc-mens-physique"]
+  },
+  {
+    "id": "mp-transicoes",
+    "nome": "Transições do Men's Physique",
+    "nome_en": "Men's Physique transitions",
+    "grupos": ["mens-physique"],
+    "nivel": "medio",
+    "categorias": ["mens-physique"],
+    "resumo": "A passagem da pose de frente para a de costas e a volta.",
+    "passos": [
+      "Termine a pose de frente por completo antes de girar.",
+      "Gire até ficar de costas e monte a pose a partir dos pés.",
+      "Volte à frente do mesmo jeito.",
+      "Treine tudo dentro de 30 segundos."
+    ],
+    "erros": [],
+    "regra": "Na NPC, o atleta tem até 30 segundos para as voltas de frente e de costas.",
+    "a_confirmar": [
+      "Sentido do giro e movimento das mãos: as regras não especificam. Os passos são sugestão nossa, dentro do que a regra permite."
+    ],
+    "fontes": ["npc-mens-physique", "ifbbpro-regras"]
+  },
+  {
+    "id": "mp-caminhada",
+    "nome": "Caminhada de palco",
+    "nome_en": "Stage walk",
+    "grupos": ["mens-physique"],
+    "nivel": "iniciante",
+    "categorias": ["mens-physique"],
+    "resumo": "A entrada até o centro do palco, antes das voltas.",
+    "passos": [
+      "Entre quando for chamado, na ordem numérica.",
+      "Ande até o centro do palco.",
+      "Faça as voltas de frente e de costas.",
+      "Siga para a linha diagonal ou saia, como a organização mandar."
+    ],
+    "erros": [],
+    "regra": "A regra pede que cada atleta ande até o centro do palco e faça as voltas.",
+    "a_confirmar": ["Ritmo, braços e expressão na caminhada: sem fonte."],
+    "fontes": ["ifbbpro-regras", "npc-mens-physique"]
   }
 ]

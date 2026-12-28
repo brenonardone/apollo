@@ -352,5 +352,64 @@
     ],
     "dica": "Descubra sua pose mais forte: a dele, segundo ele mesmo, é a expansão de dorsais de frente.",
     "fontes": ["fv-ficha-urs-kalecinski", "fv-kalecinski-2023"]
+  },
+  {
+    "id": "ryan-terry",
+    "nome": "Ryan Terry",
+    "pais": "Reino Unido",
+    "epoca": "atuais",
+    "categoria": "mens-physique",
+    "poses": [
+      {
+        "pose": "mp-frente",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-mp-2024",
+        "obs": "Destaque para a versão com a mão na cintura, no Olympia 2024."
+      },
+      {"pose": "mp-costas", "tipo": "ensina", "status": "confirmado", "fonte": "barbend-terry"}
+    ],
+    "dica": "Mão na cintura, leve giro do tronco e peso na perna da frente.",
+    "fontes": ["fv-ficha-ryan-terry", "barbend-terry", "fv-mp-2024", "fv-mp-2026"]
+  },
+  {
+    "id": "erin-banks",
+    "nome": "Erin Banks",
+    "pais": "Estados Unidos",
+    "epoca": "atuais",
+    "categoria": "mens-physique",
+    "poses": [
+      {
+        "pose": "mp-costas",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-mp-2025",
+        "obs": "No prejudging do Olympia 2025."
+      }
+    ],
+    "dica": "Dê atenção à pose de costas: foi onde Banks se destacou no Olympia 2025.",
+    "fontes": ["fv-ficha-erin-banks", "fv-mp-2025"]
+  },
+  {
+    "id": "brandon-hendrickson",
+    "nome": "Brandon Hendrickson",
+    "pais": "Estados Unidos",
+    "epoca": "atuais",
+    "categoria": "mens-physique",
+    "poses": [],
+    "dica": null,
+    "fontes": ["fv-ficha-brandon-hendrickson"],
+    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+  },
+  {
+    "id": "jeremy-buendia",
+    "nome": "Jeremy Buendia",
+    "pais": "a confirmar",
+    "epoca": "anos-2000-2010",
+    "categoria": "mens-physique",
+    "poses": [],
+    "dica": null,
+    "fontes": ["fv-ficha-jeremy-buendia"],
+    "a_confirmar": ["País: a ficha lida não informa.", "Nenhuma pose marcante com fonte ainda."]
   }
 ]
