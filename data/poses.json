@@ -554,5 +554,116 @@
     "regra": "A regra pede que cada atleta ande até o centro do palco e faça as voltas.",
     "a_confirmar": ["Ritmo, braços e expressão na caminhada: sem fonte."],
     "fontes": ["ifbbpro-regras", "npc-mens-physique"]
+  },
+  {
+    "id": "victory",
+    "nome": "Victory",
+    "nome_en": "Victory pose",
+    "grupos": ["apresentacao"],
+    "nivel": "medio",
+    "categorias": ["classic-physique"],
+    "resumo": "Os dois braços erguidos, mostrando o corpo inteiro de uma vez.",
+    "passos": [
+      "Firme as pernas e contraia as coxas.",
+      "Erga os dois braços.",
+      "Contraia os braços e o abdômen e abra as dorsais."
+    ],
+    "erros": [],
+    "regra": "Não é obrigatória. Pode entrar como pose clássica favorita ou na rotina livre.",
+    "a_confirmar": ["Posição dos punhos e dos cotovelos: as fontes não detalham."],
+    "fontes": ["gi-iconicas", "barbend-historia", "gts-19-poses"]
+  },
+  {
+    "id": "abdominal-zane",
+    "nome": "Abdominal Zane",
+    "nome_en": "Overhead vacuum",
+    "grupos": ["apresentacao"],
+    "nivel": "avancado",
+    "categorias": ["classic-physique"],
+    "resumo": "O vacuum em pé, com as mãos atrás da cabeça.",
+    "passos": [
+      "Domine antes o vacuum inclinado, com as mãos nas coxas.",
+      "Fique em pé e leve as mãos atrás da cabeça.",
+      "Solte o ar e puxe bem a barriga para dentro, deixando o resto do tronco abrir."
+    ],
+    "erros": ["Tentar em pé antes de dominar a versão inclinada."],
+    "regra": "Não é obrigatória. Pode entrar como pose clássica favorita ou na rotina livre.",
+    "a_confirmar": [],
+    "fontes": ["fv-zane-segredos", "barbend-vacuum"]
+  },
+  {
+    "id": "biceps-um-braco",
+    "nome": "Bíceps com um braço",
+    "nome_en": "One-arm biceps",
+    "grupos": ["apresentacao"],
+    "nivel": "iniciante",
+    "categorias": ["classic-physique"],
+    "resumo": "Um só braço contraído, com o corpo de lado ou em ângulo.",
+    "passos": [
+      "Fique de lado, com as pernas firmes.",
+      "Contraia o bíceps de um braço.",
+      "Use o outro braço para equilibrar o desenho da pose."
+    ],
+    "erros": [],
+    "regra": "Não é obrigatória. Pode entrar como pose clássica favorita ou na rotina livre.",
+    "a_confirmar": [
+      "Passo a passo: a fonte cita a versão de lado (\"Arnold shot\"), mas não a detalha. Os passos são uma base nossa.",
+      "Atleta de referência."
+    ],
+    "fontes": ["barbend-ruffin-transicoes"]
+  },
+  {
+    "id": "arqueiro",
+    "nome": "Arqueiro",
+    "nome_en": "Archer pose",
+    "grupos": ["apresentacao"],
+    "nivel": "medio",
+    "categorias": ["classic-physique"],
+    "resumo": "Um braço contraído e o outro estendido para o lado, como quem puxa um arco.",
+    "passos": [
+      "Pés na largura do quadril: calcanhar direito erguido e pé esquerdo firme.",
+      "Contraia o bíceps de um braço.",
+      "Estenda o outro braço para o lado."
+    ],
+    "erros": [],
+    "regra": "Não é obrigatória. Pode entrar como pose clássica favorita ou na rotina livre.",
+    "a_confirmar": [],
+    "fontes": ["gts-19-poses", "barbend-ruffin-transicoes"]
+  },
+  {
+    "id": "atlas",
+    "nome": "Pose de Atlas",
+    "nome_en": "Atlas pose",
+    "grupos": ["apresentacao"],
+    "nivel": "avancado",
+    "categorias": ["classic-physique"],
+    "resumo": "Avanço lateral com um braço estendido acima da cabeça.",
+    "passos": [
+      "Faça um avanço para o lado e firme as pernas.",
+      "Estenda um braço acima da cabeça.",
+      "Mantenha o tronco alto e contraído."
+    ],
+    "erros": [],
+    "regra": "Não é obrigatória. Pode entrar como pose clássica favorita ou na rotina livre.",
+    "a_confirmar": [
+      "Posição do outro braço: a fonte não detalha.",
+      "Existe também uma versão ajoelhada de costas, com os braços acima da cabeça."
+    ],
+    "fontes": ["gts-19-poses"]
+  },
+  {
+    "id": "pensador",
+    "nome": "O pensador",
+    "nome_en": "The Thinker",
+    "grupos": ["apresentacao"],
+    "nivel": "iniciante",
+    "categorias": ["classic-physique"],
+    "resumo": "Pose pedida para o app, ainda sem fonte.",
+    "passos": [],
+    "erros": [],
+    "regra": "Não é obrigatória. Pode entrar como pose clássica favorita ou na rotina livre.",
+    "a_confirmar": ["Tudo: não achei fonte que descreva esta pose no fisiculturismo."],
+    "fontes": [],
+    "status": "a confirmar"
   }
 ]

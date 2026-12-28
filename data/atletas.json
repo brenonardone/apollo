@@ -5,9 +5,19 @@
     "pais": "Estados Unidos",
     "epoca": "era-de-ouro",
     "categoria": "bodybuilding",
-    "poses": [{"pose": "vacuum", "tipo": "fazia_bem", "status": "confirmado", "fonte": "barbend-vacuum"}],
+    "poses": [
+      {"pose": "vacuum", "tipo": "fazia_bem", "status": "confirmado", "fonte": "barbend-vacuum"},
+      {"pose": "abdominal-zane", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-zane-segredos"},
+      {
+        "pose": "atlas",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gts-19-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
+      }
+    ],
     "dica": "Aprenda o vacuum inclinado, com as mãos nas coxas. Depois faça em pé, com as mãos atrás da cabeça.",
-    "fontes": ["wiki-zane", "barbend-vacuum"]
+    "fontes": ["wiki-zane", "barbend-vacuum", "fv-zane-segredos", "gts-19-poses"]
   },
   {
     "id": "lee-labrada",
@@ -33,10 +43,17 @@
     "categoria": "bodybuilding",
     "poses": [
       {"pose": "relaxada-frente", "tipo": "ensina", "status": "confirmado", "fonte": "fv-wheeler"},
-      {"pose": "sorriso", "tipo": "ensina", "status": "confirmado", "fonte": "fv-wheeler"}
+      {"pose": "sorriso", "tipo": "ensina", "status": "confirmado", "fonte": "fv-wheeler"},
+      {
+        "pose": "arqueiro",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gts-19-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
+      }
     ],
     "dica": "Não exagere na abertura das dorsais: contraia o peito e os glúteos, fique altivo e sorria.",
-    "fontes": ["wiki-wheeler", "fv-wheeler"]
+    "fontes": ["wiki-wheeler", "fv-wheeler", "gts-19-poses"]
   },
   {
     "id": "phil-heath",
@@ -177,6 +194,13 @@
       {"pose": "tres-quartos-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-iconicas"},
       {
         "pose": "tres-quartos-frente",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gts-19-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
+      },
+      {
+        "pose": "arqueiro",
         "tipo": "fazia_bem",
         "status": "confirmado",
         "fonte": "gts-19-poses",
@@ -411,5 +435,144 @@
     "dica": null,
     "fontes": ["fv-ficha-jeremy-buendia"],
     "a_confirmar": ["País: a ficha lida não informa.", "Nenhuma pose marcante com fonte ainda."]
+  },
+  {
+    "id": "sergio-oliva",
+    "nome": "Sergio Oliva",
+    "pais": "Cuba",
+    "epoca": "era-de-ouro",
+    "categoria": "bodybuilding",
+    "poses": [{"pose": "victory", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-iconicas"}],
+    "dica": "Na victory, contraia tudo: ela mostra dorsais, braços, abdômen e pernas ao mesmo tempo.",
+    "fontes": ["wiki-oliva", "gi-iconicas"]
+  },
+  {
+    "id": "reg-park",
+    "nome": "Reg Park",
+    "pais": "Reino Unido",
+    "epoca": "pioneiros",
+    "categoria": "bodybuilding",
+    "poses": [{"pose": "peitoral-lado", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-arnold-peito"}],
+    "dica": "Capriche no peitoral de lado: o dele inspirou Arnold.",
+    "fontes": ["wiki-park", "fv-arnold-peito"]
+  },
+  {
+    "id": "shawn-ray",
+    "nome": "Shawn Ray",
+    "pais": "Estados Unidos",
+    "epoca": "anos-80-90",
+    "categoria": "bodybuilding",
+    "poses": [
+      {
+        "pose": "ajoelhada",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gts-19-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
+      }
+    ],
+    "dica": "Pose com calma, sem tremer nem fazer careta.",
+    "fontes": ["wiki-ray", "gts-19-poses"]
+  },
+  {
+    "id": "tom-platz",
+    "nome": "Tom Platz",
+    "pais": "Estados Unidos",
+    "epoca": "era-de-ouro",
+    "categoria": "bodybuilding",
+    "poses": [],
+    "dica": null,
+    "fontes": ["wiki-platz", "barbend-moon"],
+    "a_confirmar": [
+      "A pose ligada a ele nas fontes é a \"moon pose\", proibida na NPC e na IFBB Pro League. Por isso não entrou."
+    ]
+  },
+  {
+    "id": "mike-mentzer",
+    "nome": "Mike Mentzer",
+    "pais": "Estados Unidos",
+    "epoca": "era-de-ouro",
+    "categoria": "bodybuilding",
+    "poses": [],
+    "dica": null,
+    "fontes": ["wiki-mentzer", "gts-19-poses"],
+    "a_confirmar": ["A fonte o cita no crucifixo e no abdômen com bíceps, poses fora da lista."]
+  },
+  {
+    "id": "samir-bannout",
+    "nome": "Samir Bannout",
+    "pais": "Líbano",
+    "epoca": "anos-80-90",
+    "categoria": "bodybuilding",
+    "poses": [],
+    "dica": null,
+    "fontes": ["wiki-bannout", "gts-19-poses"],
+    "a_confirmar": ["A fonte o cita em avanços laterais (crucifixo e duplo bíceps), poses fora da lista."]
+  },
+  {
+    "id": "george-hackenschmidt",
+    "nome": "George Hackenschmidt",
+    "pais": "Estônia",
+    "epoca": "pioneiros",
+    "categoria": "bodybuilding",
+    "poses": [],
+    "dica": null,
+    "fontes": ["wiki-hackenschmidt"],
+    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+  },
+  {
+    "id": "clancy-ross",
+    "nome": "Clancy Ross",
+    "pais": "Estados Unidos",
+    "epoca": "pioneiros",
+    "categoria": "bodybuilding",
+    "poses": [],
+    "dica": null,
+    "fontes": ["wiki-ross"],
+    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+  },
+  {
+    "id": "serge-nubret",
+    "nome": "Serge Nubret",
+    "pais": "Guadalupe (França)",
+    "epoca": "era-de-ouro",
+    "categoria": "bodybuilding",
+    "poses": [],
+    "dica": null,
+    "fontes": ["wiki-nubret"],
+    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+  },
+  {
+    "id": "dave-draper",
+    "nome": "Dave Draper",
+    "pais": "Estados Unidos",
+    "epoca": "era-de-ouro",
+    "categoria": "bodybuilding",
+    "poses": [],
+    "dica": null,
+    "fontes": ["wiki-draper"],
+    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+  },
+  {
+    "id": "larry-scott",
+    "nome": "Larry Scott",
+    "pais": "Estados Unidos",
+    "epoca": "era-de-ouro",
+    "categoria": "bodybuilding",
+    "poses": [],
+    "dica": null,
+    "fontes": ["wiki-scott"],
+    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
+  },
+  {
+    "id": "robby-robinson",
+    "nome": "Robby Robinson",
+    "pais": "Estados Unidos",
+    "epoca": "era-de-ouro",
+    "categoria": "bodybuilding",
+    "poses": [],
+    "dica": null,
+    "fontes": ["fv-ficha-robby-robinson"],
+    "a_confirmar": ["Nenhuma pose marcante com fonte ainda."]
   }
 ]
