@@ -102,7 +102,7 @@ select:focus { outline: 0; border-color: var(--accent); border-radius: var(--r);
 .acoes { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; }
 .acoes button { min-height: var(--h-ctl); padding: 0 12px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r); }
 .acoes button[aria-pressed="true"] { border-color: var(--accent); font-weight: 600; }
-.acoes .contrair, .acoes .contrair:hover { background: var(--vermelho-frio); border-color: var(--vermelho-frio); color: var(--branco-egipcio); }
+.acoes .comecar, .acoes .comecar:hover, .acoes .contrair, .acoes .contrair:hover { background: var(--vermelho-frio); border-color: var(--vermelho-frio); color: var(--branco-egipcio); }
 .acoes .contrair[aria-pressed="true"] { background: var(--surface); border-color: var(--accent); color: var(--ink); }
 .zoom { display: flex; gap: 8px; margin-left: auto; }
 .zoom button { width: var(--h-ctl); padding: 0; }
@@ -111,6 +111,27 @@ select:focus { outline: 0; border-color: var(--accent); border-radius: var(--r);
 .legenda li { margin: 0; }
 .legenda li::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; background: var(--laranja-flor); }
 .legenda .no-conjunto::before { background: var(--dourado-brilhante); }
+.cena .agora { inset: 0 0 auto; display: flex; justify-content: space-between; gap: 12px; padding: 12px; text-align: left; font-size: var(--t-lg); font-weight: 600; pointer-events: none; }
+.cena .agora span { flex: none; font-variant-numeric: tabular-nums; }
+.barra { height: 8px; background: var(--surface2); }
+.barra div { width: 0; height: 100%; background: var(--accent); }
+.sequencia { max-width: 520px; margin: 8px 0 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+.sequencia:empty { display: none; }
+.sequencia li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; margin: 0; padding: 8px 12px; border-left: 2px solid transparent; }
+.sequencia li + li { border-top: 1px solid var(--line); }
+.sequencia li[aria-current] { background: var(--surface2); border-left-color: var(--accent); }
+.sequencia strong { font-weight: 600; }
+.sequencia select { width: 88px; }
+[name="estatua"] { max-width: 240px; }
+.ordem { display: flex; gap: 4px; }
+.ordem button { width: var(--h-ctl); height: var(--h-ctl); padding: 0; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r); font: 500 var(--t-lg) var(--f-ui); cursor: pointer; }
+.ordem button:hover, .escolha button:hover { background: var(--surface2); }
+.ordem button:disabled { opacity: .45; cursor: not-allowed; }
+.botao.modelo { margin: 12px 0; color: var(--ink); background: var(--surface); border-color: var(--line-strong); font: 500 var(--t-md) var(--f-ui); cursor: pointer; }
+.escolha { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; padding: 0; list-style: none; max-width: none; }
+.escolha li { margin: 0; }
+.escolha button { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0 0 8px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; font: 500 var(--t-sm)/1.35 var(--f-ui); cursor: pointer; }
+.escolha span { width: 100%; padding: 8px 8px 0; text-align: center; }
 .etapas { max-width: 520px; padding: 0; list-style: none; counter-reset: etapa; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
 .etapas li { margin: 0; counter-increment: etapa; }
 .etapas li + li { border-top: 1px solid var(--line); }
@@ -155,10 +176,10 @@ li { margin: 4px 0; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
-<header><h1>Apollo</h1><nav><a href="#/poses">Poses</a><a href="#/atletas">Atletas</a></nav></header>
+<header><h1>Apollo</h1><nav><a href="#/poses">Poses</a><a href="#/atletas">Atletas</a><a href="#/coreografia">Coreografia</a></nav></header>
 <main id="tela"><p>Carregando…</p></main>
 <script type="module">
-import { ETAPAS, etapasDe, figura, musculosDe } from './boneco/figuras.js';
+import { ETAPAS, etapasDe, figura, musculosDe, noCorpoFeminino, passagem } from './boneco/figuras.js';
 
 const tela = document.getElementById('tela');
 const NOMES = {
@@ -256,11 +277,17 @@ function telaPose(p) {
 
 // Estátua 3D com etapas, descrita em data/poses3d.json.
 const emLinha = (l) => l.join(', ').replace(/, ([^,]*)$/, ' e $1');
+const VISTAS_HTML = `<div class="vistas">${[['frente', 'Frente'], ['lado', 'Lado'], ['costas', 'Costas']].map(([v, n]) => `<button type="button" data-vista="${v}" aria-pressed="${v === 'frente'}" disabled>${n}</button>`).join('')}</div>`;
+const ZOOM_HTML = '<span class="zoom"><button type="button" data-zoom="0.8" aria-label="Afastar" disabled>−</button><button type="button" data-zoom="1.25" aria-label="Aproximar" disabled>+</button></span>';
+const ligarCamera = (palco, boneco) => {
+  for (const b of palco.querySelectorAll('[data-vista]')) b.addEventListener('click', () => boneco.vista(b.dataset.vista));
+  for (const b of palco.querySelectorAll('[data-zoom]')) b.addEventListener('click', () => boneco.zoom(+b.dataset.zoom));
+};
 const palcoHtml = (p, d) => `<section class="palco" aria-label="Estátua 3D">
     <div class="cena">${quadroHtml(p, 0, `Estátua de bronze na pose ${p.nome}`)}<canvas data-carregando tabindex="0" role="img" aria-label="Estátua 3D na pose ${esc(p.nome)}. Arraste ou use as setas para girar."></canvas><p role="status">Carregando o 3D…</p></div>
-    <div class="vistas">${[['frente', 'Frente'], ['lado', 'Lado'], ['costas', 'Costas']].map(([v, n]) => `<button type="button" data-vista="${v}" aria-pressed="${v === 'frente'}" disabled>${n}</button>`).join('')}</div>
+    ${VISTAS_HTML}
     <div class="acoes"><button type="button" class="contrair" aria-pressed="false" disabled>Contrair</button><button type="button" class="avaliados" aria-pressed="false" disabled>Músculos avaliados</button>
-      <span class="zoom"><button type="button" data-zoom="0.8" aria-label="Afastar" disabled>−</button><button type="button" data-zoom="1.25" aria-label="Aproximar" disabled>+</button></span></div>
+      ${ZOOM_HTML}</div>
     <ul class="legenda" hidden><li class="no-principal">Principal: ${emLinha(d.principais)}</li><li class="no-conjunto">Conjunto: ${emLinha(d.conjunto)}</li></ul></section>`;
 const etapasHtml = (p) => `<p class="suave">Toque em uma etapa para montar a pose na estátua. Em laranja, os músculos daquela etapa.</p><ol class="etapas">${etapasDe(poses3d, p.id, p.passos).map((e, i) =>
   `<li><button type="button" data-etapa="${i}">${quadroHtml(p, i + 1, '')}<span${e.nome ? '' : ' class="seguido"'}>${e.nome ? `<strong>${esc(e.nome)}</strong>` : ''}${esc(e.texto)}</span></button></li>`).join('')}</ol>`;
@@ -313,8 +340,7 @@ async function abrirPalco(p, d) {
   pintar();
   $('.contrair').addEventListener('click', () => { estado.contrair = !estado.contrair; irPara(null); });
   $('.avaliados').addEventListener('click', () => { estado.avaliados = estado.etapa !== null || !estado.avaliados; irPara(null); });
-  for (const b of palco.querySelectorAll('[data-vista]')) b.addEventListener('click', () => boneco.vista(b.dataset.vista));
-  for (const b of palco.querySelectorAll('[data-zoom]')) b.addEventListener('click', () => boneco.zoom(+b.dataset.zoom));
+  ligarCamera(palco, boneco);
   etapas.forEach((b, i) => b.addEventListener('click', () => {
     irPara(estado.etapa === i ? null : i);
     palco.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -325,6 +351,208 @@ async function abrirPalco(p, d) {
     $('.cena img').remove();
     $('.cena p').remove();
   });
+}
+
+// Coreografia: a sequência fica no endereço (dá para mandar o link) e uma cópia no aparelho.
+const ESTATUAS = {
+  sunga: { nome: 'Masculina, de sunga' },
+  bermuda: { nome: 'Masculina, de bermuda', roupa: 'bermuda' },
+  mulher: { nome: 'Feminina', corpo: 'mulher' },
+};
+// Fichas de técnica ou de sequência, que não são uma pose para segurar.
+const SO_TREINO = ['quartos-de-volta', 'sorriso', 'respiracao', 'mp-transicoes', 'mp-caminhada', 'figure-quartos', 'model-walk', 'transicoes', 'rotina-60s'];
+const ROTINA_60 = 'relaxada-frente:5,duplo-biceps-frente:8,arqueiro:7,peitoral-lado:8,tres-quartos-costas:10,duplo-biceps-costas:8,abdomen-coxas:7,most-muscular-caranguejo:7';
+const TEMPO = { min: 3, max: 20, padrao: 5, preparo: 3 };
+const GUARDADA = 'apollo-coreografia';
+const cabe = (p, estatua) => poses3d.poses[p.id] && !SO_TREINO.includes(p.id) && (estatua === 'mulher' || poses3d.poses[p.id].corpo !== 'mulher');
+const lerSequencia = (texto, estatua) => (texto ?? '').split(',').flatMap((t) => {
+  const [id, s] = t.split(':');
+  const p = poses.find((x) => x.id === id);
+  return p && cabe(p, estatua) ? [{ p, s: Math.min(TEMPO.max, Math.max(TEMPO.min, Math.round(+s) || TEMPO.padrao)) }] : [];
+});
+const relogio = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+function telaCoreografia(params) {
+  let guardada = '';
+  try { guardada = localStorage.getItem(GUARDADA) ?? ''; } catch { /* sem armazenamento, vale só o endereço */ }
+  const origem = params.has('poses') || params.has('estatua') ? params : new URLSearchParams(guardada);
+  const estatua = Object.hasOwn(ESTATUAS, origem.get('estatua')) ? origem.get('estatua') : 'sunga';
+  const { corpo, roupa } = ESTATUAS[estatua];
+  let seq = lerSequencia(origem.get('poses'), estatua);
+  const relaxada = poses.find((p) => p.id === 'relaxada-frente');
+  const disponiveis = poses.filter((p) => cabe(p, estatua));
+  tela.innerHTML = `<article><h2>Coreografia</h2><p>Escolha as poses, ajuste a ordem e o tempo de cada uma e toque em Começar.</p>
+    <section class="palco" aria-label="Palco da coreografia"><div class="cena">${quadroHtml(relaxada, 0, '')}<canvas data-carregando tabindex="0" role="img" aria-label="Estátua 3D da coreografia. Arraste ou use as setas para girar."></canvas>
+      <p class="agora"><b role="status"></b><span aria-hidden="true"></span></p><p class="aviso" role="status">Carregando o 3D…</p></div>
+    <div class="barra"><div></div></div>${VISTAS_HTML}
+    <div class="acoes"><button type="button" class="comecar" disabled>Começar</button><button type="button" class="parar" disabled>Parar</button>${ZOOM_HTML}</div></section>
+    <h3>Sua sequência</h3><p class="total" role="status"></p><ol class="sequencia"></ol>
+    <button type="button" class="botao modelo">Usar a rotina de 60 segundos</button>
+    <p class="suave">${esc(poses.find((p) => p.id === 'rotina-60s').regra)}</p>
+    <h3>Adicionar poses</h3><div><label>Estátua<select name="estatua">${Object.entries(ESTATUAS).map(([id, e]) => `<option value="${id}"${id === estatua ? ' selected' : ''}>${e.nome}</option>`).join('')}</select></label></div>
+    ${Object.entries(GRUPOS).map(([g, nome]) => {
+      const l = disponiveis.filter((p) => p.grupos[0] === g);
+      return l.length ? `<h4 class="grupo">${nome}</h4><ul class="escolha">${l.map((p) => `<li><button type="button" data-adicionar="${p.id}" aria-label="Adicionar ${esc(p.nome)}">${quadroHtml(p, 0, '')}<span>${esc(p.nome)}</span></button></li>`).join('')}</ul>` : '';
+    }).join('')}</article>`;
+  const $ = (s) => tela.querySelector(s);
+  const [canvas, comecar, parar, lista] = ['canvas', '.comecar', '.parar', '.sequencia'].map($);
+  let aberto = true;
+  let boneco;
+  let carregado = false;
+  let relogioId;
+  let trava;
+  let naTela = null;
+  // tempo < 0 é a contagem de preparo; feito é o que já foi disparado.
+  let tempo = -TEMPO.preparo;
+  let atual = -1;
+  let contraiu = false;
+
+  const figuraDe = (p) => {
+    const d = poses3d.poses[p.id];
+    const f = figura(poses3d, d.figura);
+    return corpo === 'mulher' && d.corpo !== 'mulher' ? noCorpoFeminino(f) : f;
+  };
+  const total = () => seq.reduce((t, x) => t + x.s, 0);
+  const tocando = () => relogioId !== undefined;
+  const reservaSrc = (p) => { const img = $('.cena img'); if (img) img.outerHTML = quadroHtml(p, 0, `Estátua de bronze na pose ${p.nome}`); };
+  function mostrar(p, { ms = 900, palco } = {}) {
+    const f = figuraDe(p);
+    if (boneco) {
+      boneco.contrair(0);
+      boneco.pose(f, { ms, palco, meio: naTela && naTela !== f ? passagem(naTela, f) : undefined });
+    } else reservaSrc(p);
+    naTela = f;
+  }
+  // Giros grandes levam mais tempo, sem passar da metade da pose.
+  const duracao = (p, s) => {
+    const g = Math.abs((((figuraDe(p).giro ?? 0) - (naTela?.giro ?? 0) + 540) % 360) - 180);
+    return Math.min(s * 500, 1100 + g * 5);
+  };
+  const guardar = () => {
+    const texto = new URLSearchParams({ estatua, poses: seq.map((x) => `${x.p.id}:${x.s}`).join() }).toString().replace(/%3A/g, ':').replace(/%2C/g, ',');
+    history.replaceState(null, '', `#/coreografia?${texto}`);
+    try { localStorage.setItem(GUARDADA, texto); } catch { /* idem */ }
+  };
+  const pintarPlacar = () => {
+    const nome = tempo >= 0 && atual >= 0 ? seq[atual]?.p.nome : tocando() ? 'Prepare-se' : '';
+    if ($('.agora b').textContent !== (nome ?? '')) $('.agora b').textContent = nome ?? '';
+    $('.agora span').textContent = !nome ? '' : tempo < 0 ? Math.ceil(-tempo) : `${relogio(tempo)} / ${relogio(total())}`;
+    $('.barra div').style.width = `${total() ? Math.max(0, Math.min(1, tempo / total())) * 100 : 0}%`;
+    [...lista.children].forEach((li, i) => (i === atual && tempo >= 0 ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current')));
+  };
+  const pintarBotoes = () => {
+    const noMeio = tempo > -TEMPO.preparo;
+    comecar.textContent = tocando() ? 'Pausar' : noMeio ? 'Continuar' : 'Começar';
+    comecar.disabled = !carregado || !seq.length;
+    parar.disabled = !tocando() && !noMeio;
+  };
+  const pausar = () => { clearInterval(relogioId); relogioId = undefined; trava?.release().catch(() => {}); trava = undefined; pintarBotoes(); };
+  const zerar = () => { pausar(); tempo = -TEMPO.preparo; atual = -1; pintarBotoes(); pintarPlacar(); };
+  let duracaoAtual = 0;
+  function andar(dt) {
+    tempo += dt;
+    if (tempo >= total()) {
+      zerar();
+      mostrar(relaxada);
+      $('.agora b').textContent = `Fim: ${total()} segundos`;
+      return;
+    }
+    let inicio = 0;
+    let i = 0;
+    while (tempo >= inicio + seq[i].s) inicio += seq[i++].s;
+    if (tempo >= 0 && i !== atual) {
+      const { p, s } = seq[atual = i];
+      duracaoAtual = duracao(p, s) / 1000;
+      contraiu = false;
+      mostrar(p, { ms: duracaoAtual * 1000, palco: seq.map((x) => figuraDe(x.p)) });
+    }
+    // Já parada na pose, contrai os músculos dela.
+    if (tempo >= inicio + duracaoAtual && atual >= 0 && !contraiu) {
+      contraiu = true;
+      boneco?.musculos(musculosDe(poses3d, poses3d.poses[seq[atual].p.id].principais));
+      boneco?.contrair(1);
+    }
+    pintarPlacar();
+  }
+  function tocar() {
+    if (tempo <= -TEMPO.preparo) {
+      mostrar(relaxada, { palco: [relaxada, ...seq.map((x) => x.p)].map(figuraDe) });
+      boneco?.vista('frente');
+    }
+    let antes = performance.now();
+    // Com a página escondida o relógio espera, em vez de pular poses.
+    relogioId = setInterval(() => { const agora = performance.now(); const dt = Math.min(0.25, (agora - antes) / 1000); antes = agora; andar(dt); }, 50);
+    navigator.wakeLock?.request('screen').then((t) => { if (tocando() && aberto) trava = t; else t.release(); }).catch(() => {});
+    pintarBotoes();
+    pintarPlacar();
+  }
+  const irAoPalco = () => $('.palco').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  function pintarLista() {
+    lista.innerHTML = seq.map(({ p, s }, i) => `<li>${quadroHtml(p, 0, '')}<div><strong>${esc(p.nome)}</strong>
+      <select data-tempo="${i}" aria-label="Tempo de ${esc(p.nome)}">${Array.from({ length: TEMPO.max - TEMPO.min + 1 }, (_, k) => k + TEMPO.min).map((k) => `<option value="${k}"${k === s ? ' selected' : ''}>${k} s</option>`).join('')}</select></div>
+      <div class="ordem"><button type="button" data-mover="${i},-1" aria-label="Subir ${esc(p.nome)}"${i ? '' : ' disabled'}>↑</button><button type="button" data-mover="${i},1" aria-label="Descer ${esc(p.nome)}"${i < seq.length - 1 ? '' : ' disabled'}>↓</button><button type="button" data-tirar="${i}" aria-label="Remover ${esc(p.nome)}">×</button></div></li>`).join('');
+    $('.total').textContent = seq.length ? `${seq.length} ${seq.length === 1 ? 'pose' : 'poses'}, ${total()} segundos no total.` : 'Nenhuma pose ainda. Toque nas poses abaixo para adicionar.';
+  }
+  const mudar = (nova) => { zerar(); seq = nova; guardar(); pintarLista(); pintarBotoes(); };
+
+  comecar.addEventListener('click', () => { if (tocando()) pausar(); else { tocar(); irAoPalco(); } });
+  parar.addEventListener('click', () => { zerar(); mostrar(relaxada); });
+  $('.modelo').addEventListener('click', () => { mudar(lerSequencia(ROTINA_60, estatua)); irAoPalco(); });
+  for (const b of tela.querySelectorAll('[data-adicionar]')) b.addEventListener('click', () => {
+    const p = poses.find((x) => x.id === b.dataset.adicionar);
+    mudar([...seq, { p, s: TEMPO.padrao }]);
+    mostrar(p);
+    b.querySelector('span').textContent = `${p.nome} · adicionada`;
+    setTimeout(() => { b.querySelector('span').textContent = p.nome; }, 1200);
+  });
+  lista.addEventListener('change', (e) => { const i = e.target.dataset.tempo; mudar(seq.map((x, k) => (k === +i ? { ...x, s: +e.target.value } : x))); lista.querySelector(`[data-tempo="${i}"]`).focus(); });
+  lista.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.tirar) { mudar(seq.filter((_, k) => k !== +b.dataset.tirar)); lista.querySelector(`[data-tirar="${Math.min(+b.dataset.tirar, seq.length - 1)}"]`)?.focus(); return; }
+    const [i, passo] = b.dataset.mover.split(',').map(Number);
+    const nova = [...seq];
+    [nova[i], nova[i + passo]] = [nova[i + passo], nova[i]];
+    mudar(nova);
+    const de = (d) => lista.querySelector(`[data-mover="${i + passo},${d}"]`);
+    (de(passo).disabled ? de(-passo) : de(passo)).focus();
+  });
+  $('[name=estatua]').addEventListener('change', (e) => {
+    const novo = e.target.value;
+    const fora = seq.filter((x) => !cabe(x.p, novo));
+    history.replaceState(null, '', `#/coreografia?estatua=${novo}&poses=${seq.map((x) => `${x.p.id}:${x.s}`).join()}`);
+    desenhar();
+    tela.querySelector('[name=estatua]').focus();
+    if (fora.length) tela.querySelector('.total').textContent += ` Saíram as que só existem na estátua feminina: ${emLinha(fora.map((x) => x.p.nome))}.`;
+  });
+  pintarLista();
+  if (origem.size) guardar();
+  fecharVisor = () => { aberto = false; pausar(); boneco?.fechar(); fecharVisor = () => {}; };
+
+  (async () => {
+    let novo;
+    try {
+      const { criarBoneco } = await import('./boneco/boneco.js');
+      if (!aberto) return;
+      novo = await criarBoneco(canvas, { corpo, roupa, aoMudarVista: (v) => { for (const b of tela.querySelectorAll('[data-vista]')) b.setAttribute('aria-pressed', b.dataset.vista === v); } });
+    } catch { /* segue com as imagens paradas */ }
+    if (!aberto) { novo?.fechar(); return; }
+    carregado = true;
+    if (!novo) $('.aviso').textContent = 'Não consegui abrir o 3D neste aparelho. A coreografia passa com imagens.';
+    else {
+      boneco = novo;
+      mostrar(seq[0]?.p ?? relaxada, { ms: 0 });
+      ligarCamera($('.palco'), boneco);
+      for (const b of tela.querySelectorAll('.vistas button, .zoom button')) b.disabled = false;
+      requestAnimationFrame(() => {
+        if (!aberto) return;
+        canvas.removeAttribute('data-carregando');
+        $('.cena img').remove();
+        $('.aviso').remove();
+      });
+    }
+    pintarBotoes();
+  })();
 }
 
 function telaAtleta(a) {
@@ -348,10 +576,11 @@ function desenhar() {
   }
   const pose = rota === 'pose' && poses.find((p) => p.id === id);
   const atleta = rota === 'atleta' && atletas.find((a) => a.id === id);
-  document.title = `${(pose || atleta)?.nome ?? (rota === 'atletas' ? 'Atletas' : 'Poses')} · Apollo`;
+  document.title = `${(pose || atleta)?.nome ?? ({ atletas: 'Atletas', coreografia: 'Coreografia' }[rota] ?? 'Poses')} · Apollo`;
   if (pose) telaPose(pose);
   else if (atleta) telaAtleta(atleta);
   else if (rota === 'atletas') telaAtletas(params);
+  else if (rota === 'coreografia') telaCoreografia(params);
   else telaPoses(params);
 }
 

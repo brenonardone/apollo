@@ -41,3 +41,40 @@ export function quadrosDe(dados, id, passos) {
   const fim = figura(dados, d.figura);
   return [{ pose: fim, musculos: [], palco: fim }, ...etapasDe(dados, id, passos).map((e) => ({ ...e, palco: d.quadros ? e.pose : fim }))];
 }
+
+const lados = (f) => [f.braco_e ?? f.bracos, f.braco_d ?? f.bracos];
+
+// Figura feita para o corpo masculino, ajustada ao feminino: cintura mais estreita e nuca mais baixa.
+export function noCorpoFeminino(f) {
+  const braco = (b) => {
+    if (!b?.m || b.em === 'mao') return b;
+    const [x, y, z] = b.m;
+    return { ...b, m: b.em === 'head' ? [x, y - 0.07, z] : x > 0.14 ? [x * 0.78, y, z] : b.m };
+  };
+  const novo = { ...f };
+  for (const k of ['bracos', 'braco_e', 'braco_d']) if (f[k]) novo[k] = braco(f[k]);
+  return novo;
+}
+
+// Pose de passagem entre duas figuras: gira com um pé no ar e afasta do tronco os braços que estavam apoiados.
+// Devolve undefined quando dá para ir direto.
+export function passagem(de, para) {
+  let giro = ((((para.giro ?? 0) - (de.giro ?? 0)) % 360) + 360) % 360;
+  if (giro > 180) giro -= 360;
+  const apoiado = [...lados(de), ...lados(para)].some((b) => b.m);
+  if (Math.abs(giro) < 40 && !apoiado) return undefined;
+  const { deitado, pes, pe_e, pe_d, bracos, braco_e, braco_d, ...tronco } = para;
+  const [chao, ar] = [{ x: 0.15, z: 0, ponta: 18 }, { x: 0.15, z: 0.1, ponta: 18, y: 0.1, calcanhar: 35 }];
+  const gira = Math.abs(giro) >= 40;
+  // Para ajoelhar ou levantar, passa por um avanço com os pés já no lugar.
+  const deJoelhos = [para, de].find((f) => f.pe_e?.joelho || f.pe_d?.joelho);
+  const avanco = (pe) => (pe.joelho ? { x: pe.x, z: pe.z * 0.8, ponta: 0, calcanhar: 50 } : pe);
+  return {
+    ...tronco,
+    giro: (de.giro ?? 0) + giro / 2,
+    ...(deJoelhos ? { pe_e: avanco(deJoelhos.pe_e), pe_d: avanco(deJoelhos.pe_d), altura: undefined, estica: 0.93 }
+      : { pe_e: gira && giro > 0 ? ar : chao, pe_d: gira && giro < 0 ? ar : chao }),
+    ...(apoiado ? { bracos: { braco: [0.95, -0.7, 0.25], antebraco: [0.25, -0.45, 1], escapula: [0, 0, 4], punho: [0, 5, 0], mao: 0.4 } }
+      : { braco_e: lados(para)[0], braco_d: lados(para)[1] }),
+  };
+}

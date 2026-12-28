@@ -29,6 +29,11 @@ O `sw.js` busca a versão da rede primeiro e usa a cópia guardada quando não h
 
 O visual fica no `<style>` do `index.html`: cores, tamanhos, raios e altura de controle saem das variáveis em `:root`.
 
+## Coreografia
+
+A tela `#/coreografia` monta uma sequência e a estátua a apresenta. A sequência fica no endereço (`poses=id:segundos,...&estatua=sunga|bermuda|mulher`) e no `localStorage`.
+As fichas de técnica ou de sequência ficam fora da escolha (`SO_TREINO`, em `index.html`). `passagem`, em `boneco/figuras.js`, cria a pose intermediária dos giros e das trocas de apoio.
+
 ## Imagens das poses
 
 - `boneco/boneco.js` desenha a estátua com Three.js. Há dois corpos (masculino e `mulher-*`), com sunga, bermuda ou biquíni. Licenças em `boneco/LICENCAS.txt`.

@@ -138,11 +138,12 @@ function resolver(pose, rep) {
     const polo = frente.clone().addScaledVector(reto, -frente.dot(reto)).normalize();
     const a = (dist * dist + l1 * l1 - l2 * l2) / (2 * dist);
     const joelho = quadril.clone().addScaledVector(reto, a).addScaledVector(polo, Math.sqrt(Math.max(0, l1 * l1 - a * a)));
+    // A frente da coxa e da canela segue o joelho; a do pé inverteria com a coxa na horizontal.
     const z = new Vector3(0, 0, 1);
     const coxa0 = P[n('calf')].clone().sub(P[n('thigh')]);
     const canela0 = P[n('foot')].clone().sub(P[n('calf')]);
-    seguir(n('thigh'), levar(coxa0, z, joelho.clone().sub(quadril), pe.joelho ? polo : frente));
-    seguir(n('calf'), levar(canela0, z, alvo.clone().sub(joelho), pe.joelho ? polo : frente));
+    seguir(n('thigh'), levar(coxa0, z, joelho.clone().sub(quadril), polo));
+    seguir(n('calf'), levar(canela0, z, alvo.clone().sub(joelho), polo));
     seguir(n('foot'), qPe);
     seguir(n('ball'), giroPe.clone().multiply(girar([(pe.calcanhar ?? 0) * 0.15, 0, 0])));
   }
@@ -419,23 +420,47 @@ export async function criarBoneco(canvas, { corpo: tipo = 'homem', roupa = 'sung
   let rodando;
   let mexendo;
   const pelve = corpo.skeleton.bones.find((o) => o.name === 'pelvis');
+  const apoios = corpo.skeleton.bones.filter((o) => /^(ball|foot|calf)_/.test(o.name));
+  const apoio = () => {
+    raiz.updateMatrixWorld(true);
+    return Math.min(...apoios.map((o) => o.matrixWorld.elements[13]));
+  };
   const api = {
     corpo,
-    // "palco" é a pose usada no enquadramento; sem ela, vale a própria pose.
-    pose(pose, { ms = 900, palco: base = pose } = {}) {
+    // "palco" é a pose usada no enquadramento, ou uma lista para caber todas; sem ela, vale a própria pose.
+    // "meio" é uma pose por perto da qual o movimento passa, sem parar nela.
+    pose(pose, { ms = 900, palco: base = pose, meio } = {}) {
       const { ossos, pelve: destino, flexao } = resolver(pose, rep);
-      const { topo, raio } = resolver(base, rep);
+      const via = meio && resolver(meio, rep);
+      const quadros = [base].flat().map((p) => resolver(p, rep));
+      const [topo, raio] = ['topo', 'raio'].map((k) => Math.max(...quadros.map((q) => q[k])));
       const inicio = corpo.skeleton.bones.map((o) => o.quaternion.clone());
       const de = pelve.position.clone();
+      const entre = new Quaternion();
+      const mover = (t) => {
+        corpo.skeleton.bones.forEach((o, i) => {
+          const fim = ossos[o.name];
+          if (!fim) return;
+          if (via) o.quaternion.slerpQuaternions(inicio[i], via.ossos[o.name], t).slerp(entre.slerpQuaternions(via.ossos[o.name], fim, t), t);
+          else o.quaternion.slerpQuaternions(inicio[i], fim, t);
+        });
+        if (via) pelve.position.lerpVectors(de, via.pelve, t).lerp(new Vector3().lerpVectors(via.pelve, destino, t), t);
+        else pelve.position.lerpVectors(de, destino, t);
+      };
+      // No caminho, o ponto mais baixo do corpo continua no chão.
+      const chao0 = apoio();
+      mover(1);
+      const chao1 = apoio();
       const alvos = { flexao: Math.max(0, Math.min(1, flexao)), vacuo: pose.vacuo ?? 0, dorsal: pose.dorsal ?? 0 };
       const formas = Object.entries(alvos).map(([k, v]) => [forma[k], influencia[forma[k]], v]);
       const [h0, l0, y0] = [quadroH, quadroL, controle.target.y];
       const h1 = Math.max(1.5, topo + 0.12);
       const l1 = Math.max(1.5, raio * 2 + 0.2);
       animacoes.delete(mexendo);
+      mover(0);
       mexendo = animar(ms, (t) => {
-        corpo.skeleton.bones.forEach((o, i) => ossos[o.name] && o.quaternion.slerpQuaternions(inicio[i], ossos[o.name], t));
-        pelve.position.lerpVectors(de, destino, t);
+        mover(t);
+        if (t < 1 && !pose.deitado) pelve.position.y += chao0 + (chao1 - chao0) * t - apoio();
         for (const [i, a, b] of formas) influencia[i] = a + (b - a) * t;
         const antes = controle.target.y;
         controle.target.y = y0 + ((h1 - 0.22) / 2 - y0) * t;
