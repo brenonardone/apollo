@@ -1,7 +1,10 @@
 [
   {
-    "id": "relaxada-frente", "nome": "Postura relaxada de frente", "nome_en": "Front relaxed",
-    "grupo": "fundamentos", "nivel": "iniciante",
+    "id": "relaxada-frente",
+    "nome": "Postura relaxada de frente",
+    "nome_en": "Front relaxed",
+    "grupos": ["fundamentos"],
+    "nivel": "iniciante",
     "categorias": ["bodybuilding", "212", "classic-physique", "mens-physique"],
     "resumo": "A primeira posição da comparação. Apesar do nome, o corpo todo fica contraído.",
     "passos": [
@@ -16,8 +19,11 @@
     "fontes": ["barbend-ruffin", "fv-wheeler", "barbend-historia", "ifbbpro-regras"]
   },
   {
-    "id": "relaxada-lado", "nome": "Postura relaxada de lado", "nome_en": "Side relaxed",
-    "grupo": "fundamentos", "nivel": "iniciante",
+    "id": "relaxada-lado",
+    "nome": "Postura relaxada de lado",
+    "nome_en": "Side relaxed",
+    "grupos": ["fundamentos"],
+    "nivel": "iniciante",
     "categorias": ["bodybuilding", "212", "classic-physique"],
     "resumo": "Mostra a espessura do corpo e o posterior da coxa. Treine os dois lados.",
     "passos": [
@@ -32,8 +38,11 @@
     "fontes": ["barbend-ruffin", "ifbbpro-regras"]
   },
   {
-    "id": "relaxada-costas", "nome": "Postura relaxada de costas", "nome_en": "Rear relaxed",
-    "grupo": "fundamentos", "nivel": "iniciante",
+    "id": "relaxada-costas",
+    "nome": "Postura relaxada de costas",
+    "nome_en": "Rear relaxed",
+    "grupos": ["fundamentos"],
+    "nivel": "iniciante",
     "categorias": ["bodybuilding", "212", "classic-physique", "mens-physique"],
     "resumo": "Mostra a lombar, os glúteos e os posteriores de coxa.",
     "passos": [
@@ -48,25 +57,39 @@
     "fontes": ["barbend-ruffin", "ifbbpro-regras"]
   },
   {
-    "id": "quartos-de-volta", "nome": "Quartos de volta", "nome_en": "Quarter turns",
-    "grupo": "fundamentos", "nivel": "medio",
+    "id": "quartos-de-volta",
+    "nome": "Quartos de volta",
+    "nome_en": "Quarter turns",
+    "grupos": ["fundamentos"],
+    "nivel": "medio",
     "categorias": ["bodybuilding", "212", "classic-physique"],
     "resumo": "Quatro giros de 90 graus que mostram o corpo de frente, dos dois lados e de costas.",
     "passos": [
       "Comece na relaxada de frente.",
-      "Gire 90 graus e monte a relaxada de lado.",
+      "Ao ouvir \"quarto de volta à direita\", gire 90 graus no sentido horário e monte a relaxada de lado.",
       "Gire de novo para a relaxada de costas, depois para o outro lado, e volte à frente.",
       "Em cada parada, acerte primeiro os pés e as pernas, depois o tronco.",
       "Contraia com força os músculos voltados para os jurados e continue em pose entre um giro e outro."
     ],
     "erros": ["Inclinar o corpo ou avançar na direção dos jurados: eles querem a visão reta."],
     "regra": "Não está na lista de obrigatórias, mas é usada nas comparações das categorias Bodybuilding, 212 e Classic Physique.",
-    "a_confirmar": ["Sentido do giro (direita ou esquerda): as regras lidas não especificam para estas categorias."],
-    "fontes": ["ifbbpro-regras", "npc-bodybuilding", "npc-classic", "barbend-ruffin", "fv-guia-poses", "fv-wheeler"]
+    "a_confirmar": [],
+    "fontes": [
+      "ifbbpro-regras",
+      "npc-bodybuilding",
+      "npc-classic",
+      "barbend-ruffin",
+      "fv-guia-poses",
+      "fv-wheeler",
+      "gi-poses-pro"
+    ]
   },
   {
-    "id": "vacuum", "nome": "Vacuum", "nome_en": "Stomach vacuum",
-    "grupo": "fundamentos", "nivel": "avancado",
+    "id": "vacuum",
+    "nome": "Vacuum",
+    "nome_en": "Stomach vacuum",
+    "grupos": ["fundamentos", "classic-physique"],
+    "nivel": "avancado",
     "categorias": ["classic-physique"],
     "resumo": "Soltar todo o ar e puxar o umbigo em direção à coluna, para a cintura parecer menor.",
     "passos": [
@@ -85,8 +108,11 @@
     "fontes": ["barbend-vacuum", "gi-vacuum-zane", "ifbbpro-regras", "npc-classic"]
   },
   {
-    "id": "sorriso", "nome": "Sorriso e expressão", "nome_en": "Smile and stage presence",
-    "grupo": "fundamentos", "nivel": "iniciante",
+    "id": "sorriso",
+    "nome": "Sorriso e expressão",
+    "nome_en": "Smile and stage presence",
+    "grupos": ["fundamentos"],
+    "nivel": "iniciante",
     "categorias": ["bodybuilding", "212", "classic-physique", "mens-physique"],
     "resumo": "Uma expressão convidativa, mesmo com o corpo todo contraído.",
     "passos": [
@@ -100,8 +126,11 @@
     "fontes": ["fv-wheeler", "barbend-ruffin"]
   },
   {
-    "id": "respiracao", "nome": "Respiração nas poses", "nome_en": "Breathing",
-    "grupo": "fundamentos", "nivel": "iniciante",
+    "id": "respiracao",
+    "nome": "Respiração nas poses",
+    "nome_en": "Breathing",
+    "grupos": ["fundamentos"],
+    "nivel": "iniciante",
     "categorias": ["bodybuilding", "212", "classic-physique", "mens-physique"],
     "resumo": "Continuar respirando durante a pose, sem perder o controle do abdômen.",
     "passos": [
@@ -115,8 +144,11 @@
     "fontes": ["fv-heath", "fv-sarcev", "barbend-ruffin"]
   },
   {
-    "id": "duplo-biceps-frente", "nome": "Duplo bíceps de frente", "nome_en": "Front double biceps",
-    "grupo": "bodybuilding", "nivel": "iniciante",
+    "id": "duplo-biceps-frente",
+    "nome": "Duplo bíceps de frente",
+    "nome_en": "Front double biceps",
+    "grupos": ["bodybuilding", "classic-physique"],
+    "nivel": "iniciante",
     "categorias": ["bodybuilding", "212", "classic-physique"],
     "resumo": "Mostra os braços, mas vale o corpo inteiro: ombros largos, cintura fina e coxas.",
     "passos": [
@@ -126,17 +158,24 @@
       "Feche os punhos e contraia os bíceps.",
       "Leve os cotovelos um pouco à frente para abrir as dorsais."
     ],
-    "erros": [
-      "Esquecer as pernas.",
-      "Achar que só o bíceps conta: a pose é julgada da cabeça aos pés."
-    ],
+    "erros": ["Esquecer as pernas.", "Achar que só o bíceps conta: a pose é julgada da cabeça aos pés."],
     "regra": "É a 1ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Na Classic Physique, é a 1ª das 5.",
     "a_confirmar": [],
-    "fontes": ["fv-guia-poses", "gi-obrigatorias", "fv-yates-duplo", "ifbbpro-regras", "npc-bodybuilding", "npc-classic"]
+    "fontes": [
+      "fv-guia-poses",
+      "gi-obrigatorias",
+      "fv-yates-duplo",
+      "ifbbpro-regras",
+      "npc-bodybuilding",
+      "npc-classic"
+    ]
   },
   {
-    "id": "dorsais-frente", "nome": "Expansão de dorsais de frente", "nome_en": "Front lat spread",
-    "grupo": "bodybuilding", "nivel": "medio",
+    "id": "dorsais-frente",
+    "nome": "Expansão de dorsais de frente",
+    "nome_en": "Front lat spread",
+    "grupos": ["bodybuilding"],
+    "nivel": "medio",
     "categorias": ["bodybuilding", "212"],
     "resumo": "Mostra a largura das costas e dos ombros e o afunilamento até a cintura.",
     "passos": [
@@ -146,10 +185,7 @@
       "Leve os cotovelos à frente para abrir as dorsais.",
       "Mantenha a cintura recolhida."
     ],
-    "erros": [
-      "Encolher os ombros: reduz a largura.",
-      "Esquecer a cintura enquanto ajusta braços e pernas."
-    ],
+    "erros": ["Encolher os ombros: reduz a largura.", "Esquecer a cintura enquanto ajusta braços e pernas."],
     "regra": "É a 2ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Não é obrigatória na Classic Physique.",
     "a_confirmar": [
       "Posição exata das mãos: varia entre as fontes (punho fechado, palma para baixo ou pinça na cintura) e com o corpo de cada um."
@@ -157,8 +193,11 @@
     "fontes": ["fv-guia-poses", "fv-guia-lat", "barbend-lat", "barbend-poses", "ifbbpro-regras", "npc-bodybuilding"]
   },
   {
-    "id": "peitoral-lado", "nome": "Peitoral de lado", "nome_en": "Side chest",
-    "grupo": "bodybuilding", "nivel": "medio",
+    "id": "peitoral-lado",
+    "nome": "Peitoral de lado",
+    "nome_en": "Side chest",
+    "grupos": ["bodybuilding", "classic-physique"],
+    "nivel": "medio",
     "categorias": ["bodybuilding", "212", "classic-physique"],
     "resumo": "Mostra a espessura do peito, o braço, o ombro e a perna de perfil.",
     "passos": [
@@ -168,16 +207,25 @@
       "Segure o punho do braço da frente com a outra mão, com o antebraço quase paralelo ao chão.",
       "Encha e suba o peito, gire o tronco e contraia tudo."
     ],
-    "erros": [
-      "Relaxar as pernas por pensar só no peito."
-    ],
+    "erros": ["Relaxar as pernas por pensar só no peito."],
     "regra": "É a 3ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Na Classic Physique, é a 2ª das 5.",
     "a_confirmar": [],
-    "fontes": ["fv-guia-poses", "barbend-poses", "barbend-ruffin", "gi-obrigatorias", "ifbbpro-regras", "npc-bodybuilding", "npc-classic"]
+    "fontes": [
+      "fv-guia-poses",
+      "barbend-poses",
+      "barbend-ruffin",
+      "gi-obrigatorias",
+      "ifbbpro-regras",
+      "npc-bodybuilding",
+      "npc-classic"
+    ]
   },
   {
-    "id": "duplo-biceps-costas", "nome": "Duplo bíceps de costas", "nome_en": "Back double biceps",
-    "grupo": "bodybuilding", "nivel": "medio",
+    "id": "duplo-biceps-costas",
+    "nome": "Duplo bíceps de costas",
+    "nome_en": "Back double biceps",
+    "grupos": ["bodybuilding", "classic-physique"],
+    "nivel": "medio",
     "categorias": ["bodybuilding", "212", "classic-physique"],
     "resumo": "Mostra costas, braços, glúteos, posteriores e panturrilha de uma vez.",
     "passos": [
@@ -187,16 +235,17 @@
       "Pare com os braços na altura dos ombros ou um pouco acima e contraia os bíceps.",
       "Abra as dorsais e incline o tronco levemente para os jurados."
     ],
-    "erros": [
-      "Juntar as escápulas: tira a largura das costas."
-    ],
+    "erros": ["Juntar as escápulas: tira a largura das costas."],
     "regra": "É a 4ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Na Classic Physique, é a 3ª das 5.",
     "a_confirmar": [],
     "fontes": ["fv-guia-poses", "barbend-poses", "barbend-ruffin", "ifbbpro-regras", "npc-bodybuilding", "npc-classic"]
   },
   {
-    "id": "dorsais-costas", "nome": "Expansão de dorsais de costas", "nome_en": "Rear lat spread",
-    "grupo": "bodybuilding", "nivel": "avancado",
+    "id": "dorsais-costas",
+    "nome": "Expansão de dorsais de costas",
+    "nome_en": "Rear lat spread",
+    "grupos": ["bodybuilding"],
+    "nivel": "avancado",
     "categorias": ["bodybuilding", "212"],
     "resumo": "Mostra a largura e a espessura das costas.",
     "passos": [
@@ -215,8 +264,11 @@
     "fontes": ["barbend-heath-lat", "barbend-lat", "fv-guia-lat", "fv-guia-poses", "ifbbpro-regras", "npc-bodybuilding"]
   },
   {
-    "id": "triceps-lado", "nome": "Tríceps de lado", "nome_en": "Side triceps",
-    "grupo": "bodybuilding", "nivel": "medio",
+    "id": "triceps-lado",
+    "nome": "Tríceps de lado",
+    "nome_en": "Side triceps",
+    "grupos": ["bodybuilding"],
+    "nivel": "medio",
     "categorias": ["bodybuilding", "212"],
     "resumo": "Mostra o tríceps, o ombro, o peito e o abdômen de perfil.",
     "passos": [
@@ -232,11 +284,21 @@
     ],
     "regra": "É a 6ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Não é obrigatória na Classic Physique.",
     "a_confirmar": [],
-    "fontes": ["fv-guia-poses", "barbend-poses", "gi-obrigatorias", "fv-manion-2024", "ifbbpro-regras", "npc-bodybuilding"]
+    "fontes": [
+      "fv-guia-poses",
+      "barbend-poses",
+      "gi-obrigatorias",
+      "fv-manion-2024",
+      "ifbbpro-regras",
+      "npc-bodybuilding"
+    ]
   },
   {
-    "id": "abdomen-coxas", "nome": "Abdômen e coxas", "nome_en": "Abdominals and thighs",
-    "grupo": "bodybuilding", "nivel": "medio",
+    "id": "abdomen-coxas",
+    "nome": "Abdômen e coxas",
+    "nome_en": "Abdominals and thighs",
+    "grupos": ["bodybuilding", "classic-physique"],
+    "nivel": "medio",
     "categorias": ["bodybuilding", "212", "classic-physique"],
     "resumo": "Mostra a definição do abdômen e a separação das coxas.",
     "passos": [
@@ -245,16 +307,17 @@
       "Abra as dorsais.",
       "Solte o ar e contraia o abdômen para baixo com força."
     ],
-    "erros": [
-      "No Bodybuilding, trocar por um vacuum: parte dos especialistas critica, porque esconde o abdômen."
-    ],
+    "erros": ["No Bodybuilding, trocar por um vacuum: parte dos especialistas critica, porque esconde o abdômen."],
     "regra": "É a 7ª das 8 obrigatórias do Bodybuilding e do 212, na ordem oficial. Na Classic Physique, é a 4ª das 5.",
     "a_confirmar": [],
     "fontes": ["fv-guia-poses", "gi-obrigatorias", "barbend-poses", "ifbbpro-regras", "npc-bodybuilding", "npc-classic"]
   },
   {
-    "id": "most-muscular-caranguejo", "nome": "Most muscular: caranguejo", "nome_en": "Crab most muscular",
-    "grupo": "bodybuilding", "nivel": "iniciante",
+    "id": "most-muscular-caranguejo",
+    "nome": "Most muscular: caranguejo",
+    "nome_en": "Crab most muscular",
+    "grupos": ["bodybuilding"],
+    "nivel": "iniciante",
     "categorias": ["bodybuilding", "212"],
     "resumo": "A variação mais comum: os braços fecham à frente do corpo e tudo contrai.",
     "passos": [
@@ -263,16 +326,25 @@
       "Traga os punhos um em direção ao outro, à frente do tronco.",
       "Contraia peito, ombros, trapézio, braços e pernas ao mesmo tempo."
     ],
-    "erros": [
-      "Fazer sem intensidade: ela depende de presença e controle."
-    ],
+    "erros": ["Fazer sem intensidade: ela depende de presença e controle."],
     "regra": "A most muscular é a 8ª e última obrigatória do Bodybuilding e do 212. A regra não define a variação. Na Classic Physique ela não vale nem como pose favorita.",
     "a_confirmar": [],
-    "fontes": ["gi-obrigatorias", "fv-guia-poses", "barbend-poses", "wiki-most-muscular", "ifbbpro-regras", "npc-bodybuilding", "npc-classic"]
+    "fontes": [
+      "gi-obrigatorias",
+      "fv-guia-poses",
+      "barbend-poses",
+      "wiki-most-muscular",
+      "ifbbpro-regras",
+      "npc-bodybuilding",
+      "npc-classic"
+    ]
   },
   {
-    "id": "most-muscular-maos-unidas", "nome": "Most muscular: mãos unidas", "nome_en": "Hands-clasped most muscular",
-    "grupo": "bodybuilding", "nivel": "iniciante",
+    "id": "most-muscular-maos-unidas",
+    "nome": "Most muscular: mãos unidas",
+    "nome_en": "Hands-clasped most muscular",
+    "grupos": ["bodybuilding"],
+    "nivel": "iniciante",
     "categorias": ["bodybuilding", "212"],
     "resumo": "Versão mais ereta, com as mãos juntas à frente da cintura.",
     "passos": [
@@ -283,14 +355,15 @@
     ],
     "erros": [],
     "regra": "A most muscular é a 8ª e última obrigatória do Bodybuilding e do 212. A regra não define a variação. Na Classic Physique ela não vale nem como pose favorita.",
-    "a_confirmar": [
-      "Atleta de referência nesta variação: nenhuma fonte encontrada."
-    ],
+    "a_confirmar": ["Atleta de referência nesta variação: nenhuma fonte encontrada."],
     "fontes": ["barbend-poses", "wiki-most-muscular", "ifbbpro-regras", "npc-bodybuilding", "npc-classic"]
   },
   {
-    "id": "most-muscular-maos-cintura", "nome": "Most muscular: mãos na cintura", "nome_en": "Hands-on-hips most muscular",
-    "grupo": "bodybuilding", "nivel": "iniciante",
+    "id": "most-muscular-maos-cintura",
+    "nome": "Most muscular: mãos na cintura",
+    "nome_en": "Hands-on-hips most muscular",
+    "grupos": ["bodybuilding"],
+    "nivel": "iniciante",
     "categorias": ["bodybuilding", "212"],
     "resumo": "Mãos apoiadas na cintura, com o corpo todo contraído.",
     "passos": [
@@ -300,9 +373,110 @@
     ],
     "erros": [],
     "regra": "A most muscular é a 8ª e última obrigatória do Bodybuilding e do 212. A regra não define a variação. Na Classic Physique ela não vale nem como pose favorita.",
-    "a_confirmar": [
-      "Atleta de referência nesta variação: nenhuma fonte encontrada para os atletas da lista."
-    ],
+    "a_confirmar": ["Atleta de referência nesta variação: nenhuma fonte encontrada para os atletas da lista."],
     "fontes": ["fv-guia-poses", "wiki-most-muscular", "ifbbpro-regras", "npc-bodybuilding", "npc-classic"]
+  },
+  {
+    "id": "classica-livre",
+    "nome": "Clássica favorita (livre)",
+    "nome_en": "Favorite classic pose",
+    "grupos": ["classic-physique"],
+    "nivel": "medio",
+    "categorias": ["classic-physique"],
+    "resumo": "O atleta escolhe a pose clássica que mais valoriza o próprio corpo.",
+    "passos": [
+      "Escolha a pose que mostra o seu ponto forte e esconde o fraco.",
+      "Monte de baixo para cima: pés, pernas, tronco e braços.",
+      "Busque uma postura marcante, simétrica e fluida.",
+      "Uma opção usada no Olympia: um braço erguido em duplo bíceps e o outro lado em expansão de dorsais."
+    ],
+    "erros": ["Usar most muscular: a regra proíbe.", "Insistir numa pose que não favorece o seu corpo."],
+    "regra": "É a 5ª e última obrigatória da Classic Physique, na IFBB Pro League e na NPC.",
+    "a_confirmar": [],
+    "fontes": [
+      "ifbbpro-regras",
+      "npc-classic",
+      "barbend-sommerfeld",
+      "barbend-ruffin",
+      "fv-manion-classic-2025",
+      "sau-arnold-poses"
+    ]
+  },
+  {
+    "id": "tres-quartos-frente",
+    "nome": "Três quartos de frente",
+    "nome_en": "Three-quarter front biceps",
+    "grupos": ["classic-physique"],
+    "nivel": "medio",
+    "categorias": ["classic-physique"],
+    "resumo": "Bíceps contraídos com o corpo em ângulo, para afinar a cintura e dar profundidade.",
+    "passos": [
+      "Saia da relaxada de frente e gire o corpo em ângulo para os jurados.",
+      "Firme as pernas.",
+      "Suba os braços e contraia os bíceps."
+    ],
+    "erros": [],
+    "regra": "Não é obrigatória. Pode entrar como pose clássica favorita ou na rotina livre.",
+    "a_confirmar": ["Posição exata dos pés e grau do giro: a fonte só descreve a pose de forma geral."],
+    "fontes": ["gts-19-poses", "npc-classic"]
+  },
+  {
+    "id": "tres-quartos-costas",
+    "nome": "Três quartos de costas",
+    "nome_en": "Three-quarter back / twisted double biceps",
+    "grupos": ["classic-physique", "apresentacao"],
+    "nivel": "avancado",
+    "categorias": ["classic-physique"],
+    "resumo": "Duplo bíceps com o tronco torcido. Mostra panturrilhas, posteriores, costas e a ligação do ombro com o braço.",
+    "passos": [
+      "Comece na postura relaxada.",
+      "Gire o corpo cerca de um quarto de volta.",
+      "Suba os dois braços em duplo bíceps.",
+      "Abra os ombros e as costas e mantenha as pernas firmes.",
+      "Segure pouco tempo e respire."
+    ],
+    "erros": [],
+    "regra": "Não é obrigatória. Pode entrar como pose clássica favorita ou na rotina livre.",
+    "a_confirmar": ["Posição exata dos pés: as fontes não detalham."],
+    "fontes": ["sau-arnold-poses", "gts-19-poses", "gi-iconicas"],
+    "outros_nomes": ["Duplo bíceps torcido", "Pose do Arnold"]
+  },
+  {
+    "id": "ajoelhada",
+    "nome": "Ajoelhada",
+    "nome_en": "Kneeling pose",
+    "grupos": ["classic-physique"],
+    "nivel": "avancado",
+    "categorias": ["classic-physique"],
+    "resumo": "Família de poses com um joelho no chão. Dá variedade à rotina livre.",
+    "passos": [
+      "Apoie um joelho no chão com o tronco alto.",
+      "Monte a parte de cima: bíceps contraídos, braços abertos para os lados ou estendidos acima da cabeça."
+    ],
+    "erros": [],
+    "regra": "Não é obrigatória. É mais usada na rotina livre.",
+    "a_confirmar": ["Como descer e levantar com fluidez: as fontes lidas só citam a pose."],
+    "fontes": ["gts-19-poses", "barbend-ruffin-transicoes"]
+  },
+  {
+    "id": "torcao-classica",
+    "nome": "Torção clássica",
+    "nome_en": "Classic twist",
+    "grupos": ["classic-physique"],
+    "nivel": "medio",
+    "categorias": ["classic-physique"],
+    "resumo": "O giro do tronco sobre as pernas, base do três quartos de costas.",
+    "passos": [
+      "Fique de lado, com as pernas firmes.",
+      "Gire só o tronco, sem mexer os pés.",
+      "Mantenha os ombros abertos.",
+      "Quando firmar o giro, acrescente os braços em duplo bíceps."
+    ],
+    "erros": [],
+    "regra": "Não é obrigatória. É um recurso para poses clássicas.",
+    "a_confirmar": [
+      "Nenhuma fonte trata a torção como pose separada: aqui ela é um exercício de preparo para o três quartos de costas."
+    ],
+    "fontes": ["sau-arnold-poses"]
   }
 ]

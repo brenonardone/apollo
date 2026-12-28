@@ -9,6 +9,8 @@ Conteúdo de poses de fisiculturismo.
 "Quem fazia bem" sai de `atletas.filter(a => a.poses.some(v => v.pose === pose.id))`.
 O campo `tipo` separa quem é destaque na pose (`fazia_bem`) de quem a ensina em fonte publicada (`ensina`).
 Ligação sem fonte usa `"status": "a confirmar"`. O filtro Brasil é `pais === "Brasil"`.
+Uma pose pode estar em mais de um grupo (`grupos`), e `outros_nomes` lista apelidos da mesma pose.
+Pose ou atleta sem fonte suficiente traz `a_confirmar` com o que falta; o atleta fica com `poses` vazio e `dica` nula.
 `obs` é uma ressalva para mostrar junto da ligação, como "Avaliação do próprio atleta."
 O nível é uma classificação editorial, sem fonte externa.
 

@@ -1,164 +1,356 @@
 [
   {
-    "id": "frank-zane", "nome": "Frank Zane", "pais": "Estados Unidos",
-    "epoca": "era-de-ouro", "categoria": "bodybuilding",
-    "poses": [
-      { "pose": "vacuum", "tipo": "fazia_bem", "status": "confirmado", "fonte": "barbend-vacuum" }
-    ],
+    "id": "frank-zane",
+    "nome": "Frank Zane",
+    "pais": "Estados Unidos",
+    "epoca": "era-de-ouro",
+    "categoria": "bodybuilding",
+    "poses": [{"pose": "vacuum", "tipo": "fazia_bem", "status": "confirmado", "fonte": "barbend-vacuum"}],
     "dica": "Aprenda o vacuum inclinado, com as mãos nas coxas. Depois faça em pé, com as mãos atrás da cabeça.",
     "fontes": ["wiki-zane", "barbend-vacuum"]
   },
   {
-    "id": "lee-labrada", "nome": "Lee Labrada", "pais": "Estados Unidos", "nascido_em": "Cuba",
-    "epoca": "anos-80-90", "categoria": "bodybuilding",
+    "id": "lee-labrada",
+    "nome": "Lee Labrada",
+    "pais": "Estados Unidos",
+    "nascido_em": "Cuba",
+    "epoca": "anos-80-90",
+    "categoria": "bodybuilding",
     "poses": [
-      { "pose": "relaxada-frente", "tipo": "ensina", "status": "confirmado", "fonte": "npc-labrada-quartos" },
-      { "pose": "relaxada-lado", "tipo": "ensina", "status": "confirmado", "fonte": "npc-labrada-quartos" },
-      { "pose": "relaxada-costas", "tipo": "ensina", "status": "confirmado", "fonte": "npc-labrada-quartos" },
-      { "pose": "quartos-de-volta", "tipo": "ensina", "status": "confirmado", "fonte": "npc-labrada-quartos" }
+      {"pose": "relaxada-frente", "tipo": "ensina", "status": "confirmado", "fonte": "npc-labrada-quartos"},
+      {"pose": "relaxada-lado", "tipo": "ensina", "status": "confirmado", "fonte": "npc-labrada-quartos"},
+      {"pose": "relaxada-costas", "tipo": "ensina", "status": "confirmado", "fonte": "npc-labrada-quartos"},
+      {"pose": "quartos-de-volta", "tipo": "ensina", "status": "confirmado", "fonte": "npc-labrada-quartos"}
     ],
     "dica": "Cuide da postura desde o primeiro passo no palco, antes mesmo da primeira pose.",
     "fontes": ["fv-labrada", "npc-labrada-quartos"]
   },
   {
-    "id": "flex-wheeler", "nome": "Flex Wheeler", "pais": "Estados Unidos",
-    "epoca": "anos-80-90", "categoria": "bodybuilding",
+    "id": "flex-wheeler",
+    "nome": "Flex Wheeler",
+    "pais": "Estados Unidos",
+    "epoca": "anos-80-90",
+    "categoria": "bodybuilding",
     "poses": [
-      { "pose": "relaxada-frente", "tipo": "ensina", "status": "confirmado", "fonte": "fv-wheeler" },
-      { "pose": "sorriso", "tipo": "ensina", "status": "confirmado", "fonte": "fv-wheeler" }
+      {"pose": "relaxada-frente", "tipo": "ensina", "status": "confirmado", "fonte": "fv-wheeler"},
+      {"pose": "sorriso", "tipo": "ensina", "status": "confirmado", "fonte": "fv-wheeler"}
     ],
     "dica": "Não exagere na abertura das dorsais: contraia o peito e os glúteos, fique altivo e sorria.",
     "fontes": ["wiki-wheeler", "fv-wheeler"]
   },
   {
-    "id": "phil-heath", "nome": "Phil Heath", "pais": "Estados Unidos",
-    "epoca": "anos-2000-2010", "categoria": "bodybuilding",
+    "id": "phil-heath",
+    "nome": "Phil Heath",
+    "pais": "Estados Unidos",
+    "epoca": "anos-2000-2010",
+    "categoria": "bodybuilding",
     "poses": [
-      { "pose": "relaxada-frente", "tipo": "ensina", "status": "confirmado", "fonte": "fv-heath" },
-      { "pose": "respiracao", "tipo": "ensina", "status": "confirmado", "fonte": "fv-heath" },
-      { "pose": "dorsais-costas", "tipo": "ensina", "status": "confirmado", "fonte": "barbend-heath-lat" }
+      {"pose": "relaxada-frente", "tipo": "ensina", "status": "confirmado", "fonte": "fv-heath"},
+      {"pose": "respiracao", "tipo": "ensina", "status": "confirmado", "fonte": "fv-heath"},
+      {"pose": "dorsais-costas", "tipo": "ensina", "status": "confirmado", "fonte": "barbend-heath-lat"}
     ],
     "dica": "Na relaxada de frente, estufe o peito, gire um pouco o ombro e aperte o braço contra ele. Não prenda o ar.",
     "fontes": ["wiki-heath", "fv-heath", "barbend-heath-lat"]
   },
   {
-    "id": "chris-bumstead", "nome": "Chris Bumstead", "pais": "Canadá",
-    "epoca": "atuais", "categoria": "classic-physique",
+    "id": "chris-bumstead",
+    "nome": "Chris Bumstead",
+    "pais": "Canadá",
+    "epoca": "atuais",
+    "categoria": "classic-physique",
     "poses": [
-      { "pose": "vacuum", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-bumstead-vacuum" }
+      {"pose": "vacuum", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-bumstead-vacuum"},
+      {
+        "pose": "peitoral-lado",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-manion-classic-2024",
+        "obs": "Análise de Tyler Manion sobre o Olympia de 2024."
+      },
+      {
+        "pose": "duplo-biceps-costas",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-manion-classic-2024",
+        "obs": "Análise de Tyler Manion sobre o Olympia de 2024."
+      },
+      {
+        "pose": "classica-livre",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-manion-classic-2024",
+        "obs": "Análise de Tyler Manion sobre o Olympia de 2024."
+      },
+      {
+        "pose": "tres-quartos-costas",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gts-19-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
+      }
     ],
     "dica": "Aumente aos poucos o tempo de vacuum. Bumstead mostrou 30 segundos dias antes do Olympia de 2023.",
-    "fontes": ["wiki-bumstead", "gi-bumstead-vacuum"]
+    "fontes": ["wiki-bumstead", "gi-bumstead-vacuum", "fv-manion-classic-2024", "gts-19-poses"]
   },
   {
-    "id": "ramon-dino", "nome": "Ramon Dino", "pais": "Brasil",
-    "epoca": "atuais", "categoria": "classic-physique",
+    "id": "ramon-dino",
+    "nome": "Ramon Dino",
+    "pais": "Brasil",
+    "epoca": "atuais",
+    "categoria": "classic-physique",
     "poses": [
-      { "pose": "quartos-de-volta", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-dino" }
+      {"pose": "quartos-de-volta", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-dino"},
+      {
+        "pose": "peitoral-lado",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-manion-classic-2025",
+        "obs": "Análise de Tyler Manion sobre o Olympia de 2025."
+      },
+      {
+        "pose": "duplo-biceps-costas",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-manion-classic-2025",
+        "obs": "Análise de Tyler Manion sobre o Olympia de 2025."
+      },
+      {
+        "pose": "classica-livre",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-manion-classic-2025",
+        "obs": "Análise de Tyler Manion sobre o Olympia de 2025."
+      }
     ],
     "dica": "Gire com confiança e sem pressa, com o abdômen firme e uma posição ligada à outra.",
-    "fontes": ["wiki-dino", "fv-dino"]
+    "fontes": ["wiki-dino", "fv-dino", "fv-manion-classic-2025"]
   },
   {
-    "id": "ronnie-coleman", "nome": "Ronnie Coleman", "pais": "Estados Unidos",
-    "epoca": "anos-2000-2010", "categoria": "bodybuilding",
+    "id": "ronnie-coleman",
+    "nome": "Ronnie Coleman",
+    "pais": "Estados Unidos",
+    "epoca": "anos-2000-2010",
+    "categoria": "bodybuilding",
     "poses": [
-      { "pose": "duplo-biceps-frente", "tipo": "fazia_bem", "status": "confirmado", "fonte": "wiki-coleman" },
-      { "pose": "duplo-biceps-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "wiki-coleman" },
-      { "pose": "dorsais-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "wiki-coleman" },
-      { "pose": "most-muscular-caranguejo", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-coleman-poses", "obs": "Avaliação do próprio atleta." }
+      {"pose": "duplo-biceps-frente", "tipo": "fazia_bem", "status": "confirmado", "fonte": "wiki-coleman"},
+      {"pose": "duplo-biceps-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "wiki-coleman"},
+      {"pose": "dorsais-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "wiki-coleman"},
+      {
+        "pose": "most-muscular-caranguejo",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-coleman-poses",
+        "obs": "Avaliação do próprio atleta."
+      }
     ],
     "dica": "Capriche nas poses de costas e feche com o caranguejo, que ele considera sua melhor pose.",
     "fontes": ["wiki-coleman", "fv-coleman-poses"]
   },
   {
-    "id": "dorian-yates", "nome": "Dorian Yates", "pais": "Reino Unido",
-    "epoca": "anos-80-90", "categoria": "bodybuilding",
+    "id": "dorian-yates",
+    "nome": "Dorian Yates",
+    "pais": "Reino Unido",
+    "epoca": "anos-80-90",
+    "categoria": "bodybuilding",
     "poses": [
-      { "pose": "dorsais-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-coleman-yates" },
-      { "pose": "duplo-biceps-frente", "tipo": "ensina", "status": "confirmado", "fonte": "fv-yates-duplo", "obs": "Ele diz que não era sua pose mais forte." }
+      {"pose": "dorsais-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-coleman-yates"},
+      {
+        "pose": "duplo-biceps-frente",
+        "tipo": "ensina",
+        "status": "confirmado",
+        "fonte": "fv-yates-duplo",
+        "obs": "Ele diz que não era sua pose mais forte."
+      }
     ],
     "dica": "No duplo bíceps, pense no corpo inteiro: pernas, cintura, peito e dorsais contam tanto quanto o braço.",
     "fontes": ["wiki-yates", "fv-yates-duplo", "fv-coleman-yates"]
   },
   {
-    "id": "arnold-schwarzenegger", "nome": "Arnold Schwarzenegger", "pais": "Áustria",
-    "epoca": "era-de-ouro", "categoria": "bodybuilding",
+    "id": "arnold-schwarzenegger",
+    "nome": "Arnold Schwarzenegger",
+    "pais": "Áustria",
+    "epoca": "era-de-ouro",
+    "categoria": "bodybuilding",
     "poses": [
-      { "pose": "peitoral-lado", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-arnold-peito" },
-      { "pose": "vacuum", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-iconicas" }
+      {"pose": "peitoral-lado", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-arnold-peito"},
+      {"pose": "vacuum", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-iconicas"},
+      {"pose": "tres-quartos-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-iconicas"},
+      {
+        "pose": "tres-quartos-frente",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gts-19-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
+      }
     ],
     "dica": "Termine o treino de peito posando: peitoral de lado dos dois lados, com as costelas bem abertas.",
-    "fontes": ["wiki-schwarzenegger", "fv-arnold-peito", "gi-iconicas"]
+    "fontes": ["wiki-schwarzenegger", "fv-arnold-peito", "gi-iconicas", "gts-19-poses"]
   },
   {
-    "id": "franco-columbu", "nome": "Franco Columbu", "pais": "Itália",
-    "epoca": "era-de-ouro", "categoria": "bodybuilding",
-    "poses": [
-      { "pose": "dorsais-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "barbend-lat" }
-    ],
+    "id": "franco-columbu",
+    "nome": "Franco Columbu",
+    "pais": "Itália",
+    "epoca": "era-de-ouro",
+    "categoria": "bodybuilding",
+    "poses": [{"pose": "dorsais-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "barbend-lat"}],
     "dica": "Apoie as mãos na cintura e abra as costas aos poucos, até as dorsais preencherem o espaço dos braços.",
     "fontes": ["wiki-columbu", "barbend-lat"]
   },
   {
-    "id": "lee-haney", "nome": "Lee Haney", "pais": "Estados Unidos",
-    "epoca": "anos-80-90", "categoria": "bodybuilding",
+    "id": "lee-haney",
+    "nome": "Lee Haney",
+    "pais": "Estados Unidos",
+    "epoca": "anos-80-90",
+    "categoria": "bodybuilding",
     "poses": [
-      { "pose": "dorsais-frente", "tipo": "fazia_bem", "status": "confirmado", "fonte": "barbend-lat" }
+      {"pose": "dorsais-frente", "tipo": "fazia_bem", "status": "confirmado", "fonte": "barbend-lat"},
+      {
+        "pose": "vacuum",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "gts-19-poses",
+        "obs": "Citado como exemplo da pose; a fonte não avalia a execução."
+      }
     ],
     "dica": "Na expansão de frente, suba bem o peito, alargue os ombros e só então abra as dorsais.",
-    "fontes": ["wiki-haney", "barbend-lat"]
+    "fontes": ["wiki-haney", "barbend-lat", "gts-19-poses"]
   },
   {
-    "id": "jay-cutler", "nome": "Jay Cutler", "pais": "Estados Unidos",
-    "epoca": "anos-2000-2010", "categoria": "bodybuilding",
+    "id": "jay-cutler",
+    "nome": "Jay Cutler",
+    "pais": "Estados Unidos",
+    "epoca": "anos-2000-2010",
+    "categoria": "bodybuilding",
     "poses": [
-      { "pose": "abdomen-coxas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-cutler-quad", "obs": "Pela variação \"quad stomp\", do Olympia de 2009." }
+      {
+        "pose": "abdomen-coxas",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-cutler-quad",
+        "obs": "Pela variação \"quad stomp\", do Olympia de 2009."
+      }
     ],
     "dica": "No quad stomp, balance a coxa, pise firme, contraia tudo e aponte para o quadríceps com as duas mãos.",
     "fontes": ["wiki-cutler", "fv-cutler-quad"]
   },
   {
-    "id": "hadi-choopan", "nome": "Hadi Choopan", "pais": "Irã",
-    "epoca": "atuais", "categoria": "bodybuilding",
+    "id": "hadi-choopan",
+    "nome": "Hadi Choopan",
+    "pais": "Irã",
+    "epoca": "atuais",
+    "categoria": "bodybuilding",
     "poses": [
-      { "pose": "abdomen-coxas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024" },
-      { "pose": "triceps-lado", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024" },
-      { "pose": "dorsais-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024" }
+      {"pose": "abdomen-coxas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024"},
+      {"pose": "triceps-lado", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024"},
+      {"pose": "dorsais-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024"}
     ],
     "dica": "Mantenha o abdômen contraído até nas poses de lado: o detalhe da cintura é o que o destaca.",
     "fontes": ["wiki-choopan", "fv-manion-2024"]
   },
   {
-    "id": "derek-lunsford", "nome": "Derek Lunsford", "pais": "Estados Unidos",
-    "epoca": "atuais", "categoria": "bodybuilding",
+    "id": "derek-lunsford",
+    "nome": "Derek Lunsford",
+    "pais": "Estados Unidos",
+    "epoca": "atuais",
+    "categoria": "bodybuilding",
     "poses": [
-      { "pose": "duplo-biceps-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2023" },
-      { "pose": "dorsais-frente", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-manion-2026" },
-      { "pose": "dorsais-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-manion-2026" },
-      { "pose": "triceps-lado", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2023" }
+      {"pose": "duplo-biceps-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2023"},
+      {"pose": "dorsais-frente", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-manion-2026"},
+      {"pose": "dorsais-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-manion-2026"},
+      {"pose": "triceps-lado", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2023"}
     ],
     "dica": "Priorize as costas: abra bem as dorsais e deixe a cintura parecer ainda menor.",
     "fontes": ["wiki-lunsford", "fv-manion-2023", "gi-manion-2026"]
   },
   {
-    "id": "samson-dauda", "nome": "Samson Dauda", "pais": "Reino Unido", "nascido_em": "Nigéria",
-    "epoca": "atuais", "categoria": "bodybuilding",
+    "id": "samson-dauda",
+    "nome": "Samson Dauda",
+    "pais": "Reino Unido",
+    "nascido_em": "Nigéria",
+    "epoca": "atuais",
+    "categoria": "bodybuilding",
     "poses": [
-      { "pose": "peitoral-lado", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024" },
-      { "pose": "duplo-biceps-frente", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024" }
+      {"pose": "peitoral-lado", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024"},
+      {"pose": "duplo-biceps-frente", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-manion-2024"}
     ],
     "dica": "No peitoral de lado, encha o peito e arredonde ombro e braço sem soltar a cintura.",
     "fontes": ["wiki-dauda", "fv-manion-2024"]
   },
   {
-    "id": "rafael-brandao", "nome": "Rafael Brandão", "pais": "Brasil",
-    "epoca": "atuais", "categoria": "bodybuilding",
+    "id": "rafael-brandao",
+    "nome": "Rafael Brandão",
+    "pais": "Brasil",
+    "epoca": "atuais",
+    "categoria": "bodybuilding",
     "poses": [
-      { "pose": "duplo-biceps-costas", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-arnold-sul-2024" },
-      { "pose": "dorsais-frente", "tipo": "fazia_bem", "status": "confirmado", "fonte": "fv-brandao-2024", "obs": "Avaliação do próprio atleta." }
+      {
+        "pose": "duplo-biceps-costas",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-arnold-sul-2024"
+      },
+      {
+        "pose": "dorsais-frente",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-brandao-2024",
+        "obs": "Avaliação do próprio atleta."
+      }
     ],
     "dica": "Pose um pouco todos os dias, depois do cardio e do treino, com a cintura sempre recolhida.",
     "fontes": ["fv-brandao-2024", "fv-arnold-sul-2024"]
+  },
+  {
+    "id": "breon-ansley",
+    "nome": "Breon Ansley",
+    "pais": "Estados Unidos",
+    "epoca": "atuais",
+    "categoria": "classic-physique",
+    "poses": [{"pose": "vacuum", "tipo": "fazia_bem", "status": "confirmado", "fonte": "gi-ansley-vacuum"}],
+    "dica": "Treine o tempo do vacuum aos poucos: Ansley já segurou o dele por 25 a 30 segundos.",
+    "fontes": ["fv-ficha-breon-ansley", "gi-ansley-vacuum"]
+  },
+  {
+    "id": "mike-sommerfeld",
+    "nome": "Mike Sommerfeld",
+    "pais": "Alemanha",
+    "epoca": "atuais",
+    "categoria": "classic-physique",
+    "poses": [
+      {
+        "pose": "duplo-biceps-frente",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-manion-classic-2025",
+        "obs": "Análise de Tyler Manion sobre o Olympia de 2025."
+      },
+      {
+        "pose": "abdomen-coxas",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-manion-classic-2025",
+        "obs": "Análise de Tyler Manion sobre o Olympia de 2025."
+      }
+    ],
+    "dica": "Na clássica favorita, busque uma postura marcante, com simetria e fluidez.",
+    "fontes": ["fv-ficha-mike-sommerfeld", "fv-manion-classic-2025", "barbend-sommerfeld"]
+  },
+  {
+    "id": "urs-kalecinski",
+    "nome": "Urs Kalecinski",
+    "pais": "Alemanha",
+    "epoca": "atuais",
+    "categoria": "classic-physique",
+    "poses": [
+      {
+        "pose": "dorsais-frente",
+        "tipo": "fazia_bem",
+        "status": "confirmado",
+        "fonte": "fv-kalecinski-2023",
+        "obs": "Avaliação do próprio atleta."
+      }
+    ],
+    "dica": "Descubra sua pose mais forte: a dele, segundo ele mesmo, é a expansão de dorsais de frente.",
+    "fontes": ["fv-ficha-urs-kalecinski", "fv-kalecinski-2023"]
   }
 ]

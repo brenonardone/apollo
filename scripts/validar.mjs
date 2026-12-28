@@ -7,6 +7,9 @@ const [poses, atletas, fontes] = ['poses', 'atletas', 'fontes'].map(ler);
 const NIVEIS = ['iniciante', 'medio', 'avancado'];
 const EPOCAS = ['pioneiros', 'era-de-ouro', 'anos-80-90', 'anos-2000-2010', 'atuais'];
 const TIPOS = ['fazia_bem', 'ensina'];
+const GRUPOS = ['fundamentos', 'bodybuilding', 'classic-physique', 'mens-physique', 'apresentacao', 'feminino', 'rotina'];
+const CATEGORIAS = ['bodybuilding', '212', 'classic-physique', 'mens-physique',
+  'womens-bodybuilding', 'womens-physique', 'figure', 'wellness', 'bikini'];
 const STATUS = ['confirmado', 'a confirmar'];
 const DICA_MAX = 120; // cerca de duas linhas no celular
 
@@ -28,19 +31,31 @@ for (const [id, f] of Object.entries(fontes)) {
 semRepetidos(poses.map((p) => p.id), 'poses');
 for (const p of poses) {
   const onde = `pose ${p.id}`;
-  exigir(p.nome && p.grupo && p.regra, `${onde}: incompleta`);
+  exigir(p.nome && p.regra, `${onde}: incompleta`);
+  exigir(p.grupos?.length && p.grupos.every((g) => GRUPOS.includes(g)), `${onde}: grupo inválido`);
   exigir(NIVEIS.includes(p.nivel), `${onde}: nível inválido`);
-  exigir(p.categorias?.length && p.passos?.length, `${onde}: sem categorias ou passos`);
-  fontesValidas(p.fontes, onde);
+  exigir(p.categorias?.length && p.categorias.every((c) => CATEGORIAS.includes(c)), `${onde}: categoria inválida`);
+  if (p.status === 'a confirmar') {
+    exigir(p.a_confirmar?.length, `${onde}: falta dizer o que confirmar`);
+  } else {
+    exigir(p.passos?.length, `${onde}: sem passos`);
+    fontesValidas(p.fontes, onde);
+  }
 }
 
 const idsPoses = new Set(poses.map((p) => p.id));
 semRepetidos(atletas.map((a) => a.id), 'atletas');
 for (const a of atletas) {
   const onde = `atleta ${a.id}`;
-  exigir(a.nome && a.pais && a.categoria, `${onde}: incompleto`);
+  exigir(a.nome && a.pais, `${onde}: incompleto`);
+  exigir(CATEGORIAS.includes(a.categoria), `${onde}: categoria inválida`);
   exigir(EPOCAS.includes(a.epoca), `${onde}: época inválida`);
-  exigir(a.dica && a.dica.length <= DICA_MAX, `${onde}: dica vazia ou acima de ${DICA_MAX} caracteres`);
+  // Sem pose com fonte, a ficha fica sem dica e diz o que falta confirmar.
+  if (a.poses.length) {
+    exigir(a.dica && a.dica.length <= DICA_MAX, `${onde}: dica vazia ou acima de ${DICA_MAX} caracteres`);
+  } else {
+    exigir(a.dica === null && a.a_confirmar?.length, `${onde}: sem poses, precisa de dica null e a_confirmar`);
+  }
   fontesValidas(a.fontes, onde);
   semRepetidos(a.poses.map((v) => v.pose), `${onde}, poses`);
   for (const v of a.poses) {
