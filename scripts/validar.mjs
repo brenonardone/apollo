@@ -87,6 +87,16 @@ for (const [id, b] of Object.entries(bonecos.poses)) {
   }
 }
 
+const poses3d = JSON.parse(readFileSync(new URL('../data/poses3d.json', import.meta.url)));
+const musculos = JSON.parse(readFileSync(new URL('../boneco/musculos.json', import.meta.url)));
+for (const [id, d] of Object.entries(poses3d)) {
+  const onde = `estátua ${id}`;
+  exigir(idsPoses.has(id), `${onde}: pose inexistente`);
+  exigir(existsSync(new URL(`../boneco/${id}.webp`, import.meta.url)), `${onde}: falta a imagem de reserva`);
+  exigir(d.etapas.map((e) => e.nome).join() === 'Pés,Pernas,Tronco,Braços,Expressão corporal', `${onde}: etapas fora do padrão`);
+  for (const m of [...d.principais, ...d.conjunto, ...d.etapas.flatMap((e) => e.musculos)]) exigir(musculos.includes(m), `${onde}: músculo inexistente "${m}"`);
+}
+
 if (erros.length) {
   console.error(erros.join('\n'));
   process.exit(1);

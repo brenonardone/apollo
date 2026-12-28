@@ -90,6 +90,40 @@ select:focus { outline: 0; border-color: var(--accent); border-radius: var(--r);
 .visor [hidden] { display: none; }
 .visor label { display: block; padding: 8px 12px; border-top: 1px solid var(--line); }
 .visor input { display: block; width: 100%; height: var(--h-ctl); margin: 0; accent-color: var(--accent); }
+.palco { scroll-margin-top: 56px; max-width: 520px; margin: 12px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.cena { position: relative; background: #1c0f12; }
+.cena canvas, .cena img { display: block; width: 100%; height: min(125vw, 640px, 72vh); object-fit: contain; }
+.cena canvas { cursor: grab; }
+.cena canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; box-shadow: none; }
+.cena canvas[data-carregando] { position: absolute; inset: 0; opacity: 0; }
+.cena p { position: absolute; inset: auto 0 8px; margin: 0; text-align: center; color: var(--branco-egipcio); font-size: var(--t-sm); }
+.vistas { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+.vistas button { min-height: var(--h-ctl); background: none; border: 0; border-bottom: 2px solid transparent; }
+.vistas button[aria-pressed="true"] { border-bottom-color: var(--accent); font-weight: 600; }
+.palco button { color: var(--ink); font: 500 var(--t-md) var(--f-ui); cursor: pointer; }
+.palco button:hover { background-color: var(--surface2); }
+.palco button:disabled { opacity: .45; cursor: not-allowed; }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; }
+.acoes button { min-height: var(--h-ctl); padding: 0 12px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r); }
+.acoes button[aria-pressed="true"] { border-color: var(--accent); font-weight: 600; }
+.acoes .contrair, .acoes .contrair:hover { background: var(--vermelho-frio); border-color: var(--vermelho-frio); color: var(--branco-egipcio); }
+.acoes .contrair[aria-pressed="true"] { background: var(--surface); border-color: var(--accent); color: var(--ink); }
+.zoom { display: flex; gap: 8px; margin-left: auto; }
+.zoom button { width: var(--h-ctl); padding: 0; }
+.legenda { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0 12px 12px; list-style: none; font-size: var(--t-sm); }
+.legenda[hidden] { display: none; }
+.legenda li { margin: 0; }
+.legenda li::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; background: var(--laranja-flor); }
+.legenda .no-conjunto::before { background: var(--dourado-brilhante); }
+.etapas { max-width: 520px; padding: 0; list-style: none; counter-reset: etapa; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.etapas li { margin: 0; counter-increment: etapa; }
+.etapas li + li { border-top: 1px solid var(--line); }
+.etapas button { display: block; width: 100%; min-height: 44px; padding: 8px 12px; text-align: left; color: var(--ink); background: var(--surface); border: 0; border-left: 2px solid transparent; font: 400 var(--t-md)/1.5 var(--f-ui); cursor: pointer; }
+.etapas button:hover, .etapas button[aria-current] { background: var(--surface2); }
+.etapas button[aria-current] { border-left-color: var(--accent); }
+.etapas button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; box-shadow: none; }
+.etapas strong { display: block; font-weight: 600; }
+.etapas strong::before { content: counter(etapa) ". "; }
 .passos { padding: 0; list-style: none; counter-reset: passo; }
 .passos li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; margin: 0; padding: 8px 0; counter-increment: passo; }
 .passos li + li { border-top: 1px solid var(--line); }
@@ -160,7 +194,7 @@ const nivelHtml = (p) => `<span class="nivel ${p.nivel}">${NOMES[p.nivel]}</span
 const itens = (lista) => lista.map((x) => `<li>${esc(x)}</li>`).join('');
 const bloco = (titulo, corpo) => (corpo ? `<h3>${titulo}</h3>${corpo}` : '');
 
-let poses, atletas, fontes, figuras;
+let poses, atletas, fontes, figuras, poses3d;
 let fecharVisor = () => {};
 const imagem = (id) => `imagens/${id}.webp`;
 const quadroHtml = (id, i, alt) => {
@@ -266,17 +300,86 @@ function telaPose(p) {
   const quem = (tipo) => atletas.flatMap((a) => a.poses.filter((v) => v.pose === p.id && v.tipo === tipo).map((v) => ligacao(`#/atleta/${a.id}`, a.nome, v))).join('');
   const bem = quem('fazia_bem');
   const ensina = quem('ensina');
+  const d3 = poses3d[p.id];
   tela.innerHTML = `<article><p><a class="botao voltar" href="#/poses">Todas as poses</a></p><h2>${esc(p.nome)}</h2>
     <p class="suave">${nivelHtml(p)} ${esc(p.nome_en)} · ${p.categorias.map((c) => NOMES[c]).join(', ')}${p.outros_nomes ? `<br>Também chamada de: ${esc(p.outros_nomes.join(', '))}` : ''}</p>
     <p>${esc(p.resumo)}</p>
-    ${figuras.poses[p.id] ? `<div class="visor">${quadroHtml(p.id, 0, `Boneco na pose ${p.nome}`)}<canvas hidden role="img" aria-label="Boneco 3D na pose ${esc(p.nome)}"></canvas><label hidden>Girar<input type="range" min="-180" max="180" value="0"></label></div><p class="suave">Boneco ilustrativo: a posição é aproximada.</p>` : ''}
-    ${bloco('Como fazer', p.passos.length && passosHtml(p))}
+    ${d3 ? palcoHtml(p, d3) : figuras.poses[p.id] ? `<div class="visor">${quadroHtml(p.id, 0, `Boneco na pose ${p.nome}`)}<canvas hidden role="img" aria-label="Boneco 3D na pose ${esc(p.nome)}"></canvas><label hidden>Girar<input type="range" min="-180" max="180" value="0"></label></div><p class="suave">Boneco ilustrativo: a posição é aproximada.</p>` : ''}
+    ${bloco('Como fazer', p.passos.length && (d3 ? etapasHtml(d3) : passosHtml(p)))}
     ${bloco('Erros comuns', p.erros.length && `<ul>${itens(p.erros)}</ul>`)}
     ${bloco('Quem fazia bem', bem ? `<ul>${bem}</ul>` : '<p>A confirmar.</p>')}
     ${bloco('Quem ensina', ensina && `<ul>${ensina}</ul>`)}
     ${bloco('Na regra', `<p>${esc(p.regra)}</p>`)}
     ${confirmarHtml(p.a_confirmar)}${fontesHtml(p.fontes)}</article>`;
-  abrirVisor(p);
+  if (d3) abrirPalco(d3);
+  else abrirVisor(p);
+}
+
+// Estátua 3D com etapas. Por enquanto só nas poses de data/poses3d.json.
+const palcoHtml = (p, d) => `<section class="palco" aria-label="Estátua 3D">
+    <div class="cena"><img src="boneco/${p.id}.webp" alt="Estátua de bronze na pose ${esc(p.nome)}"><canvas data-carregando tabindex="0" role="img" aria-label="Estátua 3D na pose ${esc(p.nome)}. Arraste ou use as setas para girar."></canvas><p role="status">Carregando o 3D…</p></div>
+    <div class="vistas">${[['frente', 'Frente'], ['lado', 'Lado'], ['costas', 'Costas']].map(([v, n]) => `<button type="button" data-vista="${v}" aria-pressed="${v === 'frente'}" disabled>${n}</button>`).join('')}</div>
+    <div class="acoes"><button type="button" class="contrair" aria-pressed="false" disabled>Contrair</button><button type="button" class="avaliados" aria-pressed="false" disabled>Músculos avaliados</button>
+      <span class="zoom"><button type="button" data-zoom="0.8" aria-label="Afastar" disabled>−</button><button type="button" data-zoom="1.25" aria-label="Aproximar" disabled>+</button></span></div>
+    <ul class="legenda" hidden>${d.legenda.map(([c, t]) => `<li class="no-${c}">${esc(t)}</li>`).join('')}</ul></section>`;
+const etapasHtml = (d) => `<p class="suave">Toque em uma etapa para montar a pose na estátua.</p><ol class="etapas">${d.etapas.map((e, i) =>
+  `<li><button type="button" data-etapa="${i}"><strong>${esc(e.nome)}</strong>${esc(e.texto)}</button></li>`).join('')}</ol>`;
+
+async function abrirPalco(d) {
+  const palco = tela.querySelector('.palco');
+  const $ = (s) => palco.querySelector(s);
+  const canvas = $('canvas');
+  let aberto = true;
+  let boneco;
+  fecharVisor = () => { aberto = false; boneco?.fechar(); fecharVisor = () => {}; };
+  try {
+    const { criarBoneco } = await import('./boneco/boneco.js');
+    if (!aberto) return;
+    boneco = await criarBoneco(canvas, {
+      aoMudarVista: (v) => { for (const b of palco.querySelectorAll('[data-vista]')) b.setAttribute('aria-pressed', b.dataset.vista === v); },
+    });
+  } catch {
+    if (aberto) $('.cena p').textContent = 'Não consegui abrir o 3D neste aparelho. A imagem mostra a pose pronta.';
+    return;
+  }
+  if (!aberto) { boneco.fechar(); return; }
+  const etapas = [...tela.querySelectorAll('[data-etapa]')];
+  const estado = { contrair: false, avaliados: false, etapa: null };
+  const pintar = () => {
+    const e = d.etapas[estado.etapa];
+    if (e) boneco.musculos(e.musculos);
+    else boneco.musculos(d.principais, d.conjunto);
+    boneco.destacar(e ? 1 : +estado.avaliados);
+    boneco.contrair(+estado.contrair);
+    $('.contrair').setAttribute('aria-pressed', estado.contrair);
+    $('.contrair').textContent = estado.contrair ? 'Relaxar' : 'Contrair';
+    $('.avaliados').setAttribute('aria-pressed', estado.avaliados && !e);
+    $('.legenda').hidden = !estado.avaliados || !!e;
+    etapas.forEach((b, i) => (i === estado.etapa ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+  };
+  const irPara = (i) => {
+    const antes = estado.etapa;
+    estado.etapa = i;
+    if (i !== null) estado.contrair = false;
+    if (i !== antes) boneco.pose(i === null ? d.pose : d.etapas[i].pose);
+    pintar();
+  };
+  boneco.pose(d.pose, { ms: 0 });
+  pintar();
+  $('.contrair').addEventListener('click', () => { estado.contrair = !estado.contrair; irPara(null); });
+  $('.avaliados').addEventListener('click', () => { estado.avaliados = estado.etapa !== null || !estado.avaliados; irPara(null); });
+  for (const b of palco.querySelectorAll('[data-vista]')) b.addEventListener('click', () => boneco.vista(b.dataset.vista));
+  for (const b of palco.querySelectorAll('[data-zoom]')) b.addEventListener('click', () => boneco.zoom(+b.dataset.zoom));
+  etapas.forEach((b, i) => b.addEventListener('click', () => {
+    irPara(estado.etapa === i ? null : i);
+    palco.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
+  for (const b of palco.querySelectorAll('button')) b.disabled = false;
+  requestAnimationFrame(() => {
+    canvas.removeAttribute('data-carregando');
+    $('.cena img').remove();
+    $('.cena p').remove();
+  });
 }
 
 function telaAtleta(a) {
@@ -308,7 +411,7 @@ function desenhar() {
 }
 
 try {
-  [poses, atletas, fontes, figuras] = await Promise.all(['poses', 'atletas', 'fontes', 'figuras'].map(async (n) => {
+  [poses, atletas, fontes, figuras, poses3d] = await Promise.all(['poses', 'atletas', 'fontes', 'figuras', 'poses3d'].map(async (n) => {
     const r = await fetch(`data/${n}.json`);
     if (!r.ok) throw new Error(n);
     return r.json();

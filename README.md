@@ -33,6 +33,8 @@ O visual fica no `<style>` do `index.html`: cores, tamanhos, raios e altura de c
 
 - `data/figuras.json` descreve o boneco de cada pose e de cada passo, com a parte do corpo em destaque.
 - `figura.js` monta o boneco e o desenha em 3D no navegador.
+- `boneco/` guarda a estátua 3D nova (Three.js, corpo, texturas e licenças). `data/poses3d.json` diz quais poses já a usam, com ângulos, músculos e as cinco etapas. As demais continuam no boneco antigo.
+- `scripts/modelo/` gera a estátua: `MPFB2=<pasta anny/data/mpfb2> python3 build.py 2048` cria `corpo.glb` (vai compactado com gzip) e as texturas. `three-entrada.js` é a entrada do esbuild para `three.min.js`.
 - `imagens/` guarda as versões paradas. Depois de mudar uma figura, rode `node scripts/gerar-imagens.mjs` (precisa do Playwright).
 
 As posições são aproximadas, feitas a partir do texto dos passos. "O pensador", "ritmo" e "música" não têm boneco.

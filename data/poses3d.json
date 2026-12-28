@@ -1,0 +1,352 @@
+{
+ "duplo-biceps-frente": {
+  "pose": {
+   "altura": 0.955,
+   "quadril": [
+    -3,
+    0,
+    0
+   ],
+   "tronco": [
+    -9,
+    0,
+    0
+   ],
+   "cabeca": [
+    8,
+    0,
+    0
+   ],
+   "bracos": {
+    "braco": [
+     1,
+     0.1,
+     0.1
+    ],
+    "antebraco": [
+     -0.3,
+     1,
+     0.06
+    ],
+    "escapula": [
+     0,
+     0,
+     13
+    ],
+    "punho": [
+     -70,
+     14,
+     0
+    ],
+    "mao": 1
+   },
+   "pes": {
+    "x": 0.225,
+    "z": 0.05,
+    "ponta": 28
+   }
+  },
+  "principais": [
+   "biceps",
+   "braquial",
+   "braquiorradial"
+  ],
+  "conjunto": [
+   "deltoide_frente",
+   "deltoide_lado",
+   "dorsal",
+   "abdomen0",
+   "abdomen1",
+   "abdomen2",
+   "reto_femoral",
+   "vasto_lateral",
+   "vasto_medial"
+  ],
+  "legenda": [
+   [
+    "principal",
+    "Principal: bíceps"
+   ],
+   [
+    "conjunto",
+    "Conjunto: ombros, dorsais, abdômen e coxas"
+   ]
+  ],
+  "etapas": [
+   {
+    "nome": "Pés",
+    "texto": "Afaste os pés na largura dos ombros.",
+    "pose": {
+     "altura": 0.963,
+     "quadril": [
+      0,
+      0,
+      0
+     ],
+     "tronco": [
+      2,
+      0,
+      0
+     ],
+     "cabeca": [
+      6,
+      0,
+      0
+     ],
+     "bracos": {
+      "braco": [
+       0.5,
+       -1,
+       0.0
+      ],
+      "antebraco": [
+       0.26,
+       -1,
+       0.24
+      ],
+      "escapula": [
+       0,
+       0,
+       0
+      ],
+      "punho": [
+       0,
+       5,
+       0
+      ],
+      "mao": 0.4
+     },
+     "pes": {
+      "x": 0.225,
+      "z": 0.05,
+      "ponta": 28
+     }
+    },
+    "musculos": [
+     "panturrilha",
+     "soleo",
+     "tibial"
+    ]
+   },
+   {
+    "nome": "Pernas",
+    "texto": "Dobre levemente os joelhos e contraia as pernas.",
+    "pose": {
+     "altura": 0.955,
+     "quadril": [
+      0,
+      0,
+      0
+     ],
+     "tronco": [
+      2,
+      0,
+      0
+     ],
+     "cabeca": [
+      6,
+      0,
+      0
+     ],
+     "bracos": {
+      "braco": [
+       0.5,
+       -1,
+       0.0
+      ],
+      "antebraco": [
+       0.26,
+       -1,
+       0.24
+      ],
+      "escapula": [
+       0,
+       0,
+       0
+      ],
+      "punho": [
+       0,
+       5,
+       0
+      ],
+      "mao": 0.4
+     },
+     "pes": {
+      "x": 0.225,
+      "z": 0.05,
+      "ponta": 28
+     }
+    },
+    "musculos": [
+     "reto_femoral",
+     "vasto_lateral",
+     "vasto_medial",
+     "panturrilha"
+    ]
+   },
+   {
+    "nome": "Tronco",
+    "texto": "Recolha o abdômen para elevar as costelas.",
+    "pose": {
+     "altura": 0.955,
+     "quadril": [
+      -3,
+      0,
+      0
+     ],
+     "tronco": [
+      -9,
+      0,
+      0
+     ],
+     "cabeca": [
+      16,
+      0,
+      0
+     ],
+     "bracos": {
+      "braco": [
+       0.5,
+       -1,
+       0.0
+      ],
+      "antebraco": [
+       0.26,
+       -1,
+       0.24
+      ],
+      "escapula": [
+       0,
+       0,
+       0
+      ],
+      "punho": [
+       0,
+       5,
+       0
+      ],
+      "mao": 0.4
+     },
+     "pes": {
+      "x": 0.225,
+      "z": 0.05,
+      "ponta": 28
+     }
+    },
+    "musculos": [
+     "abdomen0",
+     "abdomen1",
+     "abdomen2",
+     "abdomen3"
+    ]
+   },
+   {
+    "nome": "Braços",
+    "texto": "Suba os braços até ficarem paralelos ao chão. Feche os punhos, contraia os bíceps e leve os cotovelos um pouco à frente para abrir as dorsais.",
+    "pose": {
+     "altura": 0.955,
+     "quadril": [
+      -3,
+      0,
+      0
+     ],
+     "tronco": [
+      -9,
+      0,
+      0
+     ],
+     "cabeca": [
+      16,
+      0,
+      0
+     ],
+     "bracos": {
+      "braco": [
+       1,
+       0.1,
+       0.1
+      ],
+      "antebraco": [
+       -0.3,
+       1,
+       0.06
+      ],
+      "escapula": [
+       0,
+       0,
+       13
+      ],
+      "punho": [
+       -70,
+       14,
+       0
+      ],
+      "mao": 1
+     },
+     "pes": {
+      "x": 0.225,
+      "z": 0.05,
+      "ponta": 28
+     }
+    },
+    "musculos": [
+     "biceps",
+     "braquial",
+     "braquiorradial",
+     "dorsal"
+    ]
+   },
+   {
+    "nome": "Expressão corporal",
+    "texto": "Relaxe o rosto e sorria de um jeito convidativo, sem soltar a contração.",
+    "pose": {
+     "altura": 0.955,
+     "quadril": [
+      -3,
+      0,
+      0
+     ],
+     "tronco": [
+      -9,
+      0,
+      0
+     ],
+     "cabeca": [
+      8,
+      0,
+      0
+     ],
+     "bracos": {
+      "braco": [
+       1,
+       0.1,
+       0.1
+      ],
+      "antebraco": [
+       -0.3,
+       1,
+       0.06
+      ],
+      "escapula": [
+       0,
+       0,
+       13
+      ],
+      "punho": [
+       -70,
+       14,
+       0
+      ],
+      "mao": 1
+     },
+     "pes": {
+      "x": 0.225,
+      "z": 0.05,
+      "ponta": 28
+     }
+    },
+    "musculos": []
+   }
+  ]
+ }
+}
