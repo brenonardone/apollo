@@ -28,3 +28,11 @@ Cada mudança no branch `main` confere os dados e publica o app no GitHub Pages 
 O `sw.js` busca a versão da rede primeiro e usa a cópia guardada quando não há conexão. Arquivo novo do app entra na lista `ARQUIVOS`.
 
 O visual fica no `<style>` do `index.html`: cores, tamanhos, raios e altura de controle saem das variáveis em `:root`.
+
+## Imagens das poses
+
+- `data/figuras.json` descreve o boneco de cada pose e de cada passo, com a parte do corpo em destaque.
+- `figura.js` monta o boneco e o desenha em 3D no navegador.
+- `imagens/` guarda as versões paradas. Depois de mudar uma figura, rode `node scripts/gerar-imagens.mjs` (precisa do Playwright).
+
+As posições são aproximadas, feitas a partir do texto dos passos. "O pensador", "ritmo" e "música" não têm boneco.

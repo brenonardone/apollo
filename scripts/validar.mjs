@@ -1,8 +1,8 @@
 // Confere data/*.json. Uso: node scripts/validar.mjs
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const ler = (nome) => JSON.parse(readFileSync(new URL(`../data/${nome}.json`, import.meta.url)));
-const [poses, atletas, fontes] = ['poses', 'atletas', 'fontes'].map(ler);
+const [poses, atletas, fontes, bonecos] = ['poses', 'atletas', 'fontes', 'figuras'].map(ler);
 
 const NIVEIS = ['iniciante', 'medio', 'avancado'];
 const EPOCAS = ['pioneiros', 'era-de-ouro', 'anos-80-90', 'anos-2000-2010', 'atuais'];
@@ -10,6 +10,8 @@ const TIPOS = ['fazia_bem', 'ensina'];
 const GRUPOS = ['fundamentos', 'bodybuilding', 'classic-physique', 'mens-physique', 'apresentacao', 'feminino', 'rotina'];
 const CATEGORIAS = ['bodybuilding', '212', 'classic-physique', 'mens-physique',
   'womens-bodybuilding', 'womens-physique', 'figure', 'wellness', 'bikini'];
+const REGIOES = ['cabeca', 'ombros', 'peito', 'costas', 'lombar', 'tronco', 'abdomen', 'bracos', 'antebracos', 'maos',
+  'quadril', 'gluteos', 'coxas', 'posteriores', 'panturrilhas', 'pes'];
 const STATUS = ['confirmado', 'a confirmar'];
 const DICA_MAX = 120; // cerca de duas linhas no celular
 
@@ -64,6 +66,24 @@ for (const a of atletas) {
     exigir(TIPOS.includes(v.tipo), `${liga}: tipo inválido`);
     exigir(STATUS.includes(v.status), `${liga}: status inválido`);
     if (v.status === 'confirmado') fontesValidas([v.fonte].filter(Boolean), liga);
+  }
+}
+
+const figuraExiste = (f, onde) => {
+  const base = typeof f === 'string' ? f : f.base;
+  exigir(base === undefined || base in bonecos.figuras, `${onde}: figura inexistente "${base}"`);
+};
+for (const [id, f] of Object.entries(bonecos.figuras)) figuraExiste(f, `figura ${id}`);
+for (const [id, b] of Object.entries(bonecos.poses)) {
+  const onde = `boneco ${id}`;
+  exigir(idsPoses.has(id), `${onde}: pose inexistente`);
+  exigir(b.passos.length === poses.find((p) => p.id === id)?.passos.length, `${onde}: número de passos diferente da pose`);
+  exigir(existsSync(new URL(`../imagens/${id}.webp`, import.meta.url)), `${onde}: falta gerar a imagem`);
+  figuraExiste(b.principal, onde);
+  for (const passo of b.passos.filter(Boolean)) {
+    const [f, ...regioes] = passo;
+    if (f !== null && f !== '+pernas') figuraExiste(f, onde);
+    for (const r of regioes) exigir(REGIOES.includes(r), `${onde}: região inválida "${r}"`);
   }
 }
 

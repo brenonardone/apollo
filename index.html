@@ -82,6 +82,24 @@ select:focus { outline: 0; border-color: var(--accent); border-radius: var(--r);
 .medio { background: var(--laranja-flor); }
 .avancado { background: var(--vermelho-frio); color: var(--branco-egipcio); }
 
+/* Cada arquivo é uma tira de quadros 4:5; --q escolhe qual aparece. */
+.quadro { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: var(--q, 0%) 0; }
+.lista a:has(.quadro) { grid-template-columns: 64px minmax(0, 4fr) 90px minmax(0, 7fr); align-items: center; }
+.visor { max-width: 360px; margin: 12px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.visor canvas { display: block; width: 100%; aspect-ratio: 4 / 5; cursor: grab; touch-action: pan-y; }
+.visor [hidden] { display: none; }
+.visor label { display: block; padding: 8px 12px; border-top: 1px solid var(--line); }
+.visor input { display: block; width: 100%; height: var(--h-ctl); margin: 0; accent-color: var(--accent); }
+.passos { padding: 0; list-style: none; counter-reset: passo; }
+.passos li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; margin: 0; padding: 8px 0; counter-increment: passo; }
+.passos li + li { border-top: 1px solid var(--line); }
+.passos p { grid-column: 2; margin: 0; }
+.passos p::before { content: counter(passo) ". "; font-weight: 600; }
+.passos button { padding: 0; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r); overflow: hidden; cursor: pointer; }
+.passos button:hover { background: var(--surface2); }
+.passos button[aria-pressed="true"] { border-color: var(--accent); }
+.passos button:focus-visible { border-radius: var(--r); }
+
 article { max-width: 760px; }
 article > p { max-width: 72ch; margin: 6px 0; }
 article h2 { margin: 8px 0 4px; font-size: var(--t-h1); font-weight: 600; line-height: 1.25; letter-spacing: -.012em; }
@@ -108,6 +126,8 @@ li { margin: 4px 0; overflow-wrap: anywhere; }
   .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   select { font-size: 16px; } /* abaixo disso o iPhone dá zoom ao tocar */
   .lista a, .lista a:has(.nivel) { grid-template-columns: minmax(0, 1fr); padding: 10px 12px; }
+  .lista a:has(.quadro) { grid-template-columns: 72px minmax(0, 1fr); }
+  .lista .quadro { grid-row: 1 / span 3; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none; transition: none; } }
 </style>
@@ -116,6 +136,8 @@ li { margin: 4px 0; overflow-wrap: anywhere; }
 <header><h1>Apollo</h1><nav><a href="#/poses">Poses</a><a href="#/atletas">Atletas</a></nav></header>
 <main id="tela"><p>Carregando…</p></main>
 <script type="module">
+import { malha, quadros, visor } from './figura.js';
+
 const tela = document.getElementById('tela');
 const NOMES = {
   bodybuilding: 'Bodybuilding', 212: '212', 'classic-physique': 'Classic Physique', 'mens-physique': "Men's Physique",
@@ -138,7 +160,61 @@ const nivelHtml = (p) => `<span class="nivel ${p.nivel}">${NOMES[p.nivel]}</span
 const itens = (lista) => lista.map((x) => `<li>${esc(x)}</li>`).join('');
 const bloco = (titulo, corpo) => (corpo ? `<h3>${titulo}</h3>${corpo}` : '');
 
-let poses, atletas, fontes;
+let poses, atletas, fontes, figuras;
+let fecharVisor = () => {};
+const imagem = (id) => `imagens/${id}.webp`;
+const quadroHtml = (id, i, alt) => {
+  const total = quadros(figuras, id).length;
+  return `<img class="quadro" src="${imagem(id)}" alt="${esc(alt)}" loading="lazy" style="--q:${total > 1 ? (i / (total - 1)) * 100 : 0}%">`;
+};
+const passosHtml = (p) => {
+  const q = quadros(figuras, p.id);
+  if (!q.length) return `<ol>${itens(p.passos)}</ol>`;
+  return `<p class="suave">Em laranja, a parte do corpo que o passo trabalha. Toque na imagem para ver em 3D.</p><ol class="passos">${p.passos.map((t, i) =>
+    `<li>${q[i + 1] ? `<button type="button" data-quadro="${i + 1}" aria-pressed="false" aria-label="Ver o passo ${i + 1} em 3D">${quadroHtml(p.id, i + 1, '')}</button>` : ''}<p>${esc(t)}</p></li>`).join('')}</ol>`;
+};
+
+// Visor 3D da ficha. Sem WebGL2 fica a imagem parada.
+function abrirVisor(p) {
+  const q = quadros(figuras, p.id);
+  const caixa = tela.querySelector('.visor');
+  if (!caixa) return;
+  const canvas = caixa.querySelector('canvas');
+  const giro = caixa.querySelector('input');
+  const v = visor(canvas);
+  if (!v) return;
+  v.livre = true;
+  const prontas = {};
+  let aberto = true;
+  const mostrar = (i) => setTimeout(() => {
+    if (!aberto) return;
+    canvas.width = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2)) || 640;
+    canvas.height = canvas.width * 1.25;
+    v.mostrar(prontas[i] ??= malha(q[i].figura, q[i].destaque));
+  });
+  const girar = (g) => {
+    giro.value = ((((g + 180) % 360) + 360) % 360) - 180;
+    v.giro = (giro.value * Math.PI) / 180;
+    v.desenhar();
+  };
+  canvas.hidden = false;
+  caixa.querySelector('img').hidden = true;
+  caixa.querySelector('label').hidden = false;
+  giro.addEventListener('input', () => girar(+giro.value));
+  canvas.addEventListener('pointerdown', (e) => canvas.setPointerCapture(e.pointerId));
+  canvas.addEventListener('pointermove', (e) => { if (canvas.hasPointerCapture(e.pointerId)) girar(+giro.value + e.movementX * 0.6); });
+  for (const b of tela.querySelectorAll('[data-quadro]')) {
+    b.addEventListener('click', () => {
+      const ligado = b.getAttribute('aria-pressed') === 'true';
+      for (const o of tela.querySelectorAll('[data-quadro]')) o.setAttribute('aria-pressed', o === b && !ligado);
+      girar(0);
+      mostrar(ligado ? 0 : +b.dataset.quadro);
+      caixa.scrollIntoView({ block: 'nearest' });
+    });
+  }
+  mostrar(0);
+  fecharVisor = () => { aberto = false; v.fechar(); fecharVisor = () => {}; };
+}
 const fonteHtml = (id) => {
   const f = fontes[id];
   return `<li><a href="${esc(f.url)}">${esc(f.titulo)}</a> <span class="suave">${esc(f.veiculo)}, ${data(f.data)}. Acesso em ${data(f.acessado)}.</span></li>`;
@@ -175,7 +251,7 @@ function telaPoses(params) {
     { id: 'epoca', nome: 'Época', opcoes: opcoes(EPOCAS), passa: (p, v) => temAtleta(p, (a) => a.epoca === v) },
     { id: 'atleta', nome: 'Atleta', opcoes: comPose.map((a) => [a.id, a.nome]), passa: (p, v) => temAtleta(p, (a) => a.id === v) },
     { id: 'nivel', nome: 'Nível', opcoes: opcoes(NIVEIS), passa: (p, v) => p.nivel === v },
-  ], poses, GRUPOS, (p) => p.grupos[0], (p) => `<li><a href="#/pose/${p.id}"><h3>${esc(p.nome)}</h3><p class="suave">${nivelHtml(p)}${p.status ? ' · a confirmar' : ''}</p><p>${esc(p.resumo)}</p></a></li>`);
+  ], poses, GRUPOS, (p) => p.grupos[0], (p) => `<li><a href="#/pose/${p.id}">${figuras.poses[p.id] ? quadroHtml(p.id, 0, '') : ''}<h3>${esc(p.nome)}</h3><p class="suave">${nivelHtml(p)}${p.status ? ' · a confirmar' : ''}</p><p>${esc(p.resumo)}</p></a></li>`);
 }
 
 function telaAtletas(params) {
@@ -193,12 +269,14 @@ function telaPose(p) {
   tela.innerHTML = `<article><p><a class="botao voltar" href="#/poses">Todas as poses</a></p><h2>${esc(p.nome)}</h2>
     <p class="suave">${nivelHtml(p)} ${esc(p.nome_en)} · ${p.categorias.map((c) => NOMES[c]).join(', ')}${p.outros_nomes ? `<br>Também chamada de: ${esc(p.outros_nomes.join(', '))}` : ''}</p>
     <p>${esc(p.resumo)}</p>
-    ${bloco('Como fazer', p.passos.length && `<ol>${itens(p.passos)}</ol>`)}
+    ${figuras.poses[p.id] ? `<div class="visor">${quadroHtml(p.id, 0, `Boneco na pose ${p.nome}`)}<canvas hidden role="img" aria-label="Boneco 3D na pose ${esc(p.nome)}"></canvas><label hidden>Girar<input type="range" min="-180" max="180" value="0"></label></div><p class="suave">Boneco ilustrativo: a posição é aproximada.</p>` : ''}
+    ${bloco('Como fazer', p.passos.length && passosHtml(p))}
     ${bloco('Erros comuns', p.erros.length && `<ul>${itens(p.erros)}</ul>`)}
     ${bloco('Quem fazia bem', bem ? `<ul>${bem}</ul>` : '<p>A confirmar.</p>')}
     ${bloco('Quem ensina', ensina && `<ul>${ensina}</ul>`)}
     ${bloco('Na regra', `<p>${esc(p.regra)}</p>`)}
     ${confirmarHtml(p.a_confirmar)}${fontesHtml(p.fontes)}</article>`;
+  abrirVisor(p);
 }
 
 function telaAtleta(a) {
@@ -212,6 +290,7 @@ function telaAtleta(a) {
 }
 
 function desenhar() {
+  fecharVisor();
   const [caminho, busca] = (location.hash.slice(2) || 'poses').split('?');
   const [rota, id] = caminho.split('/');
   const params = new URLSearchParams(busca);
@@ -229,7 +308,7 @@ function desenhar() {
 }
 
 try {
-  [poses, atletas, fontes] = await Promise.all(['poses', 'atletas', 'fontes'].map(async (n) => {
+  [poses, atletas, fontes, figuras] = await Promise.all(['poses', 'atletas', 'fontes', 'figuras'].map(async (n) => {
     const r = await fetch(`data/${n}.json`);
     if (!r.ok) throw new Error(n);
     return r.json();
