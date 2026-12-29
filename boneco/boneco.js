@@ -1,7 +1,7 @@
 // Estátua 3D do Apollo: um corpo único com esqueleto, posado por direções de braços, pernas e tronco.
 // Eixos: y para cima, z para onde o atleta olha, x positivo é o lado esquerdo dele. Medidas em metros.
 import {
-  ACESFilmicToneMapping, AmbientLight, BackSide, BoxGeometry, CircleGeometry, Color, DirectionalLight, Euler, GLTFLoader, Matrix4, Mesh, MeshBasicMaterial,
+  ACESFilmicToneMapping, AmbientLight, BackSide, BoxGeometry, CircleGeometry, Color, DirectionalLight, LatheGeometry, Euler, GLTFLoader, Matrix4, Mesh, MeshBasicMaterial,
   MeshStandardMaterial, NearestFilter, NoColorSpace, OrbitControls, PCFShadowMap, PerspectiveCamera, PMREMGenerator, Quaternion, Scene,
   SRGBColorSpace, TextureLoader, Vector2, Vector3, WebGLRenderer,
 } from './three.min.js';
@@ -24,6 +24,7 @@ const levar = (e0, p0, e1, p1) => base(e1, p1).multiply(base(e0, p0).invert());
 function resolver(pose, rep) {
   const mundo = {};
   const pos = {};
+  let erguer = 0; // quanto os braços sobem, para juntar o deltoide
   let flexao = 0; // quanto os cotovelos dobram, para o pico do bíceps
   const { P, pai } = rep;
   const seguir = (nome, q) => {
@@ -87,6 +88,7 @@ function resolver(pose, rep) {
       f1 = reto.multiplyScalar(d).sub(u1).normalize();
       u1.normalize();
     } else [u1, f1] = [dir(b.braco), dir(b.antebraco)];
+    erguer += Math.min(1, Math.max(0, u1.clone().applyQuaternion(mundo.spine_03.clone().invert()).y + 0.45) / 0.55) / 2;
     flexao += (0.35 - u1.dot(f1)) / 1.1 / 2;
     const cheio = levar(u0, f0, u1, f1);
     const clav = mundo[n('clavicle')];
@@ -161,7 +163,9 @@ function resolver(pose, rep) {
   const pontos = ['head', 'hand_l', 'hand_r', 'middle_03_l', 'middle_03_r', 'foot_l', 'foot_r', 'calf_l', 'calf_r', 'lowerarm_l', 'lowerarm_r'].map((o) => [o, noPalco(pos[o])]);
   const topo = Math.max(...pontos.map(([o, p]) => p.y + (o === 'head' ? (pose.deitado ? 0.1 : 0.2) : 0.05)));
   const raio = Math.max(...pontos.map(([, p]) => Math.hypot(p.x, p.z))) + (pose.deitado ? 0.15 : 0);
-  return { ossos, flexao, topo, raio, pelve: noPalco(pos.pelvis).sub(pos.Root) };
+  // Raio do chão que a pose ocupa, para o pedestal.
+  const piso = Math.max(...pontos.map(([, p]) => (p.y < 0.4 ? Math.hypot(p.x, p.z) : 0)));
+  return { ossos, flexao, erguer, piso, topo, raio, pelve: noPalco(pos.pelvis).sub(pos.Root) };
 }
 
 function repouso(corpo) {
@@ -198,11 +202,12 @@ function estudio(renderer) {
     m.lookAt(0, 0, 0);
     cena.add(m);
   };
-  painel('#f8f1de', 9, [2.2, 4.5, 0.1], [-5.4, 2, 1.6]);
-  painel('#f8f1de', 0.7, [1.2, 5, 0.1], [5.2, 1, 1.5]);
-  painel('#ffc61a', 5, [1, 5, 0.1], [4, 1.5, -4.4]);
-  painel('#f8f1de', 6, [1, 5, 0.1], [-4, 1.5, -4.4]);
-  painel('#f8f1de', 1.6, [3, 1.5, 0.1], [-1, 5.6, 0.5]);
+  // Simétrico em meia-volta: a estátua fica bem iluminada de qualquer lado.
+  for (const k of [1, -1]) {
+    painel('#fff1da', 11, [1.5, 3.4, 0.1], [-4.2 * k, 3, 3.4 * k]);
+    painel('#f8f1de', 1.1, [0.8, 4.5, 0.1], [4.8 * k, 1.2, 2.6 * k]);
+  }
+  painel('#fff1da', 5, [2.6, 0.9, 0.1], [0, 5.6, 0.01]);
   const gerador = new PMREMGenerator(renderer);
   const { texture } = gerador.fromScene(cena, 0.03);
   gerador.dispose();
@@ -210,12 +215,21 @@ function estudio(renderer) {
 }
 
 function bronze(texturas, uniformes) {
-  const m = new MeshStandardMaterial({ color: '#8a5f42', metalness: 0.9, roughness: 0.38, normalMap: texturas.relevo, normalScale: new Vector2(1, 1), envMapIntensity: 0.9 });
+  const m = new MeshStandardMaterial({ color: '#80604a', metalness: 0.94, roughness: 0.36, normalMap: texturas.relevo, normalScale: new Vector2(1, 1), envMapIntensity: 0.9 });
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uniformes);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRepouso;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRepouso = position;');
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>
+        varying vec3 vRepouso;
         uniform sampler2D mapa, musculos;
+        float acaso(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+        float mancha(vec3 x) {
+          vec3 i = floor(x), f = fract(x);
+          f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(mix(acaso(i), acaso(i + vec3(1, 0, 0)), f.x), mix(acaso(i + vec3(0, 1, 0)), acaso(i + vec3(1, 1, 0)), f.x), f.y),
+            mix(mix(acaso(i + vec3(0, 0, 1)), acaso(i + vec3(1, 0, 1)), f.x), mix(acaso(i + vec3(0, 1, 1)), acaso(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+        }
         uniform float destaque[64];
         uniform float mostrar, contrair, bermuda;
         uniform vec3 corPrincipal, corConjunto, corSunga;
@@ -230,7 +244,7 @@ function bronze(texturas, uniformes) {
           }
           return r;
         }
-        float sulco, tecido; vec2 foco;`)
+        float sulco, tecido, patina; vec2 foco;`)
       .replace('#include <map_fragment>', `
         vec4 dadosPele = texture2D(mapa, vNormalMapUv);
         foco = marca(vNormalMapUv);
@@ -238,13 +252,15 @@ function bronze(texturas, uniformes) {
         float crista = smoothstep(0.5, 0.2, dadosPele.r);
         tecido = max(smoothstep(0.49, 0.53, dadosPele.g) * (1.0 - bermuda), smoothstep(0.49, 0.53, dadosPele.b) * bermuda);
         float tensao = contrair * foco.x;
-        diffuseColor.rgb *= mix(1.0, 0.3, sulco * (1.0 + tensao * 0.3));
-        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.35, crista);
+        // Pátina: o bronze escurece nas dobras e em manchas largas, e fica polido nas partes altas.
+        patina = clamp(sulco * (0.75 + tensao * 0.25) + (mancha(vRepouso * 9.0) * 0.6 + mancha(vRepouso * 31.0) * 0.4 - 0.45) * 0.9, 0.0, 1.0);
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.42, 0.42, 0.46), patina);
+        diffuseColor.rgb *= 1.0 + 0.28 * crista * (1.0 - patina);
         diffuseColor.rgb = mix(diffuseColor.rgb, corPrincipal * mix(1.0, 0.45, sulco), foco.x * mostrar * 0.8);
         diffuseColor.rgb = mix(diffuseColor.rgb, corConjunto * mix(1.0, 0.45, sulco), foco.y * mostrar * 0.55);
         diffuseColor.rgb = mix(diffuseColor.rgb, corSunga, tecido);`)
       .replace('#include <roughnessmap_fragment>', `
-        float roughnessFactor = mix(roughness + sulco * 0.25 - contrair * foco.x * 0.06, 0.95, tecido);`)
+        float roughnessFactor = mix(roughness + sulco * 0.18 + patina * 0.14 + (mancha(vRepouso * 140.0) - 0.5) * 0.1 - contrair * foco.x * 0.06, 0.95, tecido);`)
       .replace('#include <metalnessmap_fragment>', `
         float metalnessFactor = mix(mix(metalness, 0.35, max(foco.x, foco.y) * mostrar), 0.0, tecido);`)
       .replace('#include <normal_fragment_maps>', `
@@ -252,7 +268,7 @@ function bronze(texturas, uniformes) {
         mapN.xy *= normalScale * (1.0 + contrair * foco.x * 0.9) * (1.0 - tecido * bermuda * 0.9);
         normal = normalize(tbn * mapN);`)
       .replace('#include <aomap_fragment>', `#include <aomap_fragment>
-        float fecho = 1.0 - sulco * 0.75 * (1.0 - tecido);
+        float fecho = 1.0 - sulco * 0.6 * (1.0 - tecido);
         reflectedLight.indirectSpecular *= fecho;
         reflectedLight.indirectDiffuse *= fecho;`);
   };
@@ -269,7 +285,18 @@ async function lerCorpo(endereco) {
   return new Response(new Blob([dados]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 }
 
-const suave = (t) => t * t * (3 - 2 * t);
+const suave = (t) => t * t * t * (t * (6 * t - 15) + 10);
+const PARTES = [[/^(Root|pelvis|thigh|calf|foot|ball)/, 0, 0.8], [/^(spine|clavicle)/, 0.06, 0.88], [/^(neck|head)/, 0.16, 1], [/^(upperarm)/, 0.08, 0.92], [/./, 0.14, 1]];
+// Quem estava com a mão na cabeça ou na outra mão solta primeiro o antebraço e a mão, para não raspar no corpo.
+const SOLTAR = [[/^(lowerarm|hand|thumb|index|middle|ring|pinky)/, 0, 0.84], [/^upperarm/, 0.16, 1]];
+const trecho = (g, de, ate) => suave(Math.min(1, Math.max(0, (g - de) / (ate - de))));
+const parte = (g, nome, solta) => {
+  const t = trecho(g, ...PARTES.find(([r]) => r.test(nome)).slice(1));
+  const s = solta && SOLTAR.find(([r]) => r.test(nome));
+  if (!s) return t;
+  const antes = trecho(g, ...s.slice(1));
+  return antes + (t - antes) * trecho(g, 0.35, 0.65);
+};
 const VISTAS = { frente: 0, lado: 90, costas: 180 };
 
 export async function criarBoneco(canvas, { corpo: tipo = 'homem', roupa = 'sunga', aoMudarVista } = {}) {
@@ -304,7 +331,7 @@ export async function criarBoneco(canvas, { corpo: tipo = 'homem', roupa = 'sung
   const rep = repouso(corpo);
   const uniformes = {
     mapa: { value: mapa }, musculos: { value: musculos }, destaque: { value: new Float32Array(64) }, mostrar: { value: 0 }, contrair: { value: 0 }, bermuda: { value: roupa === 'bermuda' ? 1 : 0 },
-    corPrincipal: { value: new Color('#ff7a1f') }, corConjunto: { value: new Color('#ffc61a') }, corSunga: { value: new Color('#2a1216') },
+    corPrincipal: { value: new Color('#ff7a1f') }, corConjunto: { value: new Color('#ffc61a') }, corSunga: { value: new Color('#170a0d') },
   };
   corpo.material.dispose();
   corpo.material = bronze({ relevo }, uniformes);
@@ -318,31 +345,48 @@ export async function criarBoneco(canvas, { corpo: tipo = 'homem', roupa = 'sung
   if (roupa === 'bermuda') influencia[forma.bermuda] = 1;
   const donos = corpo.geometry.attributes._musculo;
 
-  const chave = new DirectionalLight('#fff0d8', 4.2);
-  chave.position.set(-3.6, 2.9, 1.3);
-  chave.castShadow = true;
-  chave.shadow.mapSize.set(1024, 1024);
-  Object.assign(chave.shadow.camera, { left: -1.3, right: 1.3, top: 1.4, bottom: -1.4, near: 1, far: 9 });
-  chave.shadow.radius = 5;
-  chave.shadow.bias = -0.0006;
-  chave.shadow.normalBias = 0.012;
-  const contra = new DirectionalLight('#ffd9a0', 5);
-  contra.position.set(2.6, 2.2, -3);
-  const contra2 = new DirectionalLight('#f8f1de', 3);
-  contra2.position.set(-2.4, 1.6, -3);
-  const luzes = [chave, contra, contra2];
-  for (const l of luzes) { l.target.position.set(0, 0.9, 0); cena.add(l, l.target); }
-  cena.add(new AmbientLight('#cdb9a6', 0.25));
-
-  const palco = new Mesh(new CircleGeometry(4.5, 64), new MeshStandardMaterial({ color: '#241317', roughness: 0.85, metalness: 0.1, envMapIntensity: 0.15, transparent: true }));
-  palco.material.onBeforeCompile = (s) => {
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vChao;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvChao = position.xy;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vChao;')
-      .replace('#include <opaque_fragment>', 'diffuseColor.a = 1.0 - smoothstep(0.2, 1.9, length(vChao));\n#include <opaque_fragment>');
+  // Luz fixa de galeria: dois refletores opostos. Quem dá a volta na estátua sempre vê um de frente e o outro no contorno.
+  const refletor = (cor, forca, onde) => {
+    const l = new DirectionalLight(cor, forca);
+    l.position.set(...onde);
+    l.target.position.set(0, 0.9, 0);
+    l.castShadow = true;
+    l.shadow.mapSize.set(1024, 1024);
+    Object.assign(l.shadow.camera, { left: -1.4, right: 1.4, top: 1.5, bottom: -1.5, near: 1, far: 8 });
+    l.shadow.radius = 4;
+    l.shadow.bias = -0.0006;
+    l.shadow.normalBias = 0.012;
+    cena.add(l, l.target);
   };
-  palco.rotation.x = -Math.PI / 2;
-  palco.receiveShadow = true;
-  cena.add(palco);
+  refletor('#ffeed4', 4.6, [-2.1, 4.6, 2.6]);
+  refletor('#ffe6c2', 4.6, [2.1, 4.6, -2.6]);
+  cena.add(new AmbientLight('#cdb9a6', 0.2));
+  // As luzes não se movem: a sombra só é refeita quando a pose muda.
+  renderer.shadowMap.autoUpdate = false;
+
+  // Pedestal de pedra escura; o topo é o chão da estátua. "pisos" escurece onde o corpo encosta.
+  const pisos = { value: Array.from({ length: 8 }, () => new Vector3(0, 9, 0)) };
+  const pedra = (luz) => {
+    const m = new MeshStandardMaterial({ color: '#1d1516', roughness: 0.5, metalness: 0, envMapIntensity: 0.35, transparent: true });
+    m.onBeforeCompile = (s) => {
+      s.uniforms.pisos = pisos;
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vChao;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvChao = (modelMatrix * vec4(position, 1.0)).xyz;');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vChao;\nuniform vec3 pisos[8];')
+        .replace('#include <opaque_fragment>', luz
+          ? `float perto = 0.0;
+             for (int i = 0; i < 8; i++) perto += exp(-dot(vChao.xz - pisos[i].xz, vChao.xz - pisos[i].xz) / 0.012) * exp(-max(pisos[i].y, 0.0) * 14.0);
+             outgoingLight *= (1.0 - 0.75 * min(perto, 1.0)) * (vChao.y > -0.004 ? 1.0 : 0.55);
+             #include <opaque_fragment>`
+          : 'outgoingLight *= 0.6;\ndiffuseColor.a = (1.0 - smoothstep(0.6, 2.2, length(vChao.xz)));\n#include <opaque_fragment>');
+    };
+    return m;
+  };
+  const perfil = [[0, 0], [0.985, 0], [0.995, -0.003], [1, -0.01], [1, -0.14]].map((p) => new Vector2(...p));
+  const pedestal = new Mesh(new LatheGeometry(perfil.reverse(), 96), pedra(true));
+  const chao = new Mesh(new CircleGeometry(4.5, 64), pedra(false));
+  chao.rotation.x = -Math.PI / 2;
+  chao.position.y = -0.14;
+  for (const m of [pedestal, chao]) { m.receiveShadow = true; cena.add(m); }
 
   const camera = new PerspectiveCamera(26, 1, 0.1, 30);
   const controle = new OrbitControls(camera, canvas);
@@ -361,12 +405,12 @@ export async function criarBoneco(canvas, { corpo: tipo = 'homem', roupa = 'sung
   let quadro = 0;
   const animacoes = new Set();
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
-  const animar = (ms, passo) => {
+  const animar = (ms, passo, curva = suave) => {
     if (calmo.matches) ms = 0;
     const inicio = performance.now();
     const a = (agora) => {
       const t = ms ? Math.min(1, Math.max(0, (agora - inicio) / ms)) : 1;
-      passo(suave(t));
+      passo(curva(t));
       if (t === 1) animacoes.delete(a);
     };
     animacoes.add(a);
@@ -378,10 +422,6 @@ export async function criarBoneco(canvas, { corpo: tipo = 'homem', roupa = 'sung
     if (!vivo) return;
     for (const a of [...animacoes]) a(agora);
     const mexeu = controle.update();
-    // As luzes acompanham a câmera: a definição aparece em qualquer lado.
-    const g = controle.getAzimuthalAngle();
-    luzes.forEach((l, i) => l.position.copy([[-3.6, 2.9, 1.3], [2.6, 2.2, -3], [-2.4, 1.6, -3]].map(v3)[i]).applyAxisAngle(new Vector3(0, 1, 0), g));
-    cena.environmentRotation.y = g;
     renderer.render(cena, camera);
     if (mexeu || animacoes.size) pedir();
   }
@@ -399,7 +439,7 @@ export async function criarBoneco(canvas, { corpo: tipo = 'homem', roupa = 'sung
   };
   canvas.addEventListener('keydown', teclas);
 
-  const afastamento = () => Math.max(quadroH / 2, quadroL / 2 / camera.aspect) / Math.tan((camera.fov / 2) * GRAU) + 0.25;
+  const afastamento = () => Math.max(quadroH / 2, quadroL / 2 / camera.aspect) / Math.tan((camera.fov / 2) * GRAU) + quadroL * 0.28;
   const medir = () => {
     const { clientWidth: l, clientHeight: h } = canvas;
     if (!l || !h) return;
@@ -421,6 +461,14 @@ export async function criarBoneco(canvas, { corpo: tipo = 'homem', roupa = 'sung
   let mexendo;
   const pelve = corpo.skeleton.bones.find((o) => o.name === 'pelvis');
   const apoios = corpo.skeleton.bones.filter((o) => /^(ball|foot|calf)_/.test(o.name));
+  const contatos = corpo.skeleton.bones.filter((o) => /^(ball|foot|calf|hand)_/.test(o.name));
+  const marcarSombra = () => {
+    contatos.forEach((o, i) => {
+      const p = pisos.value[i].setFromMatrixPosition(o.matrixWorld);
+      p.y -= /^foot/.test(o.name) ? 0.09 : /^calf/.test(o.name) ? 0.06 : 0.03;
+    });
+    renderer.shadowMap.needsUpdate = true;
+  };
   const apoio = () => {
     raiz.updateMatrixWorld(true);
     return Math.min(...apoios.map((o) => o.matrixWorld.elements[13]));
@@ -430,20 +478,23 @@ export async function criarBoneco(canvas, { corpo: tipo = 'homem', roupa = 'sung
     // "palco" é a pose usada no enquadramento, ou uma lista para caber todas; sem ela, vale a própria pose.
     // "meio" é uma pose por perto da qual o movimento passa, sem parar nela.
     pose(pose, { ms = 900, palco: base = pose, meio } = {}) {
-      const { ossos, pelve: destino, flexao } = resolver(pose, rep);
+      const { ossos, pelve: destino, flexao, erguer } = resolver(pose, rep);
       const via = meio && resolver(meio, rep);
       const quadros = [base].flat().map((p) => resolver(p, rep));
-      const [topo, raio] = ['topo', 'raio'].map((k) => Math.max(...quadros.map((q) => q[k])));
+      const [topo, raio, piso] = ['topo', 'raio', 'piso'].map((k) => Math.max(...quadros.map((q) => q[k])));
       const inicio = corpo.skeleton.bones.map((o) => o.quaternion.clone());
       const de = pelve.position.clone();
       const entre = new Quaternion();
-      const mover = (t) => {
+      // As partes não chegam juntas: pernas e quadril puxam, o tronco segue e as mãos fecham o movimento.
+      const mover = (g) => {
         corpo.skeleton.bones.forEach((o, i) => {
           const fim = ossos[o.name];
           if (!fim) return;
+          const t = parte(g, o.name, meio?.solta);
           if (via) o.quaternion.slerpQuaternions(inicio[i], via.ossos[o.name], t).slerp(entre.slerpQuaternions(via.ossos[o.name], fim, t), t);
           else o.quaternion.slerpQuaternions(inicio[i], fim, t);
         });
+        const t = parte(g, 'pelvis');
         if (via) pelve.position.lerpVectors(de, via.pelve, t).lerp(new Vector3().lerpVectors(via.pelve, destino, t), t);
         else pelve.position.lerpVectors(de, destino, t);
       };
@@ -451,26 +502,33 @@ export async function criarBoneco(canvas, { corpo: tipo = 'homem', roupa = 'sung
       const chao0 = apoio();
       mover(1);
       const chao1 = apoio();
-      const alvos = { flexao: Math.max(0, Math.min(1, flexao)), vacuo: pose.vacuo ?? 0, dorsal: pose.dorsal ?? 0 };
-      const formas = Object.entries(alvos).map(([k, v]) => [forma[k], influencia[forma[k]], v]);
+      const alvos = { flexao: Math.max(0, Math.min(1, flexao)), vacuo: pose.vacuo ?? 0, dorsal: pose.dorsal ?? 0, erguer };
+      const formas = Object.entries(alvos).filter(([k]) => k in forma).map(([k, v]) => [forma[k], influencia[forma[k]], v]);
       const [h0, l0, y0] = [quadroH, quadroL, controle.target.y];
-      const h1 = Math.max(1.5, topo + 0.12);
+      const h1 = Math.max(1.5, topo + 0.24);
+      const p0 = pedestal.scale.x;
+      const p1 = Math.max(0.62, piso + 0.27);
       const l1 = Math.max(1.5, raio * 2 + 0.2);
       animacoes.delete(mexendo);
       mover(0);
-      mexendo = animar(ms, (t) => {
-        mover(t);
-        if (t < 1 && !pose.deitado) pelve.position.y += chao0 + (chao1 - chao0) * t - apoio();
+      mexendo = animar(ms, (g) => {
+        mover(g);
+        const t = suave(g);
+        if (g < 1 && !pose.deitado) pelve.position.y += chao0 + (chao1 - chao0) * t - apoio();
+        raiz.updateMatrixWorld(true);
+        marcarSombra();
         for (const [i, a, b] of formas) influencia[i] = a + (b - a) * t;
+        const p = p0 + (p1 - p0) * t;
+        pedestal.scale.set(p, 1, p);
         const antes = controle.target.y;
-        controle.target.y = y0 + ((h1 - 0.22) / 2 - y0) * t;
+        controle.target.y = y0 + ((h1 - 0.34) / 2 - y0) * t;
         camera.position.y += controle.target.y - antes;
         quadroH = h0 + (h1 - h0) * t;
         quadroL = l0 + (l1 - l0) * t;
         const nova = afastamento();
         camera.position.sub(controle.target).multiplyScalar(nova / distancia).add(controle.target);
         distancia = nova;
-      });
+      }, (g) => g);
     },
     // principais e conjunto são nomes de músculos; o contrair só age nos principais.
     musculos(principais, conjunto = []) {
@@ -487,7 +545,7 @@ export async function criarBoneco(canvas, { corpo: tipo = 'homem', roupa = 'sung
     },
     contrair(liga) {
       const de = uniformes.contrair.value;
-      animar(450, (t) => { uniformes.contrair.value = influencia[0] = de + (liga - de) * t; });
+      animar(450, (t) => { uniformes.contrair.value = influencia[0] = de + (liga - de) * t; renderer.shadowMap.needsUpdate = true; });
     },
     destacar(liga) {
       const de = uniformes.mostrar.value;

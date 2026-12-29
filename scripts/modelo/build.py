@@ -76,7 +76,7 @@ N=normais(Vn,T)
 # pico do bíceps: cresce com o cotovelo dobrado
 q=V.copy();q[:,0]=np.abs(q[:,0]);cb1=[x for x in M if x[0]=='biceps'][0][6]
 pc=(cb1[0][len(cb1[0])//2]+cb1[1][len(cb1[1])//2])/2;ax=cb1[0][-1]-cb1[0][0];ax/=np.linalg.norm(ax);dd=q-pc;al=dd@ax;ra=np.linalg.norm(dd-al[:,None]*ax,axis=1)
-pico=(.012 if MULHER else .024)*np.exp(-(al/.05)**2)*np.exp(-(ra/.036)**2)*np.clip((N0*[1,1,1])@np.array([0,0,1])*1.2+.25,0,1)*smooth(.5,.9,K.braco)
+pico=(.012 if MULHER else .028)*np.exp(-(al/.05)**2)*np.exp(-(ra/.036)**2)*np.clip((N0*[1,1,1])@np.array([0,0,1])*1.2+.25,0,1)*smooth(.5,.9,K.braco)
 Vf=Vn+N0*alisa(pico,3)[:,None];Nf=normais(Vf,T)
 Vc=Vn+N0*(1.9*cb)[:,None];Nc=normais(Vc,T)
 # deformações extras: vacuum, dorsais abertas e bermuda
@@ -85,7 +85,12 @@ va=np.exp(-((qm[:,1]-.285)/.075)**2)*np.exp(-(qm[:,0]/.12)**4)*fre*tro
 Vv=Vn+alisa(va,4)[:,None]*np.stack([-V[:,0]*.12,.004+0*va,-.055+0*va],1);Nv=normais(Vv,T)
 la=np.exp(-((qm[:,1]-.44)/.085)**2)*smooth(.07,.17,np.abs(qm[:,0]))*tro*np.clip(1.15-N0[:,2],0,1)
 Vd=Vn+alisa(la,6)[:,None]*np.stack([np.sign(V[:,0])*.034,0*la,.006+0*la],1);Nd=normais(Vd,T)
-extras=[('contrair',Vc,Nc),('flexao',Vf,Nf),('vacuo',Vv,Nv),('dorsal',Vd,Nd)]
+# braço erguido: o deltoide se junta em volta da articulação e aparece como uma bola
+db=np.zeros(len(V))
+for nm,k in(('deltoide_frente',.9),('deltoide_lado',1.),('deltoide_tras',.8)):
+    c=[x for x in M if x[0]==nm][0][6][0];db=np.maximum(db,k*np.exp(-(dist(q,c)/.034)**2))
+db=alisa(db*smooth(.15,.5,K.braco)*(1-axila(V))*np.clip(N0[:,1]*1.6+.9,0,1),6);Ve=Vn+N0*(.021*db)[:,None];Ne=normais(Ve,T)
+extras=[('contrair',Vc,Nc),('flexao',Vf,Nf),('vacuo',Vv,Nv),('dorsal',Vd,Nd),('erguer',Ve,Ne)]
 if not MULHER:
     bm=bermuda(V)*1.;dentro=smooth(-.004,.006,np.where(K.braco>.2,-1,bm));L_=V.copy()
     for _ in range(25):L_=L_+.6*dentro[:,None]*(media(L_)-L_)
@@ -114,7 +119,7 @@ if len(sys.argv)>1:
         with ProcessPoolExecutor(4) as ex:r=list(ex.map(campo,[q[j] for j in k],[aa[j] for j in k],[M]*16))
         return [np.concatenate(x) for x in zip(*r)]
     r0=np.cross(n0,[0,1,0.01]);r0/=np.linalg.norm(r0,axis=1,keepdims=True);r1=np.cross(n0,r0);ep=.0012
-    H0,_,ID=par(p);Hs=[par(p+s*ep*d)[0] for d in(r0,r1) for s in(1,-1)]
+    FINO[0]=True;FINO[1]=veias(K);H0,_,ID=par(p);Hs=[par(p+s*ep*d)[0] for d in(r0,r1) for s in(1,-1)]
     g=((Hs[0]-Hs[1])/(2*ep))[:,None]*r0+((Hs[2]-Hs[3])/(2*ep))[:,None]*r1
     sd=np.where(aa[:,1]>.3,-1,sunga(p));bd=np.where(aa[:,1]>.3,-1,bermuda(p));tec=smooth(-.001,.004,sd)[:,None];sm=1-np.isin(ID,[-1])*0
     # sob a sunga só sobra o volume, sem sulcos finos

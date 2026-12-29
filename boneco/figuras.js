@@ -72,6 +72,7 @@ export function passagem(de, para) {
   const avanco = (pe) => (pe.joelho ? { x: pe.x, z: pe.z * 0.8, ponta: 0, calcanhar: 50 } : pe);
   return {
     ...tronco,
+    solta: lados(de).some((b) => b.em),
     giro: (de.giro ?? 0) + giro / 2,
     ...(deJoelhos ? { pe_e: avanco(deJoelhos.pe_e), pe_d: avanco(deJoelhos.pe_d), altura: undefined, estica: 0.93 }
       : { pe_e: gira && giro > 0 ? ar : chao, pe_d: gira && giro < 0 ? ar : chao }),

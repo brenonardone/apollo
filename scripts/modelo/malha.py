@@ -2,11 +2,11 @@ from base import *;from glb import *
 MD='macrodetails/'
 MIX=[(MD+'universal-male-young-maxmuscle-averageweight',1),(MD+'caucasian-male-young',.5),(MD+'african-male-young',.5),
  (MD+'proportions/male-young-maxmuscle-averageweight-idealproportions',1),
- ('torso/torso-vshape-incr',.65),('torso/torso-muscle-dorsi-incr',.85),('torso/torso-muscle-pectoral-incr',.75),('torso/measure-shoulder-dist-incr',.7),
- ('torso/measure-waist-circ-decr',.75),('torso/measure-hips-circ-decr',.25),('stomach/stomach-tone-incr',.6),
- ('buttocks/buttocks-volume-incr',.3),('neck/neck-scale-horiz-incr',1.3),('neck/neck-scale-depth-incr',.9)]
+ ('torso/torso-vshape-incr',.55),('torso/torso-muscle-dorsi-incr',.6),('torso/torso-muscle-pectoral-incr',.75),('torso/measure-shoulder-dist-incr',.7),
+ ('torso/measure-waist-circ-decr',.55),('torso/measure-hips-circ-decr',.25),('stomach/stomach-tone-incr',.6),
+ ('buttocks/buttocks-volume-incr',.3),('neck/neck-scale-horiz-incr',.8),('neck/neck-scale-depth-incr',.6)]
 for s in 'lr':
-    MIX+=[(f'arms/{s}-upperarm-shoulder-muscle-incr',1.1),(f'arms/{s}-upperarm-muscle-incr',1.6),(f'arms/{s}-lowerarm-muscle-incr',1.1),
+    MIX+=[(f'arms/{s}-upperarm-shoulder-muscle-incr',1.5),(f'arms/{s}-upperarm-muscle-incr',1.95),(f'arms/{s}-lowerarm-muscle-incr',1.4),
           (f'legs/{s}-upperleg-muscle-incr',1.2),(f'legs/{s}-lowerleg-muscle-incr',1.2)]
 import os
 MULHER=os.environ.get('CORPO')=='mulher'
