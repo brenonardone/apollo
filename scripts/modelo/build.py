@@ -64,7 +64,9 @@ def sunga(p):
         yb=bico[1]-.05;faixa=np.where(tronco,.009-np.abs(p[:,1]-yb),-1)
         taca=np.where((p[:,2]>0)&tronco,.07-np.linalg.norm((z-bico-[-.002,-.006,0])*[1,.95,.45],axis=1),-1)
         pescoco=P[nomes.index('neck_01')]+[.05,.01,0];alca=np.where(p[:,2]>-.02,.006-seg(z*[1,1,.0],[bico[0],bico[1]+.03,0],[pescoco[0],pescoco[1],0]),-1)
-        alca=np.where(p[:,1]>bico[1],alca,-1);r=np.maximum.reduce([r,faixa,taca,alca])
+        alca=np.where(p[:,1]>bico[1],alca,-1)
+        # a alça dá a volta na nuca
+        nuca=.006-abs(p[:,1]-(pescoco[1]+.25*(pescoco[2]-p[:,2])));alca=np.maximum(alca,np.where((p[:,2]<pescoco[2]+.02)&(abs(p[:,0])<.075),nuca,-1));r=np.maximum.reduce([r,faixa,taca,alca])
     return r
 def bermuda(p):
     q=MP.volta(p);return np.where(np.abs(q[:,0])>.34,-1,np.minimum(.178-q[:,1],q[:,1]+.2))

@@ -36,10 +36,10 @@ def construir(extra=()):
             x=(p-np.array(c))/np.array(q);k=np.linalg.norm(x,axis=1);return (k-1)*min(q)
         def un(a,b,k):h=np.clip(.5+.5*(b-a)/k,0,1);return b*(1-h)+a*h-k*h*(1-h)
         p=p.copy();p[:,0]=np.abs(p[:,0])
-        m=un(el((0,.892,.012),(.076,.076,.095)),el((0,.835,.052),(.06,.074,.062)),.03)          # crânio e face
-        a,b=np.array([.013,.783,.09]),np.array([.049,.812,.03]);x=b-a;t=np.clip((p-a)@x/(x@x),0,1);m=un(m,np.linalg.norm(p-a-t[:,None]*x,axis=1)-(.0185-.005*t),.035) # queixo e mandíbula
-        A=np.array([0,.70,.039]);X=np.array([0,.15,-.037]);t=np.clip((p-A)@X/(X@X),0,1);c=np.linalg.norm((p-A-t[:,None]*X)*[1,1,1.05],axis=1)-(.062-.012*t)
-        k=.012+.05*(1-smooth(-.01,.05,p[:,2]));h=np.clip(.5+.5*(c-m)/k,0,1);return c*(1-h)+m*h-k*h*(1-h)
+        m=un(el((0,.892,.012),(.076,.076,.095)),el((0,.835,.052),(.056 if MULHER else .06,.074,.062)),.03)          # crânio e face
+        a,b=np.array([.013,.783,.09]),np.array([.041 if MULHER else .049,.815 if MULHER else .812,.03]);x=b-a;t=np.clip((p-a)@x/(x@x),0,1);m=un(m,np.linalg.norm(p-a-t[:,None]*x,axis=1)-(.0185-.005*t),.035) # queixo e mandíbula
+        A=np.array([0,.70,.036 if MULHER else .039]);X=np.array([0,.15,-.03 if MULHER else -.037]);t=np.clip((p-A)@X/(X@X),0,1);c=np.linalg.norm((p-A-t[:,None]*X)*[1,1,1.05],axis=1)-(.0515-.002*t if MULHER else .062-.012*t)
+        k=(.026 if MULHER else .012)+.05*(1-smooth(-.01,.05,p[:,2]));h=np.clip(.5+.5*(c-m)/k,0,1);return c*(1-h)+m*h-k*h*(1-h)
     def R(D):
         t=np.full(len(D),.02)
         for _ in range(60):t=t-sd(H+D*t[:,None])*.7

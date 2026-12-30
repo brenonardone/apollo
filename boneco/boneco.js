@@ -288,14 +288,17 @@ async function lerCorpo(endereco) {
 const suave = (t) => t * t * t * (t * (6 * t - 15) + 10);
 const PARTES = [[/^(Root|pelvis|thigh|calf|foot|ball)/, 0, 0.8], [/^(spine|clavicle)/, 0.06, 0.88], [/^(neck|head)/, 0.16, 1], [/^(upperarm)/, 0.08, 0.92], [/./, 0.14, 1]];
 // Quem estava com a mão na cabeça ou na outra mão solta primeiro o antebraço e a mão, para não raspar no corpo.
+// Quem vai apoiar a mão no quadril faz o mesmo na chegada.
 const SOLTAR = [[/^(lowerarm|hand|thumb|index|middle|ring|pinky)/, 0, 0.84], [/^upperarm/, 0.16, 1]];
+const BRACO = /^(clavicle|upperarm|lowerarm|hand|thumb|index|middle|ring|pinky)/;
 const trecho = (g, de, ate) => suave(Math.min(1, Math.max(0, (g - de) / (ate - de))));
-const parte = (g, nome, solta) => {
+const parte = (g, nome, solta, chega) => {
   const t = trecho(g, ...PARTES.find(([r]) => r.test(nome)).slice(1));
-  const s = solta && SOLTAR.find(([r]) => r.test(nome));
+  const s = (solta || chega) && SOLTAR.find(([r]) => r.test(nome));
   if (!s) return t;
   const antes = trecho(g, ...s.slice(1));
-  return antes + (t - antes) * trecho(g, 0.35, 0.65);
+  const meia = trecho(g, 0.35, 0.65);
+  return t + (antes - t) * ((solta ? 1 - meia : 0) + (chega ? meia : 0));
 };
 const VISTAS = { frente: 0, lado: 90, costas: 180 };
 
@@ -490,8 +493,13 @@ export async function criarBoneco(canvas, { corpo: tipo = 'homem', roupa = 'sung
         corpo.skeleton.bones.forEach((o, i) => {
           const fim = ossos[o.name];
           if (!fim) return;
-          const t = parte(g, o.name, meio?.solta);
-          if (via) o.quaternion.slerpQuaternions(inicio[i], via.ossos[o.name], t).slerp(entre.slerpQuaternions(via.ossos[o.name], fim, t), t);
+          const t = parte(g, o.name, meio?.solta, meio?.chega);
+          if (via) {
+            // Quanto maior o peso (na saída e na chegada), mais perto da pose de passagem o braço chega.
+            const [w, u] = (BRACO.test(o.name) && meio.peso) || [1, 1];
+            o.quaternion.slerpQuaternions(inicio[i], via.ossos[o.name], (w * t) / (1 - t + w * t))
+              .slerp(entre.slerpQuaternions(via.ossos[o.name], fim, t / (t + u * (1 - t))), t);
+          }
           else o.quaternion.slerpQuaternions(inicio[i], fim, t);
         });
         const t = parte(g, 'pelvis');

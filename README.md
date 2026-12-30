@@ -40,6 +40,7 @@ As fichas de técnica ficam fora da escolha (`SO_TREINO`, em `index.html`); as d
 - `boneco/boneco.js` desenha a estátua com Three.js. Há dois corpos (masculino e `mulher-*`), com sunga, bermuda ou biquíni. Licenças em `boneco/LICENCAS.txt`.
 - `data/poses3d.json` tem os grupos de músculos, as figuras (ângulos, com herança por `base`) e, para cada pose, os músculos avaliados e as etapas. Pose com `etapas` usa as cinco partes do corpo; com `quadros`, segue os passos de `poses.json`. `boneco/figuras.js` lê esse arquivo.
 - `imagens/` guarda a pose pronta e cada etapa, lado a lado. Depois de mudar uma figura, rode `node scripts/gerar-imagens.mjs [pose ...]` (precisa do Playwright).
+- Em `data/poses3d.json`, `outro` traz os braços da figura já acertados para o outro corpo (masculino ou feminino).
 - `scripts/modelo/` gera os corpos: `MPFB2=<pasta anny/data/mpfb2> python3 build.py 2048`, e de novo com `CORPO=mulher`. O `.glb` vai compactado com gzip. `three-entrada.js` é a entrada do esbuild para `three.min.js`.
 
 As posições são aproximadas, feitas a partir do texto dos passos. "O pensador", "ritmo" e "música" não têm estátua.

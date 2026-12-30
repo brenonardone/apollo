@@ -333,7 +333,10 @@ async function abrirPalco(p, d) {
     const antes = estado.etapa;
     estado.etapa = i;
     if (i !== null) estado.contrair = false;
-    if (i !== antes) boneco.pose(i === null ? pronta : passos[i].pose, { palco: d.quadros ? undefined : pronta });
+    if (i !== antes) {
+      const [de, para] = [antes, i].map((k) => (k === null ? pronta : passos[k].pose));
+      boneco.pose(para, { palco: d.quadros ? undefined : pronta, meio: de === para ? undefined : passagem(de, para) });
+    }
     pintar();
   };
   boneco.pose(pronta, { ms: 0 });
